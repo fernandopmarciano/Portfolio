@@ -24,21 +24,37 @@ Sistema que verifica a autenticidade de logos comparando imagens suspeitas contr
 
 ### Classificacao (Conjunto de Validacao)
 
-| Metrica | Valor |
-|---------|-------|
-| AUC-ROC | 0.9665 |
-| Average Precision | 0.9770 |
-| F1-score | 0.9330 |
-| Acuracia | 93.7% |
-| Limiar otimo | 0.7010 |
+1.000 pares de recortes: 500 genuinos (mesma marca) e 500 impostores (marcas diferentes).
+
+| Metrica | Valor | IC 95% |
+|---------|-------|--------|
+| AUC-ROC | **0,9665** | [0,9261; 0,9852] |
+| Average Precision | 0,9770 | [0,9148; 0,9941] |
+| F1-score | 0,9330 | [0,8831; 0,9626] |
+| Acuracia | 93,7% | [87,1; 97,0] |
+| Precisao | 99,5% | [95,1; 100] |
+| Recall | 87,8% | [79,5; 93,0] |
+
+O limiar de decisao (0,7010) foi escolhido no conjunto de teste, antes de olhar a validacao. Os 1.000 pares reaproveitam 245 recortes, entao nao sao independentes: o intervalo ja desconta isso, por um limite conservador (equivale a cerca de 100 pares independentes).
+
+**Matriz de confusao.** Par genuino = positivo. O percentual e sobre os 1.000 pares, entao as quatro celulas somam 100%.
+
+| | Previu genuino | Previu impostor |
+|---|---|---|
+| **Genuino** (500 pares) | TP = 439 ± 34 (43,9% ± 3,4%) | FN = 61 ± 34 (6,1% ± 3,4%) |
+| **Impostor** (500 pares) | FP = 2 [0; 25] (0,2% [0; 2,5]) | TN = 498 [475; 500] (49,8% [47,5; 50]) |
+
+O modelo quase nunca aceita um impostor. O erro esta em recusar pares genuinos.
 
 ### Busca por Similaridade (FAISS)
 
-| Metrica | Valor |
-|---------|-------|
-| Recall@1 | 0.9469 |
-| Recall@5 | 0.9469 |
-| Recall@10 | 0.9469 |
+245 consultas contra 1.013 recortes de referencia. As consultas vem de 205 fotos, e o intervalo conta fotos, porque dois recortes da mesma foto nao sao independentes.
+
+| Metrica | Valor | IC 95% |
+|---------|-------|--------|
+| Recall@1 | **94,7%** (232 de 245) | [90,7; 97,0] |
+| Recall@5 | 94,7% (232 de 245) | [90,7; 97,0] |
+| Recall@10 | 94,7% (232 de 245) | [90,7; 97,0] |
 
 Recall@1 igual a Recall@5 e @10 significa que quando o modelo acerta, a correspondencia correta e sempre o vizinho mais proximo — alta confianca na busca.
 
@@ -47,7 +63,7 @@ Recall@1 igual a Recall@5 e @10 significa que quando o modelo acerta, a correspo
 | Parametro | Valor |
 |-----------|-------|
 | Epochs | 30 (parada antecipada na epoch 23) |
-| Melhor loss de teste | 0.1105 |
+| Melhor loss de teste | 0,1105 |
 | GPU | Tesla T4 (Kaggle) |
 | Tempo total | ~37 minutos |
 
@@ -80,17 +96,17 @@ Imagem B ──────> │  (backbone 1280-d) │──> Projecao ──> 
 | Contrastive Loss (margem 1.5) | Margem calibrada para embeddings normalizados (distancia maxima = 2.0) |
 | Treino em 2 fases | Fase 1: backbone congelado (lr=1e-3) estabiliza a projecao; Fase 2: fine-tuning (lr=1e-4) sem destruir atributos pre-treinados |
 | Mixed Precision (AMP) | ~2x de aceleracao em GPUs com Tensor Cores |
-| Divisao por imagem | Zero vazamento de dados — imagens de treino nunca aparecem em teste |
+| Divisao por recorte | O mesmo recorte nunca aparece em dois conjuntos. A mesma foto pode aparecer: cerca de 35% [29; 41] dos recortes de validacao vem de fotos que tem outro recorte no treino |
 
 ---
 
 ## Pipeline
 
 ```
-FlickrLogos-27 (~4.500 recortes de logos, 27 marcas)
+FlickrLogos-27 (1.465 recortes unicos: 27 marcas e um grupo de fotos sem logo)
   |
   v
-Divisao por imagem (70% treino, 15% teste, 15% validacao)
+Divisao por recorte (70% treino, 15% teste, 15% validacao)
   |
   v
 Geracao de pares (50% genuinos, 50% impostores) — regenerados a cada epoch
