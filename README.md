@@ -31,7 +31,7 @@
 | [Logo Forgery Detection](logo-forgery-detection/) | Visao Computacional | AUC-ROC 0.97, Recall@1 de 0.95 na busca por similaridade |
 | [NLP Sentiment](nlp-sentiment/) | Processamento de Linguagem Natural | 4 abordagens comparadas: TF-IDF, Word2Vec, BERT, FinBERT + exportacao de sentimento cross-project |
 | [Fraud Detection](fraud-detection/) | Classificacao Binaria / Financas | PR-AUC >0.98 em 6.3M de transacoes + analise de quadrantes e emulacao de fila |
-| [Rocket Landing RL](rocket-landing-rl/) | Aprendizado por Reforco / Neuroevolucao | Pouso autonomo rotate-and-thrust em fisica 6DOF: 100% na fase curta e 82% vindo de 140-160m sob criterios estritos, toque a 1,5 m/s |
+| [Rocket Landing RL](rocket-landing-rl/) | Aprendizado por Reforco Profundo (PPO multitarefa) | Uma rede de 20 mil parametros, treinada do zero em CPU, conclui 99,68% [99,65; 99,71] dos voos na media de 12 desafios (IC 95%, 10.000 voos por desafio); o melhor modelo anterior concluia 37,69% [36,83; 38,56] |
 | [Iris Classifier](iris-classifier/) | Classificacao Multiclasse | Analise exploratoria completa, 7 algoritmos comparados, 100% na validacao |
 | [Pokemon TCG Agent](pokemon-tcg-agent/) | Agentes / Metodologia de Medicao | Pokemon TCG AI Battle Challenge (Strategy), encerrado em 13/09/2026: 37 pp de vitoria atribuidos ao agente pertenciam as cartas; lista sozinha vence 89,2% [88,0; 90,2] |
 
