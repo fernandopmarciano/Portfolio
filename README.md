@@ -28,7 +28,7 @@
 | Projeto | Area | Resultado Principal |
 |---------|------|---------------------|
 | [Market Forecast](market-forecast/) | Series Temporais / Financas | Acerta a direcao do IBOVESPA em 59,5% [57,6; 61,6] dos dias, +7,6 pp [4,9; 10,5] sobre chutar sempre alta; com filtro de operacoes, Sharpe 2,45 [1,84; 3,11] (backtest 2017-2024, IC 95%) |
-| [Logo Forgery Detection](logo-forgery-detection/) | Visao Computacional | AUC-ROC 0,967 [0,926; 0,985]; a busca por similaridade acha a marca certa em 94,7% [90,7; 97,0] das consultas (IC 95%) |
+| [Logo Forgery Detection](logo-forgery-detection/) | Visao Computacional | AUC-ROC 0,957 [0,937; 0,973] em fotos que o treino nao viu; a busca por similaridade acha a marca certa em 93,7% [92,3; 95,1] das consultas (IC 95%) |
 | [NLP Sentiment](nlp-sentiment/) | Processamento de Linguagem Natural | FinBERT ajustado acerta 93,8% ± 0,1% [92,0; 95,4] das sentencas financeiras, +10,7 pp [7,9; 13,6] sobre o SVM com TF-IDF (83,1% [80,1; 85,7]); responder sempre neutro acerta 62,1% [58,4; 65,6] (IC 95%) |
 | [Fraud Detection](fraud-detection/) | Classificacao Binaria / Financas | PR-AUC 0,9987 [0,9950; 0,9997] em 1,27M de transacoes de teste; recall de 99,82% [99,46; 99,94] com 64 ± 16 alertas falsos (IC 95%) |
 | [Rocket Landing RL](rocket-landing-rl/) | Aprendizado por Reforco Profundo (PPO multitarefa) | Uma rede de 20 mil parametros, treinada do zero em CPU, conclui 99,68% [99,65; 99,71] dos voos na media de 12 desafios (IC 95%, 10.000 voos por desafio); o melhor modelo anterior concluia 37,69% [36,83; 38,56] |
