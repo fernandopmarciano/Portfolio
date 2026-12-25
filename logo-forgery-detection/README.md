@@ -168,7 +168,39 @@ As linhas de copia usam a intensidade mais forte de cada tipo. Decisao: manter o
 - No [Fake/Real Logo Detection](https://www.kaggle.com/datasets/prosperchuks/fakereal-logo-detection-dataset) (CC0), as 550 imagens "falsas" sao o proprio original, girado (275) ou so redimensionado (275).
 - O [Fake Brand Data](https://www.kaggle.com/datasets/prashanthgolla/fake-brand-data) (CC BY-NC 4.0) tem fotos do produto inteiro e nao diz quem conferiu os rotulos. Nas tres marcas em comum, Adidas, Nike e Puma, a rede aceita 35,0% ± 25,5% [33,2; 36,9] dos 637 genuinos e 30,7% ± 21,2% [28,4; 33,1] dos 484 falsos, com AUC-ROC de 0,533 ± 0,035 [0,509; 0,556]. Nessas fotos, ela nem reconhece a marca.
 
-**Proximo treino.** Incluir copias adulteradas entre os impostores. E so um plano, com o criterio para adotar. As copias daqui sao feitas por programa, e uma falsificacao de verdade pode ter outros defeitos.
+### Treinar com copias adulteradas
+
+**A rede aprende os defeitos que ve no treino, e so eles.** Na receita atual, todo impostor do treino e o logo de outra marca. Na nova, metade e uma copia do proprio logo, com a cor trocada, um pedaco apagado ou o desenho torto. A contrastive loss usa duas margens: 0,75 para a copia e 1,5 para outra marca. Os outros tres defeitos ficaram fora do treino, para saber se a rede aprende a ideia de copia adulterada.
+
+![O quanto cada receita de treino separa o original da copia, em cada defeito, com IC 95%](assets/copias_no_treino.png)
+
+Das copias com 40% do logo apagado, a receita atual aceita 90,3% ± 5,6% [86,7; 93,6] e a nova, 34,6% ± 19,3% [28,1; 40,7]. Das que tem os pedacos trocados de lugar, um defeito que o treino nao mostrou, a receita atual aceita 97,0% ± 2,6% [94,2; 98,8] e a nova, 97,7% ± 1,7% [95,9; 99,0]. O limiar aqui e mais largo que o da tabela anterior: o que aceita 95% dos pares genuinos do teste.
+
+A receita nova muda mais uma coisa: o logo entra com borda, sem esticar, e nenhuma imagem e espelhada. Para separar os dois efeitos, treinei outras 5 vezes so com a borda e sem espelhar:
+
+| Metrica | Receita atual | So com a borda | Com copias | Diferenca (com copias − atual) | p |
+|---------|---------------|----------------|------------|--------------------------------|---|
+| AUC-ROC | 0,957 ± 0,012 [0,937; 0,973] | 0,958 ± 0,009 [0,938; 0,975] | 0,943 ± 0,015 [0,922; 0,961] | −0,014 [−0,031; +0,003] | 0,133 |
+| Acuracia | 91,5% ± 1,7% [89,2; 93,5] | 92,6% ± 1,5% [90,4; 94,6] | 89,2% ± 1,1% [86,9; 91,5] | −2,2 p.p. [−4,3; −0,1] | 0,046 |
+| Recall@1 | 93,7% ± 2,6% [92,3; 95,1] | 94,4% ± 1,4% [93,0; 95,6] | 89,7% ± 3,3% [87,8; 91,6] | −4,0 p.p. [−5,6; −2,5] | 0,071 |
+| AUC original × copia: media dos tres defeitos que o treino viu | 0,720 ± 0,025 [0,698; 0,749] | 0,716 ± 0,027 [0,696; 0,742] | 0,943 ± 0,030 [0,923; 0,959] | +0,223 [+0,194; +0,245] | < 0,001 |
+| AUC original × copia: media dos tres defeitos que o treino nao viu | 0,543 ± 0,009 [0,533; 0,557] | 0,585 ± 0,021 [0,570; 0,605] | 0,589 ± 0,016 [0,577; 0,608] | +0,047 [+0,032; +0,064] | 0,001 |
+
+Nos defeitos que o treino nao viu, o ganho vem da borda: sozinha, ela vale +0,043 [+0,027; +0,060], e as copias somam +0,004 [−0,014; +0,023]. A maior parte aparece no logo esticado, porque com a borda a rede enxerga a proporcao, que antes se perdia no 224×224.
+
+**Decisao: nao adotar a receita com copias.** O criterio foi escrito antes de medir a validacao e pede os tres itens, com o intervalo inteiro da diferenca acima do minimo:
+
+| Criterio | Diferenca | Minimo | Passou |
+|----------|-----------|--------|--------|
+| AUC original × copia, nos tres defeitos que o treino nao viu | +0,047 [+0,032; +0,064] | 0 | sim |
+| Recall@1 | −4,0 p.p. [−5,6; −2,5] | −2 p.p. | nao |
+| Foto so desfocada: aceitacao menos a do original | −1,4 p.p. [−3,0; −0,1] | −5 p.p. | sim |
+
+A rede que separa melhor a copia reconhece pior a marca: a busca cai de 1.373 para 1.314 dos 1.465 recortes. Ao afastar a copia, o treino afasta tambem as fotos verdadeiras. A distancia media entre duas fotos do mesmo logo sobe de 0,167 ± 0,071 [0,128; 0,219] para 0,242 ± 0,046 [0,201; 0,289].
+
+A API continua com a receita atual. Um piloto escolheu a receita com copias entre quatro jeitos de ensinar.
+
+**Proximo passo.** Separar as duas tarefas: a rede atual reconhece a marca, e uma segunda, treinada com mais tipos de defeito, compara a copia com o original. As copias daqui sao feitas por programa, e uma falsificacao de verdade pode ter outros defeitos.
 
 ### Dividir por foto, e nao por recorte
 
