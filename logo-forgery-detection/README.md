@@ -50,7 +50,7 @@ O limiar de decisao de cada treino foi escolhido no conjunto de teste, antes de 
 
 ### Busca por Similaridade (FAISS)
 
-Cada recorte e consultado uma vez, no treino que nao o usou, contra os 913 a 1.003 recortes de treino daquela parte.
+Cada recorte e consultado uma vez, no treino que nao o usou, contra os 913 a 1.003 recortes de treino daquela parte. Esta tabela mede a rede sozinha, so com a imagem inteira. A busca completa esta em [Procurar o logo dentro da foto](#procurar-o-logo-dentro-da-foto).
 
 | Metrica | Valor | IC 95% | Acertos |
 |---------|-------|--------|---------|
@@ -64,15 +64,51 @@ Quando a primeira resposta erra, a marca certa quase nunca vem logo depois: so 4
 
 **Genuinos recusados.** O problema esta na imagem: 266 dos 266 genuinos recusados tem um dos 92 recortes que a busca poe na marca errada. E 46 desses 92 sao fotos inteiras com logo, que o dataset traz sem a caixa e por isso entram sem recorte.
 
-| Imagem consultada | Recall@1 | IC 95% | Acertos |
-|-------------------|----------|--------|---------|
-| Logo recortado | 96,6% ± 2,3% | [95,3; 97,7] | 1.154 de 1.195 |
-| Foto inteira, com logo | 65,9% ± 9,7% | [57,7; 73,7] | 89 de 135 |
-| Foto inteira, sem logo (`none`) | 96,3% ± 2,6% | [92,7; 99,2] | 130 de 135 |
-
-Na pratica, recorte o logo antes de consultar. Entre logos recortados, a rede faz AUC-ROC de 0,986 [0,971; 0,995] e acuracia de 94,7% [92,6; 96,4]. As 135 fotos sem logo entram como se fossem uma marca.
+Entre logos recortados, a rede faz AUC-ROC de 0,986 [0,971; 0,995] e acuracia de 94,7% [92,6; 96,4]. As 135 fotos sem logo entram como se fossem uma marca.
 
 **Impostores aceitos.** Aqui pesa o limiar de decisao: em 117 dos 161 impostores aceitos, a busca acerta a marca das duas imagens. Com um limiar de 0,5, a rede aceita menos impostores, FP = 17 ± 13 (0,3% ± 0,3%), e recusa mais genuinos, FN = 411 ± 114 (8,2% ± 2,3%).
+
+### Procurar o logo dentro da foto
+
+Numa foto inteira, o logo ocupa so um pedaco, e o embedding descreve a cena toda. Por isso a busca ganhou um segundo passo: quando a imagem inteira fica longe demais do banco, ela consulta tambem janelas, que sao pedacos da foto em varios tamanhos. A rede e a mesma, sem treino novo. Duas regras diminuem a chance de um pedaco de fundo passar por logo: duas ou tres janelas precisam apontar para a mesma marca, e so conta a janela que esta mais perto de um logo do que dos pedacos das fotos sem logo do treino.
+
+Recall@1 por tipo de imagem, antes e depois:
+
+| Imagem consultada | Consultas | Antes: so a imagem inteira | Depois: com janelas | Diferenca |
+|-------------------|-----------|----------------------------|---------------------|-----------|
+| Logo recortado | 1.195 | 1.154 (96,6% ± 2,3% [95,3; 97,7]) | 1.152 (96,4% ± 2,5% [95,1; 97,6]) | −0,2 p.p. [−0,5; +0,2] |
+| Foto inteira, com logo | 135 | 89 (65,9% ± 9,7% [57,7; 73,7]) | 101 (74,8% ± 7,3% [67,4; 82,1]) | +8,9 p.p. [+3,9; +14,3] |
+| Foto inteira, sem logo (`none`) | 135 | 130 (96,3% ± 2,6% [92,7; 99,2]) | 130 (96,3% ± 2,6% [92,7; 99,2]) | 0,0 p.p. [−2,7; +2,7] |
+| **Todas** | 1.465 | 1.373 (93,7% ± 2,6% [92,3; 95,1]) | 1.383 (94,4% ± 2,8% [93,0; 95,7]) | +0,7 p.p. [+0,1; +1,3] |
+
+A busca acerta 12 fotos inteiras a mais e perde 2 logos recortados. Na media dos tres tipos de imagem, o ganho e de +2,9 p.p. [+1,2; +4,7].
+
+O preco e o tempo. Um logo recortado passa pela rede 4 [3; 5] vezes, em media, uma foto inteira, 50 [39; 61], e uma foto sem logo, 93 [83; 103]. Em um Ryzen 5 5600G, sem GPU, a foto sem logo leva uns 6 segundos.
+
+**Decisao: adotar.** O criterio foi escrito antes de olhar a validacao: ganho nas fotos inteiras com o intervalo todo acima de zero, e media dos tres tipos de imagem maior que antes.
+
+### O que a API aceita
+
+`POST /verify` aceita a marca quando a referencia mais proxima esta a menos de um limiar. O padrao era 0,5, escolhido sem medir. Os limiares das outras tabelas nao servem aqui: eles comparam duas imagens, e a API fica com a mais proxima entre centenas, onde as distancias sao menores.
+
+Agora cada treino escolhe o limiar e as janelas no conjunto de teste. Vence a escolha com o maior acerto medio em quatro situacoes: aceitar o logo recortado com a marca certa, aceitar a foto inteira com a marca certa, recusar a foto sem logo e recusar o logo de uma marca que o banco nao tem. Para a ultima, a marca da imagem sai do banco antes da consulta. A validacao so mede o resultado:
+
+| Situacao | Consultas | Limiar 0,5 (antes) | Limiar medido | Limiar medido e janelas (atual) |
+|----------|-----------|-----------------------|------------------|------------------------------------|
+| Logo recortado: aceita, com a marca certa | 1.195 | 1.147 (96,0% ± 2,5% [94,5; 97,4]) | 1.110 (92,9% ± 2,6% [90,9; 94,8]) | 1.062 (88,9% ± 3,7% [85,7; 91,9]) |
+| Foto inteira com logo: aceita, com a marca certa | 135 | 82 (60,7% ± 8,9% [52,2; 68,9]) | 72 (53,3% ± 10,5% [44,7; 61,8]) | 95 (70,4% ± 10,1% [62,5; 78,0]) |
+| Foto sem logo: recusa | 135 | 132 (97,8% ± 2,0% [95,0; 100]) | 135 (100,0% ± 0,0% [97,3; 100]) | 133 (98,5% ± 2,0% [96,2; 100]) |
+| Marca fora do banco: recusa | 1.330 | 996 (74,9% ± 21,1% [70,9; 78,6]) | 1.221 (91,8% ± 8,2% [89,8; 93,6]) | 1.204 (90,5% ± 10,7% [88,4; 92,5]) |
+| **Media das quatro situacoes** | | **82,3% ± 6,7% [80,0; 84,7]** | **84,5% ± 3,7% [82,2; 86,8]** | **87,1% ± 4,4% [84,8; 89,4]** |
+| Logo aceito com a marca errada (quanto menos, melhor) | 1.330 | 36 (2,7% ± 2,1% [1,7; 3,8]) | 23 (1,7% ± 2,2% [0,9; 2,6]) | 26 (2,0% ± 2,8% [1,2; 2,9]) |
+
+O limiar escolhido ficou entre 0,14 e 0,56 so com a imagem inteira e entre 0,08 e 0,24 com as janelas. Na media das quatro situacoes, medir o limiar vale +2,2 p.p. [+0,6; +3,6], e as janelas somam +2,6 p.p. [+0,7; +4,5]. **Decisao: adotar os dois**, porque os dois intervalos ficam acima de zero.
+
+O maior ganho e com marcas que o banco nao tem: a API recusava 996 e agora recusa 1.204 dos 1.330 logos. Em troca, ela recusa mais logos certos: aceitava 1.147 e agora aceita 1.062 dos 1.195 recortados. O parametro `threshold` da chamada muda esse equilibrio. Nas tres colunas, a imagem mais parecida com uma foto sem logo do banco conta como recusada. Antes, a API respondia `genuine: true` tambem nesse caso, com a marca `none`.
+
+A API usa o modelo da parte 0 e a escolha dele: limiar de 0,08, com 4 tamanhos de janela e 3 janelas de acordo.
+
+**`genuine: true` quer dizer que a marca foi reconhecida, e nao que o logo e original.** O limiar menor barra mais copias adulteradas, mas nao o bastante. So com a imagem inteira, ja passam 52,3% ± 16,5% [45,5; 59,2] das copias com todas as cores trocadas e 40,7% ± 11,9% [36,1; 45,0] das que tem 40% do logo apagado. As janelas nao foram medidas com copias, e so podem aumentar esses numeros. Dos logos originais, passam 87,9% ± 3,3% [84,6; 90,9].
 
 ### A rede percebe um logo adulterado?
 
@@ -195,6 +231,7 @@ Imagem B ──────> │  (backbone 1280-d) │──> Projecao ──> 
 | Contrastive Loss (margem 1.5) | Margem calibrada para embeddings normalizados (distancia maxima = 2.0) |
 | Treino em 2 fases | Fase 1: backbone congelado (lr=1e-3) estabiliza a projecao; Fase 2: fine-tuning (lr=1e-4) sem destruir atributos pre-treinados |
 | Mixed Precision (AMP) | ~2x de aceleracao em GPUs com Tensor Cores |
+| Busca em dois passos: a imagem inteira e, se preciso, janelas dela | Acha o logo que ocupa so um pedaco da foto, sem outro modelo |
 | Divisao por foto, em 5 partes | Nenhuma foto do treino aparece na validacao, nem uma copia dela com outro nome. Cada recorte e validado uma vez |
 
 ---
@@ -220,7 +257,7 @@ Treino Siames (Contrastive Loss, 2 fases)
 Avaliacao (limiar otimo via F1, AUC-ROC, Average Precision)
   |
   v
-Inferencia FAISS (embedding da consulta -> vizinho mais proximo -> decisao)
+Inferencia FAISS (imagem inteira e, se ela e recusada, janelas da foto -> vizinho mais proximo -> decisao)
 ```
 
 ---
