@@ -12,6 +12,16 @@
 [![Validação](https://img.shields.io/badge/valida%C3%A7%C3%A3o-10%20folds-brightgreen)](#resultados)
 [![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red)](#licença)
 
+## De onde parti: os anéis de energia
+
+![Perfil médio dos 100 anéis de energia, para elétrons e jatos, com o desvio-padrão sombreado](assets/perfil_aneis.png)
+
+> **De onde vêm os dados.** Colisões reais de prótons no LHC, registradas pelo ATLAS em 2017, com energia transversa de 30 a 40 GeV e pseudorapidez de 2,37 a 2,47. Cada candidato vira 100 anéis: a energia somada em volta do ponto mais quente, camada por camada do calorímetro (PS, EM1 a EM3 e HAD1 a HAD3). A linha é a média; a sombra, o desvio-padrão. Figura 6.1 da dissertação.
+
+**Como eles se comportam.** O elétron (azul) concentra a energia em poucos anéis da camada EM2: o pico médio fica perto de 0,37 da energia total, contra 0,24 no jato. O jato (vermelho) se espalha: deixa mais energia nos anéis vizinhos e chega às camadas hadrônicas, HAD1 e HAD2, onde o elétron quase não aparece. É essa diferença de forma que o modelo tenta aprender, mas as sombras se cruzam: há jatos que parecem elétrons.
+
+---
+
 | 189.360 | 84 → 9 → 2 | 2.178 | 10 de 10 |
 |:---:|:---:|:---:|:---:|
 | candidatos a elétron, de colisões reais a 13 TeV | dimensões: a PCA vai a 9, com ao menos 95% da variância, e o mapa SOM, a 2 | neurônios no mapa que organiza os dados | *folds* em que a silhueta escolheu 2 grupos |

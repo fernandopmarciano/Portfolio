@@ -12,6 +12,16 @@
 [![Validation](https://img.shields.io/badge/validation-10%20folds-brightgreen)](#results)
 [![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red)](#license)
 
+## Where I started: the energy rings
+
+![Mean profile of the 100 energy rings, for electrons and jets, with the standard deviation shaded](assets/perfil_aneis.png)
+
+> **Where the data come from.** Real proton collisions at the LHC, recorded by ATLAS in 2017, with transverse energy from 30 to 40 GeV and pseudorapidity from 2.37 to 2.47. Each candidate becomes 100 rings: the energy summed around the hottest point, layer by layer of the calorimeter (PS, EM1 to EM3 and HAD1 to HAD3). The line is the mean; the shading, the standard deviation. Figure 6.1 of the dissertation.
+
+**How they behave.** The electron (blue) concentrates its energy in a few rings of the EM2 layer: the mean peak is close to 0.37 of the total energy, against 0.24 for the jet. The jet (red) spreads out: it leaves more energy in the neighbouring rings and reaches the hadronic layers, HAD1 and HAD2, where the electron barely shows up. This difference in shape is what the model tries to learn, but the shaded areas overlap: some jets look like electrons.
+
+---
+
 | 189,360 | 84 → 9 → 2 | 2,178 | 10 of 10 |
 |:---:|:---:|:---:|:---:|
 | electron candidates from real 13 TeV collisions | dimensions: PCA goes to 9, with at least 95% of the variance, and the SOM map to 2 | neurons in the map that organises the data | folds in which the silhouette chose 2 groups |
