@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Pouse o foguete na barca antes da IA. Jogo de navegador, com uma rede neural treinada por reforço.">
+<title>Rocket Landing</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1028'/%3E%3Cpath d='M16 3l4 6v13h-8V9z' fill='%23f5f7ff'/%3E%3Cpath d='M12 17l-4 6h4zM20 17l4 6h-4z' fill='%236eeb8c'/%3E%3Cpath d='M13 23h6l-3 7z' fill='%23ffd24a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="jogo.css">
+</head>
+<body>
+<canvas id="tela" tabindex="0" role="application" aria-label="Rocket Landing. Teclado: W acelera, A e D inclinam, Enter confirma, Esc volta.">Seu navegador não mostra este jogo. Tente uma versão atual do Chrome, Edge, Firefox ou Safari.</canvas>
+<p id="aviso">Carregando…</p>
+<p id="girar">Vire o celular para jogar.</p>
+<noscript><p>O jogo precisa de JavaScript.</p></noscript>
+<script type="module" src="jogo.js"></script>
+</body>
+</html>

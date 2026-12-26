@@ -4,6 +4,8 @@
 
 > Uma rede neural de 20 mil parâmetros aprendeu do zero, em menos de uma hora num PC comum e sem GPU, a pousar um foguete numa barca, caçar alvos no ar e cumprir missões inteiras.
 
+**[▶ Jogue contra a IA no navegador](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/)**
+
 [![Python](https://img.shields.io/badge/python-3.12-blue)](https://www.python.org/)
 [![Algoritmo](https://img.shields.io/badge/PPO-multitarefa-ee4c2c)](#ficha-técnica)
 [![Estatística](https://img.shields.io/badge/IC%2095%25-em%20toda%20medida-brightgreen)](#resultados)
@@ -176,6 +178,8 @@ A primeira versão usava um algoritmo genético e travou: na missão mais simple
 ## O jogo
 
 ### Jogue contra a IA
+
+**[▶ Jogar agora no navegador](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/)**, sem instalar nada, no computador ou no celular.
 
 ![A escolha do desafio e um duelo no simulador aberto](assets/simulador.gif)
 
