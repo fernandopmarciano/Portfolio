@@ -2,7 +2,9 @@
 
 🇧🇷 **Português**  ·  🇬🇧 [English](README.en.md)
 
-> Dissertação de mestrado na COPPE/UFRJ. Usei dados reais de colisão do LHC para investigar se uma rede não supervisionada consegue recuperar elétrons que o critério de seleção descartou, numa região do detector onde ainda não há filtro de elétrons em tempo real.
+> **Pesquisa de mestrado na COPPE/UFRJ, em colaboração com o experimento ATLAS, no CERN**, um dos principais detectores do LHC, o maior acelerador de partículas do mundo.
+>
+> Usei dados reais de colisão do LHC para investigar se uma rede não supervisionada consegue recuperar elétrons que o critério de seleção descartou, numa região do detector onde ainda não há filtro de elétrons em tempo real.
 
 [![Instituição](https://img.shields.io/badge/COPPE-UFRJ-blue)](#ficha-técnica)
 [![Experimento](https://img.shields.io/badge/ATLAS-CERN-ee4c2c)](#o-problema)
@@ -23,6 +25,7 @@
 | **Título** | Aprendizado semi-supervisionado para filtragem offline em uma região de baixa resolução para um calorímetro finamente segmentado |
 | **Autor** | Fernando Pereira Marciano |
 | **Instituição** | Programa de Engenharia Elétrica (PEE), COPPE, Universidade Federal do Rio de Janeiro |
+| **Colaboração** | Experimento ATLAS, no CERN (Genebra, Suíça). Fiz parte dessa colaboração científica durante o mestrado |
 | **Data** | Agosto de 2025 |
 | **Orientação** | Prof. José Manoel de Seixas, D.Sc., e Prof.ª Marcia Begalli, Ph.D. |
 | **Apoio** | CAPES |

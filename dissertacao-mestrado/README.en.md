@@ -2,7 +2,9 @@
 
 🇧🇷 [Português](README.md)  ·  🇬🇧 **English**
 
-> Master's dissertation at COPPE/UFRJ, Brazil. I used real LHC collision data to investigate whether an unsupervised network can recover electrons that the selection criterion discarded, in a detector region that still has no real-time electron filter.
+> **Master's research at COPPE/UFRJ, Brazil, in collaboration with the ATLAS experiment at CERN**, one of the main detectors of the LHC, the world's largest particle accelerator.
+>
+> I used real LHC collision data to investigate whether an unsupervised network can recover electrons that the selection criterion discarded, in a detector region that still has no real-time electron filter.
 
 [![Institution](https://img.shields.io/badge/COPPE-UFRJ-blue)](#technical-sheet)
 [![Experiment](https://img.shields.io/badge/ATLAS-CERN-ee4c2c)](#the-problem)
@@ -23,6 +25,7 @@
 | **Title** | Semi-supervised Learning for Offline Filtering in a Low-Resolution Region of a Finely Segmented Calorimeter (written in Portuguese) |
 | **Author** | Fernando Pereira Marciano |
 | **Institution** | Electrical Engineering Program (PEE), COPPE, Federal University of Rio de Janeiro |
+| **Collaboration** | ATLAS experiment, CERN (Geneva, Switzerland). I was part of this scientific collaboration during my master's |
 | **Date** | August 2025 |
 | **Advisors** | Prof. José Manoel de Seixas, D.Sc., and Prof. Marcia Begalli, Ph.D. |
 | **Funding** | CAPES |
