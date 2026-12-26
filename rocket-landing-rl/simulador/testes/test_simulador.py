@@ -1,0 +1,177 @@
+"""python -m pytest testes"""
+
+import json
+import os
+import sys
+from pathlib import Path
+
+os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI.parent))
+
+import pygame  # noqa: E402
+import pytest  # noqa: E402
+
+from foguete import jogo  # noqa: E402
+from foguete.desafios import DIFICULDADES, POR_CHAVE  # noqa: E402
+from foguete.pilotos import IA, Jogador  # noqa: E402
+from foguete.voo import Voo, vencedor  # noqa: E402
+
+REFERENCIA = json.loads((AQUI / "referencia.json").read_text(encoding="utf-8"))
+CHAVES = list(POR_CHAVE)
+
+
+@pytest.fixture
+def tela():
+    pygame.init()
+    return jogo.abrir_janela()
+
+
+def dedos(voo):
+    """Um jogador de teste para os desafios de pouso: só as quatro teclas."""
+    f = voo.foguete
+    altura = max(f.base_y - voo.conves, 0)
+    queda = -(1.2 + (2 * 1.7 * altura) ** 0.5)
+    lado = 0.02 * (f.x - voo.barca_x) + 0.09 * f.vx
+    inclinar = min(max(lado, -0.2), 0.2) if altura > 15 else 0.0
+    return {
+        "sobe": bool(f.vy < queda),
+        "desce": bool(f.vy > queda + 0.8),
+        "esquerda": bool(f.psi < inclinar - 0.04),
+        "direita": bool(f.psi > inclinar + 0.04),
+    }
+
+
+@pytest.mark.parametrize("chave", CHAVES)
+def test_voa_como_o_projeto_original(chave):
+    """referencia.json: voos da mesma IA no simulador do projeto. Mesmo fim, no mesmo passo."""
+    casos = [caso for caso in REFERENCIA if caso[0] == chave]
+    ia = IA(POR_CHAVE[chave])
+    assert casos
+    for _, semente, fim, passos in casos:
+        voo = Voo(semente, POR_CHAVE[chave])
+        ia.recomecar()
+        while not voo.fim:
+            voo.passo(*ia.comandar(voo))
+        assert (voo.fim, voo.passos) == (fim, passos), semente
+
+
+def test_menu_tem_tres_opcoes():
+    assert [nome for nome, _ in jogo.MENU] == ["Solo Play", "Vs I.A.", "Exit"]
+
+
+def test_sao_15_desafios_em_4_dificuldades():
+    assert list(DIFICULDADES) == ["Fácil", "Médio", "Difícil", "Extremo"]
+    assert len(CHAVES) == 15 == sum(map(len, DIFICULDADES.values()))
+
+
+@pytest.mark.parametrize("modo", ["Solo Play", "Vs I.A."])
+def test_do_menu_ate_qualquer_desafio_e_volta(tela, modo):
+    def tecla(*teclas):
+        for k in teclas:
+            j.evento(pygame.event.Event(pygame.KEYDOWN, key=k))
+            j.quadro()
+
+    j = jogo.Jogo(tela)
+    j.quadro()
+    tecla(*([pygame.K_DOWN] * (modo == "Vs I.A.")), pygame.K_RETURN)
+    vistos = set()
+    for coluna, lista in enumerate(DIFICULDADES.values()):
+        for linha in range(len(lista)):
+            j.escolha.coluna, j.escolha.linha = coluna, linha
+            tecla(pygame.K_RETURN)
+            assert j.onde == "partida" and (j.partida.voo_ia is not None) == (modo == "Vs I.A.")
+            vistos.add(j.partida.desafio.chave)
+            tecla(pygame.K_w, pygame.K_ESCAPE)
+            assert j.onde == "escolha"
+    assert vistos == set(CHAVES)
+    tecla(pygame.K_ESCAPE)
+    assert j.onde == "menu" and j.aberto
+
+
+def test_mouse_escolhe(tela):
+    j = jogo.Jogo(tela)
+    j.quadro()
+    for caixas in (lambda: j.menu.caixas[1], lambda: j.escolha.caixas[3, 3]):
+        clique = pygame.event.Event(pygame.MOUSEBUTTONDOWN, pos=caixas().center, button=1)
+        j.evento(clique)
+        j.quadro()
+    assert j.duelo and j.partida.desafio.chave == "motor"
+
+
+def test_exit_fecha_o_jogo(monkeypatch):
+    def tecla(k):
+        return pygame.event.Event(pygame.KEYDOWN, key=k)
+
+    lotes = [[tecla(pygame.K_DOWN), tecla(pygame.K_DOWN)], [tecla(pygame.K_RETURN)]]
+    monkeypatch.setattr(pygame.event, "get", lambda: lotes.pop(0))
+    jogo.rodar()  # sem o Exit, o próximo pop daria erro
+    assert lotes == []
+
+
+@pytest.mark.parametrize("chave", CHAVES)
+def test_duelo_justo_e_tela_parada(tela, chave):
+    """Mesma largada para os dois, zoom que não muda, e o foguete da IA dentro do mapa."""
+    partida = jogo.Partida(tela, POR_CHAVE[chave], duelo=True, semente=1)
+    a, b = partida.voo, partida.voo_ia
+    assert a.foguete == b.foguete and a.foguete is not b.foguete
+    assert (a.barca_x, a.alvos, a.sopro, a.onda, a.orbita, a.apagao) == (
+        b.barca_x, b.alvos, b.sopro, b.onda, b.orbita, b.apagao,
+    )  # fmt: skip
+    partida.desenhar()
+    antes = partida.cena.ponto(0, 0), partida.cena.ponto(100, 100)
+    partida.tecla(pygame.K_w)
+    w, h = tela.get_size()
+    while not b.fim:
+        partida.atualizar({"sobe": True})
+        if b.passos % 25 == 0:
+            partida.desenhar()
+            x, y = partida.cena.ponto(b.foguete.x, b.foguete.y)
+            assert 0 <= x <= w and 0 <= y <= h
+    assert antes == (partida.cena.ponto(0, 0), partida.cena.ponto(100, 100))
+
+
+def test_jogador_com_motor_apagado_nao_tem_empuxo():
+    voo, eu = Voo(3, POR_CHAVE["motor"]), Jogador()
+    apagou = 0
+    while not voo.fim:
+        sem = voo.sem_motor
+        voo.passo(*eu.comandar(voo, sobe=True))
+        if sem:
+            apagou += 1
+            assert voo.foguete.motor == 0.0
+    assert apagou
+
+
+def test_da_para_vencer_so_com_o_teclado(tela):
+    partida = jogo.Partida(tela, POR_CHAVE["motor"], duelo=True, semente=7)
+    for _ in range(40):
+        partida.novo()
+        partida.tecla(pygame.K_w)
+        while not partida.resultado:
+            partida.atualizar(dedos(partida.voo))
+    assert partida.placar["P1"] >= 1 and partida.placar["IA"] >= 1
+
+
+def test_solo_espera_o_jogador_e_nao_tem_limite_de_tempo(tela):
+    partida = jogo.Partida(tela, POR_CHAVE["classico"], duelo=False, semente=1)
+    assert partida.voo_ia is None and partida.voo.tempo_max == float("inf")
+    partida.atualizar({})
+    assert partida.voo.passos == 0
+    partida.tecla(pygame.K_w)
+    while not partida.resultado:
+        partida.atualizar(dedos(partida.voo))
+    partida.desenhar()
+    assert partida.resultado == "pousou"
+
+
+def test_quem_vence():
+    def voo(fim, passos):
+        v = Voo(0, POR_CHAVE["classico"])
+        v.fim, v.passos = fim, passos
+        return v
+
+    assert vencedor(voo("pousou", 900), voo("forte", 300)) == "P1"
+    assert vencedor(voo("agua", 300), voo("missao", 900)) == "IA"
+    assert vencedor(voo("alvo", 600), voo("alvo", 900)) == "P1"
+    assert vencedor(voo("forte", 600), voo("agua", 900)) == "EMPATE"

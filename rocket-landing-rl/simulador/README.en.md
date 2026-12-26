@@ -1,0 +1,91 @@
+# Rocket Landing: open simulator
+
+🇧🇷 [Português](README.md)  ·  🇬🇧 **English**
+
+Fly a rocket and land it on the barge, alone or against the AI of the [Rocket Landing RL](../README.en.md) project. Open source, MIT license. The game's screens are in Portuguese.
+
+![Choosing a challenge and a duel: the rocket marked P1 is the player's, and the transparent one, marked IA, is the network's](../assets/simulador.gif)
+
+> A Failing-engine duel at real speed. In this video, a test autopilot presses P1's keys. I chose a duel it wins.
+
+## How to play
+
+You need Python 3.10 or newer.
+
+```bash
+git clone https://github.com/fernandopmarciano/Portfolio.git
+cd Portfolio/rocket-landing-rl/simulador
+pip install -r requirements.txt
+python jogar.py
+```
+
+The menu has three options:
+
+- **Solo Play:** practice flying and landing, with no opponent and no time limit.
+- **Vs I.A.:** you and the AI in the same flight, with the same start, wind and failures. The AI is the slightly transparent rocket. **P1** is you and **IA** is the AI.
+- **Exit:** leaves the simulator.
+
+Both modes let you pick the difficulty and the challenge. The view stays still and shows the whole map. If a rocket leaves the frame, an arrow at the edge tells how far away it is.
+
+| Key | What it does |
+|---|---|
+| **W / S** or ↑ / ↓ | Raises or lowers the throttle. It stays where you leave it |
+| **A / D** or ← / → | Rotates the rocket |
+| **T** | Turns auto-leveling on or off |
+| **R** | Repeats the same flight |
+| **N** or **ENTER** | New flight, after the end |
+| **ESC** | Goes back one screen |
+
+**Who wins the duel:** whoever completes the challenge. If both do, whoever arrives first; under 0.1 s apart is a tie.
+
+**How to land:** touch the barge with the legs at less than 5 m/s vertically and 8 m/s in total, with less than 10° of tilt and 15°/s of rotation, at least 5 m from the edge. The guide in the corner turns green for what is already within the limit. The engine does not throttle below 40% of its force: it is that or off.
+
+## The challenges
+
+| Difficulty | Challenge | What happens | AI success [95% CI] | AI time |
+|---|---|---|---|---|
+| Easy | Classic landing | Fall from the sky and land upright on the barge. | 100.00% [99.96, 100.00] | 10.5 s |
+| Easy | Target hunt | Touch the target with the rocket. | 100.00% [99.96, 100.00] | 7.0 s |
+| Easy | Fast approach | Come from afar, brake and land. | 100.00% [99.96, 100.00] | 12.4 s |
+| Medium | Low and far | Low and far: stay off the water. | 99.40% [99.23, 99.53] | 10.5 s |
+| Medium | Drifting barge | The barge moves: land on it. | 100.00% [99.96, 100.00] | 12.4 s |
+| Medium | Storm | Land in strong wind and gusts. | 100.00% [99.96, 100.00] | 12.4 s |
+| Medium | 3-target mission | Take off, hit 3 targets in order and land. | 100.00% [99.96, 100.00] | 38.1 s |
+| Hard | Upside down | Flip the rocket before the sea. | 99.20% [99.01, 99.36] | 17.1 s |
+| Hard | Almost out of fuel | Too light to hover: brake in pulses. | 99.84% [99.74, 99.90] | 9.7 s |
+| Hard | Chaos | Any place, speed, attitude and wind. | 98.45% [98.19, 98.67] | 17.3 s |
+| Hard | 10-target marathon | Ten targets and the landing on one tank. | 99.96% [99.90, 99.98] | 91.7 s |
+| Extreme | Mission impossible | 5 targets, a storm and a drifting barge. | 99.81% [99.70, 99.88] | 53.8 s |
+| Extreme | Rough sea | The deck rises and falls: time the touch. | 99.39% [99.22, 99.52] | 21.3 s |
+| Extreme | Moving target | It flies in circles: chase it or wait. | 90.80% [90.22, 91.35] | 22.1 s |
+| Extreme | Failing engine | The engine cuts out for a moment, unannounced. | 84.06% [83.33, 84.76] | 12.9 s |
+
+Each row comes from 10,000 test flights in the original project, and the time is the mean of the completed flights. The difficulty levels were set by hand with a player in mind. They were not measured with players.
+
+## The AI
+
+These are the project's two networks, with no new training. Each has 20,490 parameters and runs on NumPy alone, 10 decisions per second. In each challenge the game uses the one that does better there: [ia.json](foguete/ia.json) on the 12 main challenges and [ia_dificeis.json](foguete/ia_dificeis.json) on Rough sea, Moving target and Failing engine. The [paper](../artigo/README.en.md) tells how they were trained and measured.
+
+## The code
+
+| File | What it holds |
+|---|---|
+| [fisica.py](foguete/fisica.py) | Rocket and wind |
+| [desafios.py](foguete/desafios.py) | The starts and the difficulty levels |
+| [voo.py](foguete/voo.py) | The rules: landing, target, mission and crash |
+| [pilotos.py](foguete/pilotos.py) | The AI and the player |
+| [desenho.py](foguete/desenho.py) | Everything on screen, drawn by code |
+| [jogo.py](foguete/jogo.py) | Menu, selection and match |
+
+The physics is the original project's, rewritten for the screen plane only. The tests repeat 258 of its flights, and each ends the same way and at the same step:
+
+```bash
+pip install pytest
+python -m pytest testes
+```
+
+To measure the AI yourself, `python testes/medir_ia.py motor 1000` flies a thousand times and shows the result with its error estimate. The first name is the challenge's in `desafios.py`.
+
+## License
+
+[MIT](LICENSE), for this folder only. The rest of the portfolio has [its own license](../../LICENSE).
