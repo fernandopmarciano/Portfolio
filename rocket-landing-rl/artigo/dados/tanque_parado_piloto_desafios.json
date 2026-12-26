@@ -1,0 +1,184 @@
+{
+ "motor": "rapido",
+ "regras": "atuais",
+ "voos": 10000,
+ "semente": 2000000,
+ "resultados": {
+  "models/piloto.json": {
+   "classico": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 10.54,
+    "segundos_dp": 1.72,
+    "toque_m_s": 0.71,
+    "falhas": {},
+    "sem_solucao": 0
+   },
+   "chegada": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 12.6,
+    "segundos_dp": 1.02,
+    "toque_m_s": 0.64,
+    "falhas": {},
+    "sem_solucao": 0
+   },
+   "rasante": {
+    "n": 10000,
+    "sucesso": 99.91,
+    "ic95": [
+     99.83,
+     99.95
+    ],
+    "segundos": 10.63,
+    "segundos_dp": 2.48,
+    "toque_m_s": 0.62,
+    "falhas": {
+     "crash:tilted": 9
+    },
+    "sem_solucao": 0
+   },
+   "tempestade": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 12.67,
+    "segundos_dp": 1.03,
+    "toque_m_s": 0.64,
+    "falhas": {},
+    "sem_solucao": 0
+   },
+   "cambalhota": {
+    "n": 10000,
+    "sucesso": 98.51,
+    "ic95": [
+     98.25,
+     98.73
+    ],
+    "segundos": 17.48,
+    "segundos_dp": 1.95,
+    "toque_m_s": 0.64,
+    "falhas": {
+     "crash:water": 123,
+     "crash:danger_zone": 16,
+     "crash:hard_impact": 9,
+     "crash:tilted": 1
+    },
+    "sem_solucao": null
+   },
+   "deriva": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 12.61,
+    "segundos_dp": 1.03,
+    "toque_m_s": 0.64,
+    "falhas": {},
+    "sem_solucao": 0
+   },
+   "tanque": {
+    "n": 10000,
+    "sucesso": 99.84,
+    "ic95": [
+     99.74,
+     99.9
+    ],
+    "segundos": 9.67,
+    "segundos_dp": 0.91,
+    "toque_m_s": 2.14,
+    "falhas": {
+     "crash:danger_zone": 4,
+     "crash:tilted": 12
+    },
+    "sem_solucao": 0
+   },
+   "alvo": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 7.08,
+    "segundos_dp": 1.88,
+    "toque_m_s": 17.05,
+    "falhas": {},
+    "sem_solucao": null
+   },
+   "missao3": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 39.76,
+    "segundos_dp": 6.39,
+    "toque_m_s": 0.57,
+    "falhas": {},
+    "sem_solucao": null
+   },
+   "maratona": {
+    "n": 10000,
+    "sucesso": 99.96,
+    "ic95": [
+     99.9,
+     99.98
+    ],
+    "segundos": 91.67,
+    "segundos_dp": 10.02,
+    "toque_m_s": 0.92,
+    "falhas": {
+     "crash:water": 4
+    },
+    "sem_solucao": null
+   },
+   "impossivel": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 56.31,
+    "segundos_dp": 8.03,
+    "toque_m_s": 0.56,
+    "falhas": {},
+    "sem_solucao": null
+   },
+   "caos": {
+    "n": 10000,
+    "sucesso": 97.99,
+    "ic95": [
+     97.7,
+     98.25
+    ],
+    "segundos": 17.34,
+    "segundos_dp": 4.47,
+    "toque_m_s": 0.76,
+    "falhas": {
+     "crash:water": 106,
+     "crash:danger_zone": 12,
+     "crash:hard_impact": 17,
+     "crash:tilted": 15,
+     "out_of_bounds": 51
+    },
+    "sem_solucao": null
+   }
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "motor": "simulador aberto: python testes/medir_ia.py motor 10000",
+  "voos": 10000,
+  "semente": 3000000,
+  "resultados": {
+    "ia_dificeis": {
+      "motor": {
+        "n": 10000,
+        "sucesso": 83.94,
+        "ic95": [83.21, 84.65],
+        "segundos": 12.9,
+        "falhas": {
+          "bateu forte": 1545,
+          "girando": 27,
+          "inclinado": 22,
+          "na borda": 8,
+          "na água": 3,
+          "longe do centro": 1
+        }
+      }
+    }
+  }
+}

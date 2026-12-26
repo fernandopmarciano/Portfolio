@@ -19,6 +19,8 @@ A classical controller, hand-made for these challenges, reaches 99.93% [99.92,�
 
 Beyond those 12 there are three challenges built for the AI to lose: rough sea, moving target and failing engine. The first network completed 34.55% [34.01, 35.09] of those flights. Now [a second network flies only these three](#why-two-networks) and completes 91.42% [91.09, 91.73]. A controller tuned for them still does better: 98.19% [98.03, 98.33].
 
+**Play it and check it:** the [open simulator](simulador/README.en.md) has Solo Play and Vs I.A. on all 15 challenges, and the [paper](artigo/README.en.md) has the method, results, limitations, references and data.
+
 ---
 
 ## Technical sheet
@@ -173,6 +175,14 @@ The first version used a genetic algorithm and got stuck: on the simplest missio
 
 ## The game
 
+### Play against the AI
+
+![Choosing a challenge and a duel in the open simulator](assets/simulador.gif)
+
+> The [open simulator](simulador/README.en.md) has three options: Solo Play, Vs I.A. and Exit. You pick the difficulty and the challenge, and the AI flies beside you, slightly transparent. In this video, at real speed, a test autopilot presses P1's keys. I chose a duel it wins.
+
+### The full game
+
 You can play 15 challenges, the 12 plus the three hard ones, watch the AI or duel against it in split screen. The videos run at 2x and show the first test flights of each challenge, no cherry-picking. The engine burns fuel in every challenge. On-screen text is in Portuguese.
 
 ![The same start with the best July model and with the current AI](assets/julho_x_agora.gif)
@@ -238,6 +248,6 @@ Python, PyTorch, Stable-Baselines3, Numba, NumPy, Gymnasium, pygame, Matplotlib,
 
 ## License
 
-**All Rights Reserved** — source code in a private repository.
+**All Rights Reserved** — the project's source code is in a private repository. The exception is the [simulador](simulador/) folder, which is open source under the [MIT license](simulador/LICENSE).
 
 > Interested in the code or in a demo? Get in touch via [LinkedIn](https://www.linkedin.com/in/fernandopmarciano/).
