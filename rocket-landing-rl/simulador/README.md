@@ -10,6 +10,10 @@ Pilote um foguete e pouse na barca, sozinho ou contra a IA do projeto [Rocket La
 
 ## Como jogar
 
+**[▶ Jogar no navegador](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/)**, sem instalar nada. No celular, jogue com ele deitado.
+
+Para jogar a versão em Python, no seu computador:
+
 Precisa de Python 3.10 ou mais novo.
 
 ```bash
@@ -93,7 +97,7 @@ Para medir a IA você mesmo, `python testes/medir_ia.py motor 1000` voa mil veze
 
 ## No navegador
 
-A pasta [web](web/) tem o mesmo jogo em JavaScript, sem nenhuma biblioteca. Funciona no computador e no celular deitado, com botões de toque. Para abrir no seu computador:
+A pasta [web](web/) tem o mesmo jogo, [no ar aqui](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/), em JavaScript, sem nenhuma biblioteca. Funciona no computador e no celular deitado, com botões de toque. Para abrir no seu computador:
 
 ```bash
 python -m http.server 8000 --directory web

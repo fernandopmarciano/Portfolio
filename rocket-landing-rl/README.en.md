@@ -4,6 +4,8 @@
 
 > A 20-thousand-parameter neural network learned from scratch, in under an hour on an ordinary PC with no GPU, to land a rocket on a barge, hunt targets in mid-air and complete whole missions.
 
+**[▶ Play against the AI in the browser](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/)**
+
 [![Python](https://img.shields.io/badge/python-3.12-blue)](https://www.python.org/)
 [![Algorithm](https://img.shields.io/badge/PPO-multitask-ee4c2c)](#technical-sheet)
 [![Statistics](https://img.shields.io/badge/95%25%20CI-on%20every%20measurement-brightgreen)](#results)
@@ -176,6 +178,8 @@ The first version used a genetic algorithm and got stuck: on the simplest missio
 ## The game
 
 ### Play against the AI
+
+**[▶ Play now in the browser](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/)**, nothing to install, on a computer or a phone. The game's text is in Portuguese.
 
 ![Choosing a challenge and a duel in the open simulator](assets/simulador.gif)
 

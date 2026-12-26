@@ -10,6 +10,10 @@ Fly a rocket and land it on the barge, alone or against the AI of the [Rocket La
 
 ## How to play
 
+**[▶ Play in the browser](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/)**, nothing to install. On a phone, hold it sideways. The game's text is in Portuguese.
+
+To play the Python version on your computer:
+
 You need Python 3.10 or newer.
 
 ```bash
@@ -93,7 +97,7 @@ To measure the AI yourself, `python testes/medir_ia.py motor 1000` flies a thous
 
 ## In the browser
 
-The [web](web/) folder has the same game in JavaScript, with no libraries. It works on a computer and on a phone held sideways, with touch buttons. The game's text is in Portuguese. To open it on your computer:
+The [web](web/) folder has the same game, [live here](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/), in JavaScript, with no libraries. It works on a computer and on a phone held sideways, with touch buttons. The game's text is in Portuguese. To open it on your computer:
 
 ```bash
 python -m http.server 8000 --directory web
