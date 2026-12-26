@@ -91,6 +91,18 @@ python -m pytest testes
 
 To measure the AI yourself, `python testes/medir_ia.py motor 1000` flies a thousand times and shows the result with its error estimate. The first name is the challenge's in `desafios.py`.
 
+## In the browser
+
+The [web](web/) folder has the same game in JavaScript, with no libraries. It works on a computer and on a phone held sideways, with touch buttons. The game's text is in Portuguese. To open it on your computer:
+
+```bash
+python -m http.server 8000 --directory web
+```
+
+Then go to `http://localhost:8000`. The AI runs inside the page, which stores no data, uses no cookies and talks to no other site.
+
+The challenges, the numbers on screen and the networks come from the Python game: if you change one of them, run `python testes/exportar_web.py`. With [Node.js](https://nodejs.org) installed, the tests repeat 138 Python flights in JavaScript, by the AI and by a test player. Each one ends the same way, at the same step.
+
 ## License
 
 [MIT](LICENSE), for this folder only. The rest of the portfolio has [its own license](../../LICENSE).

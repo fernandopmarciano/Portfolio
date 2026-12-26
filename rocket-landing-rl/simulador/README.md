@@ -91,6 +91,18 @@ python -m pytest testes
 
 Para medir a IA você mesmo, `python testes/medir_ia.py motor 1000` voa mil vezes e mostra o resultado com a estimativa de erro. O primeiro nome é o do desafio em `desafios.py`.
 
+## No navegador
+
+A pasta [web](web/) tem o mesmo jogo em JavaScript, sem nenhuma biblioteca. Funciona no computador e no celular deitado, com botões de toque. Para abrir no seu computador:
+
+```bash
+python -m http.server 8000 --directory web
+```
+
+Depois é só entrar em `http://localhost:8000`. A IA roda dentro da página, que não guarda dados, não usa cookies e não fala com nenhum outro site.
+
+Os desafios, os números da tela e as redes vêm do jogo em Python: mudou um deles, rode `python testes/exportar_web.py`. Com o [Node.js](https://nodejs.org) instalado, os testes repetem no JavaScript 138 voos do Python, da IA e de um jogador de teste. Cada um termina do mesmo jeito e no mesmo passo.
+
 ## Licença
 
 [MIT](LICENSE), só para esta pasta. O resto do portfólio tem [licença própria](../../LICENSE).
