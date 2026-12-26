@@ -13,7 +13,7 @@ import pygame  # noqa: E402
 import pytest  # noqa: E402
 
 from foguete import jogo  # noqa: E402
-from foguete.desafios import DIFICULDADES, POR_CHAVE  # noqa: E402
+from foguete.desafios import DIFICULDADES, MISSAO, POR_CHAVE  # noqa: E402
 from foguete.pilotos import IA, Jogador  # noqa: E402
 from foguete.voo import Voo, vencedor  # noqa: E402
 
@@ -49,7 +49,7 @@ def test_voa_como_o_projeto_original(chave):
     ia = IA(POR_CHAVE[chave])
     assert casos
     for _, semente, fim, passos in casos:
-        voo = Voo(semente, POR_CHAVE[chave])
+        voo = Voo(semente, POR_CHAVE[chave], original=True)
         ia.recomecar()
         while not voo.fim:
             voo.passo(*ia.comandar(voo))
@@ -229,6 +229,25 @@ def test_toque_do_jogador_e_mais_tolerante(tela, queda, jogador, fim):
     assert voo.fim == fim
     partida.resultado = fim
     partida.desenhar()
+
+
+@pytest.mark.parametrize("chave", CHAVES)
+def test_largada_em_lugar_aleatorio_dentro_do_mapa(chave):
+    """No ar, muda o lugar do foguete. Nas missões muda o do barco, longe dos cantos."""
+    desafio = POR_CHAVE[chave]
+    meia, teto = desafio.mapa
+    voos = [Voo(s, desafio) for s in range(200)]
+    xs = [v.foguete.x for v in voos]
+    assert max(xs) - min(xs) > 180 and max(map(abs, xs)) < 0.95 * meia
+    if desafio.tipo == MISSAO:
+        assert all(v.foguete.x == v.barca_x and abs(v.barca_x) <= 150 for v in voos)
+        assert all(v.barca_x * v.barca_vx <= 0 for v in voos)
+    else:
+        ys = [v.foguete.y for v in voos]
+        assert max(ys) - min(ys) > 40 and (desafio.segura or max(ys) < teto)
+    for v in voos:
+        if v.alvos:
+            assert abs(v.alvos[0][0] - v.foguete.x) + abs(v.alvos[0][1] - v.foguete.y) > 20
 
 
 def test_quem_vence():

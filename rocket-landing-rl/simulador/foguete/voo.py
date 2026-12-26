@@ -49,8 +49,10 @@ class Voo:
     """A mesma semente dá a mesma largada, o mesmo vento e as mesmas falhas. O toque do
     jogador é mais tolerante."""
 
-    def __init__(self, semente, desafio, tempo_max=None, jogador=False):
+    def __init__(self, semente, desafio, tempo_max=None, jogador=False, original=False):
         d = desafio.sortear(np.random.default_rng(semente))
+        if not original:  # as largadas do projeto original quase não mudam de lugar
+            d = desafio.espalhar(d, np.random.default_rng([semente, 2]))
         self.desafio = desafio
         self.tempo_max = desafio.tempo if tempo_max is None else tempo_max
         self.barca_x, self.barca_vx = d["barca_x"], d["barca_vx"]

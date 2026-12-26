@@ -33,7 +33,7 @@ class IA:
     def __init__(self, desafio):
         """Carrega a melhor rede para este desafio: a que tem medida nele."""
         dados = next(d for d in map(ler_rede, REDES) if desafio.chave in d["medidas"])
-        self.medida = dados["medidas"][desafio.chave]  # taxa de sucesso em 10.000 voos, e IC 95%
+        self.medida = dados["medidas"][desafio.chave]  # taxa de sucesso em 2.000 voos, e IC 95%
         pesos, self.camadas, i = np.array(dados["pesos"]), [], 0
         for n, m in zip(dados["camadas"], dados["camadas"][1:]):
             w, b = pesos[i : i + n * m].reshape(n, m), pesos[i + n * m : i + n * m + m]
