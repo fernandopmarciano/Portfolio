@@ -7,8 +7,8 @@
 [![Python](https://img.shields.io/badge/python-3.12-blue)](https://www.python.org/)
 [![Algorithm](https://img.shields.io/badge/PPO-multitask-ee4c2c)](#technical-sheet)
 [![Statistics](https://img.shields.io/badge/95%25%20CI-on%20every%20measurement-brightgreen)](#results)
-[![Tests](https://img.shields.io/badge/tests-655-brightgreen)](#how-i-back-the-numbers)
-[![Version](https://img.shields.io/badge/version-0.13.0-informational)](#)
+[![Tests](https://img.shields.io/badge/tests-739-brightgreen)](#how-i-back-the-numbers)
+[![Version](https://img.shields.io/badge/version-0.18.0-informational)](#)
 [![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red)](#license)
 
 | 99.72% [99.69, 99.75] | 99.49% ± 0.27 [98.82, 100.00] | 50 to 56 minutes | about 1,600 times |
@@ -16,6 +16,8 @@
 | of flights completed, averaged over 12 challenges (95% CI) | averaged over 3 trainings from scratch: the result is repeatable (± SD, 95% CI) | of training, no GPU | faster than the original simulator, core for core |
 
 A classical controller, hand-made for these challenges, reaches 99.93% [99.92, 99.95]: [what the AI does better, and what it does not](#wouldnt-a-classical-controller-do-the-same).
+
+Beyond those 12 there are three challenges built for the AI to lose: rough sea, moving target and failing engine. The first network completed 34.55% [34.01, 35.09] of those flights. Now [a second network flies only these three](#why-two-networks) and completes 91.42% [91.09, 91.73]. A controller tuned for them still does better: 98.19% [98.03, 98.33].
 
 ---
 
@@ -25,13 +27,13 @@ A classical controller, hand-made for these challenges, reaches 99.93% [99.92,�
 |---|---|
 | **Problem** | Control a rocket in the screen plane: land, hunt targets and complete missions |
 | **Physics** | Rigid body with drag, wind and gusts, an engine that only throttles between 0.4 and 1.0 of its thrust, and mass that drops as fuel burns. The equations have 6 degrees of freedom; the flight uses 3, two of position and one of rotation |
-| **Type of training** | Deep reinforcement learning, model-free, on-policy and multitask: 23 scenarios at once |
+| **Type of training** | Deep reinforcement learning, model-free, on-policy and multitask: 23 scenarios at once (26 for the second network) |
 | **Algorithm** | PPO (Proximal Policy Optimization) with GAE, in PyTorch and Stable-Baselines3 |
-| **Network** | Actor-critic, two MLPs with tanh activation. Actor 20 → 128 → 128 → 10, with 20,490 parameters. Critic 20 → 128 → 128 → 1, with 19,329, used only in training |
+| **Network** | Actor-critic, two MLPs with tanh activation. Actor 20 → 128 → 128 → 10, with 20,490 parameters. Critic 20 → 128 → 128 → 1, with 19,329, used only in training. The game has two networks of this shape: one flies the 12 challenges, the other [only the three hard ones](#why-two-networks) |
 | **Input** | 20 variables: distance and velocity to the goal, attitude, rotation, thrust-to-weight ratio, current goal and the next one |
 | **Output** | 5 throttle levels × 5 tilt levels, 10 decisions per second |
 | **Optimization** | Adam, learning rate 5·10⁻⁴ with linear decay, minibatches of 4,096, 4 epochs per rollout, gradient norm clipped at 0.5 |
-| **Hyperparameters** | clip 0.2 · λ 0.95 · γ 0.998 · target KL 0.03 · entropy from 0.01 to 0.0005 |
+| **Hyperparameters** | clip 0.2 · λ 0.95 · γ 0.998 (0.9995 for the second network) · target KL 0.03 · entropy from 0.01 to 0.0005 |
 | **Reward** | Potential-based shaping (Ng et al., 1999), a bonus per completed goal and a penalty proportional to how hard the crash is |
 | **Generalization** | Automatic curriculum, with more flights on what the AI is currently learning, plus domain randomization of wind, fuel, barge and starting state |
 | **Simulator** | Built in-house, RK4 integrator at 50 Hz, compiled with Numba: 1,024 rockets in parallel, about 5 million steps per second |
@@ -47,7 +49,7 @@ A classical controller, hand-made for these challenges, reaches 99.93% [99.92,�
 
 **What counts as a completed flight.** Landing: the legs or the engine touch the barge at less than 5 m/s vertically and 8 m/s in total, tilted less than 10° and rotating slower than 15°/s, at least 5 m from the edge. Target: some part of the rocket comes within 8 m of its center. Mission: every target, in order, plus the landing. Any other ending is a failure, including running out of time.
 
-July is the previous version: six models, one for each flying style. The current AI is **a single network** for everything.
+July is the previous version: six models, one for each flying style. On these 12 challenges, the current AI is **a single network**.
 
 | Comparison, in completed flights | July | Current AI |
 |---|---|---|
@@ -111,6 +113,40 @@ Duel: the same starts; whoever completes the flight wins and, if both do, whoeve
 
 </details>
 
+### Three challenges built for the AI to lose
+
+The 12 challenges became easy. I created three more, with the same starts as Fast approach, Target hunt and Classic landing, and one twist in each:
+
+- **Rough sea.** The deck rises and falls by up to 4 m each way, in waves of 4 to 5 s.
+- **Moving target.** It flies in circles of 60 to 80 m in radius, at 27 to 50 m/s.
+- **Failing engine.** Every 3 to 5 s the engine cuts out for 0.3 to 0.5 s, without warning.
+
+![The three hard challenges: on the left, the controller tuned for them; on the right, the game AI](assets/novos.gif)
+
+> The first test flight of each challenge, at 2x, no cherry-picking. On the left, the controller tuned for them; on the right, the AI. In all three, both complete the flight and the AI finishes first.
+
+Over 10,000 flights per challenge, the tuned controller completes the most:
+
+| Pilot | Rough sea | Moving target | Failing engine |
+| --- | --- | --- | --- |
+| **AI of the game here: the second network** | 99.39% [99.22, 99.52] | 90.80% [90.22, 91.35] | 84.06% [83.33, 84.76] |
+| The network of the 12 challenges | 49.67% [48.69, 50.65] | 43.05% [42.08, 44.02] | 10.93% [10.33, 11.56] |
+| **Controller tuned for these challenges** | 100.00% [99.96, 100.00] | 95.18% [94.74, 95.58] | 99.38% [99.21, 99.52] |
+| Calm controller | 94.95% [94.50, 95.36] | 49.09% [48.11, 50.07] | 90.19% [89.59, 90.76] |
+| Precise controller | 86.09% [85.40, 86.75] | 90.41% [89.82, 90.97] | 5.55% [5.12, 6.02] |
+| Fast controller | 17.58% [16.85, 18.34] | 90.41% [89.82, 90.97] | 2.25% [1.98, 2.56] |
+| Starts nobody completed | 0 of 10,000 | 0 of 10,000 | 42 of 10,000 |
+
+- **All three can be won.** The tuned controller is the same law, with its gains redone for these challenges, and it reads the same 20 variables as the AI.
+- **In duels, the AI wins more often.** Against the tuned controller, it wins 72.11% [71.60, 72.61] of the duels over the three challenges: with the rough sea and the failing engine, it finishes first.
+- **These challenges stay out of the average of the 12.** I chose their difficulty on training flights, on purpose, to tell the pilots apart.
+
+### Why two networks
+
+I tried three times to have a single network for everything, and none passed the rules I wrote before each test. A network that learns caution on the hard challenges is cautious everywhere, and on the 12 challenges that only costs time. The network does not know which challenge it is in, but the game does. So each network flies only where it is good.
+
+The second network is the best of 138 saved along six trainings, chosen on flights kept apart from the test. The number belongs to this network, not to the method: another training may give another one. And it is not good at everything: on the 12 challenges it would complete 93.82% [93.68, 93.96] of the flights, against 99.72% [99.69, 99.75] for the first one.
+
 ---
 
 ## How I got here
@@ -124,20 +160,20 @@ The first version used a genetic algorithm and got stuck: on the simplest missio
 | In the highest phases, the wind pushed along an axis the AI could neither see nor control | Flight in the screen plane, and a search that measures how many starts have a solution |
 | The original simulator was too slow to experiment with | The same game compiled and batched, about 1,600 times faster |
 | With a longer horizon, the AI started to hover next to the target until time ran out | Stronger incentive over the last few meters |
-| Each task had its own model | One network for everything |
+| Each task had its own model | One network for the 12 challenges |
 
 ### How I back the numbers
 
 - **Separate seeds** for training, for choosing the model and for testing. The test takes no part in any choice.
 - **10,000 flights per challenge**, with Wilson intervals. Across trainings, mean, standard deviation and Student's t interval.
 - **The fast simulator is identical to the game**, step by step, and an automated test rejects any difference.
-- **655 automated tests**, including one that rejects any published percentage without an error or without source data.
+- **739 automated tests**, including one that rejects any published percentage without an error or without source data.
 
 ---
 
 ## The game
 
-You can play the 12 challenges, watch the AI or duel against it in split screen. The videos run at 2x and show the first test flights of each challenge, no cherry-picking. The engine burns fuel in every challenge. On-screen text is in Portuguese.
+You can play 15 challenges, the 12 plus the three hard ones, watch the AI or duel against it in split screen. The videos run at 2x and show the first test flights of each challenge, no cherry-picking. The engine burns fuel in every challenge. On-screen text is in Portuguese.
 
 ![The same start with the best July model and with the current AI](assets/julho_x_agora.gif)
 
@@ -164,7 +200,8 @@ You can play the 12 challenges, watch the AI or duel against it in split screen.
 ## Limits
 
 - **The flight is in the screen plane.** The equations have 6 degrees of freedom, the game uses 3.
-- **The 12 challenges no longer tell the AI apart from a good classical controller.** Harder ones are needed.
+- **The 12 challenges no longer tell the AI apart from a good classical controller.** The three hard ones do, and there the tuned controller still wins. Their difficulty was chosen for the first network to lose.
+- **The game AI is two networks, and neither knows which challenge it is in.** The game picks one by the name of the challenge. On a real rocket, someone would have to know in advance that the engine is going to fail.
 - **"Never trained" means a new combination of conditions** in the same simulator. It is not different physics.
 - **The hardest challenge is Chaos**, at 98.45% [98.19, 98.67]. That is 155 failures in 10,000 flights: 80 in the water, 50 outside the flight area, 13 tilted at touchdown, 6 on the edge of the barge and 6 from hitting too hard.
 - **Not every training turns out the same.** On the marathon, the three seeds range from 96.54% [96.16, 96.88] to 99.96% [99.90, 99.98].
@@ -175,14 +212,14 @@ You can play the 12 challenges, watch the AI or duel against it in split screen.
 
 ```mermaid
 flowchart LR
-    A["23 scenarios<br/>automatic curriculum"] --> B["Batched simulator<br/>1,024 rockets"]
+    A["23 or 26 scenarios<br/>automatic curriculum"] --> B["Batched simulator<br/>1,024 rockets"]
     B -- "20 variables" --> C["Network<br/>20-128-128-10"]
     C -- "throttle and tilt<br/>10 times per second" --> B
     B -- "reward" --> D["PPO + Adam"]
     D -- "updates" --> C
     C --> E["Selection<br/>its own seeds"]
     E --> F["Test<br/>10,000 flights per challenge"]
-    F --> G["Game"]
+    F --> G["Game<br/>one network for the 12 challenges<br/>another for the three hard ones"]
 ```
 
 ---
