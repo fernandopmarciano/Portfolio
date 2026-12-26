@@ -6,19 +6,12 @@ import random
 import pygame
 
 from foguete.desafios import DIFICULDADES, POR_CHAVE
-from foguete.desenho import (
-    AZUL,
-    BRANCO,
-    CINZA,
-    OURO,
-    VERDE,
-    VERMELHO,
-    Cena,
-    escrever,
-    numero,
-    painel,
-)
+from foguete.desenho import Cena, painel
 from foguete.pilotos import IA, Jogador
+from foguete.visual import (
+    AZUL, BRANCO, CINZA, CORES, ESCURO, OURO, VERDE, VERMELHO, caixa, escrever, fundo, mar,
+    misturar, numero, nuvens, teclas, titulo,
+)  # fmt: skip
 from foguete.voo import FIM, Voo, vencedor
 
 TAMANHO, QUADROS = (1280, 720), 50
@@ -30,7 +23,6 @@ MENU = [
     ("Vs I.A.", "Você contra a IA, no mesmo voo. A IA é o foguete transparente."),
     ("Exit", "Sair do simulador."),
 ]
-CORES = {"Fácil": VERDE, "Médio": AZUL, "Difícil": OURO, "Extremo": VERMELHO}
 TECLAS = {
     "sobe": (pygame.K_w, pygame.K_UP),
     "desce": (pygame.K_s, pygame.K_DOWN),
@@ -46,6 +38,12 @@ def abrir_janela(tamanho=TAMANHO):
     return pygame.display.set_mode(tamanho, pygame.RESIZABLE)
 
 
+def intervalo(valor, ic95, unidade):
+    """O valor e o erro dele: 13,17 s [13,08; 13,26] (IC 95%)."""
+    a, b = ic95
+    return f"{numero(valor, 2)}{unidade} [{numero(a, 2)}; {numero(b, 2)}]"
+
+
 def sortear_semente():
     return random.randrange(10**9)
 
@@ -54,7 +52,7 @@ class Menu:
     """As três opções, com a IA voando ao fundo."""
 
     def __init__(self, tela):
-        self.escolhido, self.caixas = 0, []
+        self.escolhido, self.caixas, self.quadro = 0, [], 0
         self.desafio = POR_CHAVE["classico"]
         self.ia = IA(self.desafio)
         self._voar(tela)
@@ -73,8 +71,8 @@ class Menu:
         return MENU[self.escolhido][0] if tecla in CONFIRMA else None
 
     def mouse(self, onde, clicou):
-        for k, caixa in enumerate(self.caixas):
-            if caixa.collidepoint(onde):
+        for k, area in enumerate(self.caixas):
+            if area.collidepoint(onde):
                 self.escolhido = k
                 return MENU[k][0] if clicou else None
         return None
@@ -86,24 +84,30 @@ class Menu:
             self._voar(tela)
         self.cena.desenhar([(self.voo, "", BRANCO, 255)])
         w, h = tela.get_size()
-        sombra = pygame.Surface((w, h), pygame.SRCALPHA)
-        sombra.fill((8, 12, 30, 130))
-        tela.blit(sombra, (0, 0))
-        escrever(tela, "ROCKET LANDING", 84, BRANCO, centro=(w // 2, h // 5))
+        self.quadro += 1
+        balanco = round(5 * math.sin(self.quadro / 28))
+        titulo(tela, "ROCKET LANDING", w // 11, (w // 2, h // 5 + balanco), cor=OURO)
+        escrever(tela, "pouse na barca antes da IA", 30, BRANCO, centro=(w // 2, round(h * 0.31)))
         self.caixas = []
         for k, (nome, _) in enumerate(MENU):
-            caixa = pygame.Rect(0, 0, 340, 66)
-            caixa.center = w // 2, round(h * 0.42) + 84 * k
             ligado = k == self.escolhido
-            fundo = (38, 66, 128) if ligado else (18, 24, 50)
-            pygame.draw.rect(tela, fundo, caixa, border_radius=10)
-            pygame.draw.rect(tela, AZUL if ligado else (62, 74, 112), caixa, 2, border_radius=10)
-            escrever(tela, nome, 42, BRANCO if ligado else CINZA, centro=caixa.center)
-            self.caixas.append(caixa)
+            area = pygame.Rect(0, 0, 380 if ligado else 330, 68)
+            area.center = w // 2, round(h * 0.44) + 84 * k
+            cor = (VERDE, AZUL, VERMELHO)[k]
+            fundo_ = misturar(ESCURO, cor, 0.42 if ligado else 0.1)
+            caixa(tela, area, fundo_, cor if ligado else misturar(ESCURO, cor, 0.5), 235, 18, 3)
+            escrever(tela, nome, 46, BRANCO if ligado else CINZA, centro=area.center)
+            if ligado:  # duas setas apontam a opção escolhida
+                for lado in (-1, 1):
+                    x = area.centerx + lado * (area.w // 2 + 20 + balanco)
+                    seta = [(x, area.centery - 12), (x, area.centery + 12)]
+                    pygame.draw.polygon(tela, cor, [*seta, (x - lado * 14, area.centery)])
+            self.caixas.append(area)
         frase = MENU[self.escolhido][1]
-        escrever(tela, frase, 27, OURO, centro=(w // 2, round(h * 0.42) + 252))
-        dica = "Setas ou mouse escolhem     ENTER confirma"
-        escrever(tela, dica, 22, CINZA, centro=(w // 2, h - 30))
+        escrever(tela, frase, 28, BRANCO, centro=(w // 2, round(h * 0.44) + 244), placa=True)
+        teclas(
+            tela, [("W S", "escolhe"), ("ENTER", "confirma"), ("ESC", "volta")], (w // 2, h - 34)
+        )
 
 
 class Escolha:
@@ -112,7 +116,7 @@ class Escolha:
     NIVEIS = list(DIFICULDADES)
 
     def __init__(self):
-        self.coluna = self.linha = 0
+        self.coluna = self.linha = self.quadro = 0
         self.caixas = {}
 
     @property
@@ -133,45 +137,54 @@ class Escolha:
         return self.desafio if tecla in CONFIRMA else None
 
     def mouse(self, onde, clicou):
-        for (coluna, linha), caixa in self.caixas.items():
-            if caixa.collidepoint(onde):
+        for (coluna, linha), area in self.caixas.items():
+            if area.collidepoint(onde):
                 self.coluna, self.linha = coluna, linha
                 return self.desafio if clicou else None
         return None
 
     def desenhar(self, tela, duelo):
         w, h = tela.get_size()
-        tela.fill((12, 16, 38))
-        titulo = ("Vs I.A." if duelo else "Solo Play") + ":  escolha a dificuldade"
-        escrever(tela, titulo, 46, BRANCO, centro=(w // 2, 52))
-        largura, alto = (w - 60) // len(self.NIVEIS), (h - 290) // 4
-        for c, nivel in enumerate(self.NIVEIS):
-            x = 30 + c * largura
-            cor = CORES[nivel] if c == self.coluna else CINZA
-            escrever(tela, nivel.upper(), 32, cor, centro=(x + largura // 2, 122))
-            pygame.draw.line(tela, cor, (x + 12, 146), (x + largura - 12, 146), 3)
-            for k, desafio in enumerate(DIFICULDADES[nivel]):
-                caixa = pygame.Rect(x + 8, 162 + k * alto, largura - 16, alto - 12)
-                ligado = (c, k) == (self.coluna, self.linha)
-                fundo = (34, 48, 96) if ligado else (20, 26, 54)
-                pygame.draw.rect(tela, fundo, caixa, border_radius=9)
-                borda = CORES[nivel] if ligado else (48, 58, 94)
-                pygame.draw.rect(tela, borda, caixa, 2, border_radius=9)
-                tamanho = 29 if largura > 260 else 23
-                tom = BRANCO if ligado else CINZA
-                escrever(tela, desafio.titulo, tamanho, tom, centro=caixa.center)
-                self.caixas[c, k] = caixa
-        escrever(tela, self.desafio.frase, 32, OURO, centro=(w // 2, h - 100))
-        if duelo:
-            m = IA(self.desafio).medida
-            a, b = m["ic95"]
-            texto = (
-                f"A IA completa {numero(m['sucesso'], 2)}% [{numero(a, 2)}; {numero(b, 2)}] "
-                f"destes voos, em {numero(m['segundos'], 0)} s"
-            )
-            escrever(tela, texto, 25, AZUL, centro=(w // 2, h - 66))
-        dica = "Setas ou mouse escolhem     ENTER voa     ESC volta"
-        escrever(tela, dica, 22, CINZA, centro=(w // 2, h - 28))
+        self.quadro += 1
+        nivel = self.NIVEIS[self.coluna]  # o céu ao fundo é o da dificuldade
+        tela.blit(fundo((w, h), nivel), (0, 0))
+        nuvens(tela, nivel, self.quadro * 0.3)
+        mar(tela, nivel, self.quadro)
+        titulo(tela, "Vs I.A." if duelo else "Solo Play", 62, (w // 2, 44))
+        largura, alto = (w - 40) // len(self.NIVEIS), min((h - 262) // 4, 122)
+        for c, nome in enumerate(self.NIVEIS):
+            x, cor = 20 + c * largura, CORES[nome]
+            faixa = pygame.Rect(x + 6, 84, largura - 12, 40)
+            ligada = c == self.coluna
+            caixa(tela, faixa, misturar(ESCURO, cor, 0.5 if ligada else 0.15), cor, 225, 10)
+            escrever(tela, nome.upper(), 30, BRANCO, centro=faixa.center)
+            for k, desafio in enumerate(DIFICULDADES[nome]):
+                area = pygame.Rect(x + 6, 132 + k * alto, largura - 12, alto - 8)
+                self._cartao(tela, area, desafio, cor, (c, k) == (self.coluna, self.linha))
+                self.caixas[c, k] = area
+        escrever(tela, self.desafio.frase, 34, OURO, centro=(w // 2, h - 100), placa=True)
+        nota = "Os números são da IA: voos completos e tempo médio, com a margem de erro (IC 95%)"
+        escrever(tela, nota, 21, BRANCO, centro=(w // 2, h - 68))
+        teclas(tela, [("W A S D", "escolhe"), ("ENTER", "voa"), ("ESC", "volta")], (w // 2, h - 30))
+
+    def _cartao(self, tela, area, desafio, cor, ligado):
+        """O nome do desafio, quantos voos a IA completa nele e em quanto tempo."""
+        fundo_ = misturar(ESCURO, cor, 0.3 if ligado else 0.05)
+        caixa(tela, area, fundo_, cor if ligado else misturar(ESCURO, cor, 0.4), 230, 12, 3)
+        tamanho = 30 if area.w > 260 else 24
+        meio = area.y + round(area.h * 0.27)
+        tom = BRANCO if ligado else misturar(CINZA, BRANCO, 0.5)
+        escrever(tela, desafio.titulo, tamanho, tom, centro=(area.centerx, meio))
+        m = IA(desafio).medida
+        linhas = (
+            ("completa", intervalo(m["sucesso"], m["ic95"], "%"), VERDE),
+            ("tempo", intervalo(m["segundos"], m["segundos_ic95"], " s"), AZUL),
+        )
+        pequeno = 22 if area.w > 260 else 17
+        for k, (nome, valor, tinta) in enumerate(linhas):
+            y = area.y + round(area.h * (0.5 + 0.22 * k))
+            escrever(tela, nome, pequeno, CINZA, canto=(area.x + 12, y))
+            escrever(tela, valor, pequeno, tinta, direita=(area.right - 12, y))
 
 
 class Partida:
@@ -235,28 +248,42 @@ class Partida:
         if self.resultado:
             self._final(tela, w, h)
         elif self.esperando:
-            frase = self.desafio.frase
-            escrever(tela, frase, 30, BRANCO, centro=(w // 2, h - 74), placa=True)
-            teclas = "Segure W: acelera     Solte: a gravidade leva     A/D: inclina     Aperte uma para começar"
-            escrever(tela, teclas, 26, OURO, centro=(w // 2, h - 34), placa=True)
+            escrever(tela, self.desafio.frase, 32, OURO, centro=(w // 2, h - 82), placa=True)
+            ajuda = [("W", "segure: acelera"), ("A D", "inclina"), ("T", "nivela"),
+                     ("V", "velocidade")]  # fmt: skip
+            teclas(tela, ajuda, (w // 2, h - 34))
+            if self.cena.quadro // 30 % 2 == 0:
+                texto = "Aperte W para começar"
+                escrever(tela, texto, 38, BRANCO, centro=(w // 2, h // 2), placa=True)
 
     def _placar(self, tela, w):
-        """No alto: o desafio. À direita: relógio, alvos e fim de cada um."""
-        titulo = self.desafio.titulo
-        if self.duelo:
-            titulo += f"     P1  {self.placar['P1']} x {self.placar['IA']}  IA"
-        escrever(tela, titulo, 32, BRANCO, centro=(w // 2, 28), placa=True)
+        """No alto: o desafio e o placar. À direita: relógio, alvos e fim de cada um."""
+        cor = CORES[self.cena.nivel]
+        area = pygame.Rect(0, 0, 330, 44)
+        area.midtop = w // 2, 12
+        caixa(tela, area, misturar(ESCURO, cor, 0.25), cor)
+        escrever(tela, self.desafio.titulo, 32, BRANCO, centro=area.center)
         linhas = [(self.voo, "P1", VERDE)]
         if self.duelo:
             linhas.append((self.voo_ia, "IA", AZUL))
+            for lado, (nome, cor) in ((-1, ("P1", VERDE)), (1, ("IA", AZUL))):
+                pontos = pygame.Rect(0, 0, 84, 44)
+                pontos.midtop = w // 2 + lado * 212, 12
+                caixa(tela, pontos, misturar(ESCURO, cor, 0.3), cor)
+                escrever(tela, f"{nome} {self.placar[nome]}", 32, BRANCO, centro=pontos.center)
         for k, (voo, nome, cor) in enumerate(linhas):
-            texto = f"{nome}   {numero(voo.segundos)} s"
-            if voo.alvos:
-                texto += f"   alvos {voo.acertos}/{len(voo.alvos)}"
-            escrever(tela, texto, 26, cor, centro=(w - 120, 30 + 62 * k), placa=True)
+            area = pygame.Rect(w - 224, 14 + 72 * k, 210, 64)
+            caixa(tela, area, misturar(ESCURO, cor, 0.12), misturar(ESCURO, cor, 0.7))
+            escrever(tela, nome, 30, cor, canto=(area.x + 14, area.y + 10))
+            relogio = f"{numero(voo.segundos)} s"
+            escrever(tela, relogio, 30, BRANCO, direita=(area.right - 14, area.y + 10))
             if voo.fim:
                 tom = VERDE if voo.venceu else VERMELHO
-                escrever(tela, FIM[voo.fim], 23, tom, centro=(w - 120, 59 + 62 * k), placa=True)
+                escrever(tela, FIM[voo.fim], 20, tom, canto=(area.x + 14, area.y + 41))
+                continue
+            for j in range(len(voo.alvos)):  # uma bolinha por alvo, cheia quando ele acertou
+                centro = area.x + 22 + 20 * j, area.y + 47
+                pygame.draw.circle(tela, OURO, centro, 7, 0 if j < voo.acertos else 2)
 
     def _final(self, tela, w, h):
         if self.duelo:
@@ -267,15 +294,15 @@ class Partida:
             }[self.resultado]
         else:
             texto, cor = FIM[self.voo.fim], VERDE if self.voo.venceu else VERMELHO
-        escrever(tela, texto, 60, cor, centro=(w // 2, 190), placa=True)
+        titulo(tela, texto, 78, (w // 2, h // 3), cor)
         if self.voo.fim == "forte":
             f, limite = self.voo.foguete, self.voo.toque
             vy = abs(f.vy - self.voo.conves_vy)
             v, maximo = (vy, limite.vy) if vy >= limite.vy else (math.hypot(f.vx, vy), limite.v)
             batida = f"Você tocou a {numero(v)} m/s. O máximo é {numero(maximo, 0)}."
-            escrever(tela, batida, 30, OURO, centro=(w // 2, 244), placa=True)
-        dica = "R repete este voo     N ou ENTER voo novo     ESC desafios"
-        escrever(tela, dica, 26, BRANCO, centro=(w // 2, h - 34), placa=True)
+            escrever(tela, batida, 30, OURO, centro=(w // 2, h // 3 + 62), placa=True)
+        ajuda = [("R", "repete este voo"), ("ENTER", "voo novo"), ("ESC", "desafios")]
+        teclas(tela, ajuda, (w // 2, h - 34))
 
     def tecla(self, tecla):
         if tecla in DE_VOO:
@@ -316,7 +343,7 @@ class Jogo:
         if e.type == pygame.QUIT:
             self.aberto = False
         elif e.type == pygame.VIDEORESIZE:
-            self.tela = abrir_janela((max(e.w, 900), max(e.h, 600)))
+            self.tela = abrir_janela((max(e.w, 1100), max(e.h, 620)))
             self.menu.cena.redimensionar(self.tela)
             if self.partida:
                 self.partida.redimensionar(self.tela)

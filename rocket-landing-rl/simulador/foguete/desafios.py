@@ -203,6 +203,7 @@ FORA_DO_JOGO = [
     ),
 ]  # fmt: skip
 POR_CHAVE = {d.chave: d for lista in DIFICULDADES.values() for d in lista}
+NIVEL = {d.chave: nivel for nivel, lista in DIFICULDADES.items() for d in lista}
 
 
 def vaivem(t, tamanho, ritmo, fase):

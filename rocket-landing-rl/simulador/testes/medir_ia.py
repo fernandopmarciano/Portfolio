@@ -5,6 +5,7 @@ import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from statistics import mean, stdev
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -47,7 +48,7 @@ if __name__ == "__main__":
         texto = f"{p:.2f}% [{a:.2f}; {b:.2f}]".replace(".", ",")
         print(f"{FIM[fim]:32} {k:6} de {n}   {texto}")
     tempos = [t for fim, t in voos if fim in SUCESSO]
-    if tempos:
-        print(
-            f"Tempo médio dos voos concluídos: {sum(tempos) / len(tempos):.1f} s".replace(".", ",")
-        )
+    if len(tempos) > 1:
+        media, erro = mean(tempos), 1.959964 * stdev(tempos) / math.sqrt(len(tempos))
+        texto = f"{media:.2f} s [{media - erro:.2f}; {media + erro:.2f}]".replace(".", ",")
+        print(f"Tempo médio dos voos completos, com IC 95%: {texto}")

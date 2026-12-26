@@ -264,6 +264,14 @@ def test_depois_do_alvo_ainda_falta_pousar(chave):
     assert "missao" in fins and "alvo" not in fins
 
 
+@pytest.mark.parametrize("chave", CHAVES)
+def test_acerto_e_tempo_da_ia_tem_erro(chave):
+    m = IA(POR_CHAVE[chave]).medida
+    assert m["ic95"][0] <= m["sucesso"] <= m["ic95"][1] and m["ic95"][0] < m["ic95"][1]
+    assert m["segundos_ic95"][0] < m["segundos"] < m["segundos_ic95"][1]
+    assert jogo.intervalo(1.5, (1.25, 1.75), " s") == "1,50 s [1,25; 1,75]"
+
+
 def test_quem_vence():
     def voo(fim, passos):
         v = Voo(0, POR_CHAVE["classico"])

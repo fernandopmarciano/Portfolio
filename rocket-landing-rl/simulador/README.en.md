@@ -47,24 +47,24 @@ Both modes let you pick the difficulty and the challenge. The view stays still a
 
 ## The challenges
 
-| Difficulty | Challenge | What happens | AI success [95% CI] | AI time |
+| Difficulty | Challenge | What happens | AI success [95% CI] | AI mean time [95% CI] |
 |---|---|---|---|---|
-| Easy | Classic landing | Fall from the sky and land upright on the barge. | 100.00% [99.81, 100.00] | 13.2 s |
-| Easy | Target hunt | Hit the target and land on the barge. | 100.00% [99.81, 100.00] | 21.6 s |
-| Easy | Fast approach | Come from afar, brake and land. | 100.00% [99.81, 100.00] | 13.5 s |
-| Medium | Low and far | Low and far: stay off the water. | 99.30% [98.83, 99.58] | 10.5 s |
-| Medium | Drifting barge | The barge moves: land on it. | 100.00% [99.81, 100.00] | 13.5 s |
-| Medium | Storm | Land in strong wind and gusts. | 100.00% [99.81, 100.00] | 13.6 s |
-| Hard | Upside down | Flip the rocket before the sea. | 98.75% [98.16, 99.15] | 17.6 s |
-| Hard | Almost out of fuel | Too light to hover: brake in pulses. | 96.50% [95.60, 97.22] | 9.9 s |
-| Extreme | 5 targets + landing | Take off, hit 5 targets in a storm and land. | 99.95% [99.72, 99.99] | 53.8 s |
-| Extreme | Rough sea | The deck rises and falls: time the touch. | 99.60% [99.21, 99.80] | 22.9 s |
-| Extreme | Moving target | It flies in circles: hit it, then land. | 88.55% [87.08, 89.87] | 40.9 s |
-| Extreme | Failing engine | The engine cuts out for a moment, unannounced. | 80.00% [78.19, 81.69] | 16.7 s |
+| Easy | Classic landing | Fall from the sky and land upright on the barge. | 100.00% [99.81, 100.00] | 13.17 s [13.10, 13.23] |
+| Easy | Target hunt | Hit the target and land on the barge. | 100.00% [99.81, 100.00] | 21.61 s [21.47, 21.76] |
+| Easy | Fast approach | Come from afar, brake and land. | 100.00% [99.81, 100.00] | 13.52 s [13.46, 13.58] |
+| Medium | Low and far | Low and far: stay off the water. | 99.30% [98.83, 99.58] | 10.52 s [10.40, 10.64] |
+| Medium | Drifting barge | The barge moves: land on it. | 100.00% [99.81, 100.00] | 13.53 s [13.47, 13.59] |
+| Medium | Storm | Land in strong wind and gusts. | 100.00% [99.81, 100.00] | 13.61 s [13.55, 13.67] |
+| Hard | Upside down | Flip the rocket before the sea. | 98.75% [98.16, 99.15] | 17.55 s [17.46, 17.65] |
+| Hard | Almost out of fuel | Too light to hover: brake in pulses. | 96.50% [95.60, 97.22] | 9.89 s [9.85, 9.93] |
+| Extreme | 5 targets + landing | Take off, hit 5 targets in a storm and land. | 99.95% [99.72, 99.99] | 53.81 s [53.48, 54.14] |
+| Extreme | Rough sea | The deck rises and falls: time the touch. | 99.60% [99.21, 99.80] | 22.85 s [22.63, 23.08] |
+| Extreme | Moving target | It flies in circles: hit it, then land. | 88.55% [87.08, 89.87] | 40.94 s [40.22, 41.65] |
+| Extreme | Failing engine | The engine cuts out for a moment, unannounced. | 80.00% [78.19, 81.69] | 16.74 s [16.62, 16.86] |
 
 **The start changes on every flight.** In the air, the rocket appears at a random place on the map. When you take off from the barge, it is the barge that changes place, staying away from the corners. In the duel, you and the AI leave together from the same point.
 
-Each row comes from 2,000 AI flights in this simulator, with these starts, and the time is the mean of the completed flights. The networks were not retrained. In the original project the rocket starts within narrower ranges, and the target challenges end at the target, with no landing, so the numbers in the [paper](../artigo/README.en.md) are different. The difficulty levels were set by hand with a player in mind. They were not measured with players.
+Each row comes from 2,000 AI flights in this simulator, with these starts, and the time is the mean of the completed flights. Both have 95% confidence intervals, on the game's screen too. The networks were not retrained. In the original project the rocket starts within narrower ranges, and the target challenges end at the target, with no landing, so the numbers in the [paper](../artigo/README.en.md) are different. The difficulty levels were set by hand with a player in mind. They were not measured with players.
 
 ## The AI
 
@@ -78,7 +78,8 @@ These are the project's two networks, with no new training. Each has 20,490 para
 | [desafios.py](foguete/desafios.py) | The starts and the difficulty levels |
 | [voo.py](foguete/voo.py) | The rules: landing, target, mission and crash |
 | [pilotos.py](foguete/pilotos.py) | The AI and the player |
-| [desenho.py](foguete/desenho.py) | Everything on screen, drawn by code |
+| [visual.py](foguete/visual.py) | Colors, lettering, boxes and each difficulty's scenery |
+| [desenho.py](foguete/desenho.py) | The flight on screen: rockets, barge, wind and panel. All drawn by code |
 | [jogo.py](foguete/jogo.py) | Menu, selection and match |
 
 The physics is the original project's, rewritten for the screen plane only. The tests repeat 258 of its flights, with its own starts, and each ends the same way and at the same step:

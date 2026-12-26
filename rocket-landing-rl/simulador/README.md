@@ -47,24 +47,24 @@ Nos dois modos você escolhe a dificuldade e o desafio. A tela fica parada e mos
 
 ## Os desafios
 
-| Dificuldade | Desafio | O que acontece | A IA completa [IC 95%] | Tempo da IA |
+| Dificuldade | Desafio | O que acontece | A IA completa [IC 95%] | Tempo médio da IA [IC 95%] |
 |---|---|---|---|---|
-| Fácil | Pouso clássico | Caia do céu e pouse de pé na barca. | 100,00% [99,81; 100,00] | 13,2 s |
-| Fácil | Caça ao alvo | Acerte o alvo e pouse na barca. | 100,00% [99,81; 100,00] | 21,6 s |
-| Fácil | Chegada veloz | Venha de longe, freie e pouse. | 100,00% [99,81; 100,00] | 13,5 s |
-| Médio | Voo rasante | Baixo e longe: não toque na água. | 99,30% [98,83; 99,58] | 10,5 s |
-| Médio | Barca à deriva | A barca anda: pouse nela em movimento. | 100,00% [99,81; 100,00] | 13,5 s |
-| Médio | Tempestade | Pouse com vento forte e rajadas. | 100,00% [99,81; 100,00] | 13,6 s |
-| Difícil | De cabeça para baixo | Desvire o foguete antes do mar. | 98,75% [98,16; 99,15] | 17,6 s |
-| Difícil | Tanque no fim | Leve demais para pairar: freie em pulsos. | 96,50% [95,60; 97,22] | 9,9 s |
-| Extremo | 5 alvos + pousar | Decole, acerte 5 alvos na tempestade e pouse. | 99,95% [99,72; 99,99] | 53,8 s |
-| Extremo | Mar agitado | O convés sobe e desce: acerte a hora do toque. | 99,60% [99,21; 99,80] | 22,9 s |
-| Extremo | Alvo em movimento | Ele voa em círculos: acerte e depois pouse. | 88,55% [87,08; 89,87] | 40,9 s |
-| Extremo | Motor falhando | O motor apaga por um instante, sem avisar. | 80,00% [78,19; 81,69] | 16,7 s |
+| Fácil | Pouso clássico | Caia do céu e pouse de pé na barca. | 100,00% [99,81; 100,00] | 13,17 s [13,10; 13,23] |
+| Fácil | Caça ao alvo | Acerte o alvo e pouse na barca. | 100,00% [99,81; 100,00] | 21,61 s [21,47; 21,76] |
+| Fácil | Chegada veloz | Venha de longe, freie e pouse. | 100,00% [99,81; 100,00] | 13,52 s [13,46; 13,58] |
+| Médio | Voo rasante | Baixo e longe: não toque na água. | 99,30% [98,83; 99,58] | 10,52 s [10,40; 10,64] |
+| Médio | Barca à deriva | A barca anda: pouse nela em movimento. | 100,00% [99,81; 100,00] | 13,53 s [13,47; 13,59] |
+| Médio | Tempestade | Pouse com vento forte e rajadas. | 100,00% [99,81; 100,00] | 13,61 s [13,55; 13,67] |
+| Difícil | De cabeça para baixo | Desvire o foguete antes do mar. | 98,75% [98,16; 99,15] | 17,55 s [17,46; 17,65] |
+| Difícil | Tanque no fim | Leve demais para pairar: freie em pulsos. | 96,50% [95,60; 97,22] | 9,89 s [9,85; 9,93] |
+| Extremo | 5 alvos + pousar | Decole, acerte 5 alvos na tempestade e pouse. | 99,95% [99,72; 99,99] | 53,81 s [53,48; 54,14] |
+| Extremo | Mar agitado | O convés sobe e desce: acerte a hora do toque. | 99,60% [99,21; 99,80] | 22,85 s [22,63; 23,08] |
+| Extremo | Alvo em movimento | Ele voa em círculos: acerte e depois pouse. | 88,55% [87,08; 89,87] | 40,94 s [40,22; 41,65] |
+| Extremo | Motor falhando | O motor apaga por um instante, sem avisar. | 80,00% [78,19; 81,69] | 16,74 s [16,62; 16,86] |
 
 **A largada muda a cada voo.** No ar, o foguete aparece num lugar sorteado do mapa. Quando se decola da barca, quem muda de lugar é ela, sem ir para os cantos. No duelo, você e a IA saem juntos do mesmo ponto.
 
-Cada linha vem de 2.000 voos da IA neste simulador, com essas largadas, e o tempo é a média dos voos completos. As redes não foram treinadas de novo. No projeto original o foguete larga em faixas mais estreitas, e os desafios de alvo acabam no alvo, sem pouso. Por isso os números do [artigo](../artigo/README.md) são outros. A divisão em dificuldades foi feita à mão, pensando em quem joga. Ela não foi medida com jogadores.
+Cada linha vem de 2.000 voos da IA neste simulador, com essas largadas, e o tempo é a média dos voos completos. Os dois têm intervalo de confiança de 95%, também na tela do jogo. As redes não foram treinadas de novo. No projeto original o foguete larga em faixas mais estreitas, e os desafios de alvo acabam no alvo, sem pouso. Por isso os números do [artigo](../artigo/README.md) são outros. A divisão em dificuldades foi feita à mão, pensando em quem joga. Ela não foi medida com jogadores.
 
 ## A IA
 
@@ -78,7 +78,8 @@ São as duas redes do projeto, sem treino novo. Cada uma tem 20.490 parâmetros 
 | [desafios.py](foguete/desafios.py) | As largadas e as dificuldades |
 | [voo.py](foguete/voo.py) | As regras: pouso, alvo, missão e batida |
 | [pilotos.py](foguete/pilotos.py) | A IA e o jogador |
-| [desenho.py](foguete/desenho.py) | Tudo o que aparece na tela, desenhado por código |
+| [visual.py](foguete/visual.py) | Cores, letras, caixas e o cenário de cada dificuldade |
+| [desenho.py](foguete/desenho.py) | O voo na tela: foguetes, barca, vento e painel. Tudo desenhado por código |
 | [jogo.py](foguete/jogo.py) | Menu, escolha e partida |
 
 A física é a do projeto original, reescrita só para o plano da tela. Os testes repetem 258 voos dele, com as largadas dele, e cada um termina do mesmo jeito e no mesmo passo:

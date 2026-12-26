@@ -44,9 +44,10 @@ class IA:
         """Carrega a melhor rede para este desafio: a que tem medida nele.
 
         Nos desafios de alvo, depois do acerto quem pousa é sempre a rede principal."""
-        medidas, self.antes = next(r for r in map(ler_rede, REDES) if desafio.chave in r[0])
-        self.depois = ler_rede(REDES[0])[1] if desafio.tipo == ALVO else self.antes
-        self.medida = medidas[desafio.chave]  # taxa de sucesso em 2.000 voos, e IC 95%
+        principal, *outras = map(ler_rede, REDES)
+        medidas, self.antes = next((r for r in outras if desafio.chave in r[0]), principal)
+        self.depois = principal[1] if desafio.tipo == ALVO else self.antes
+        self.medida = medidas.get(desafio.chave)  # taxa de sucesso em 2.000 voos, e IC 95%
         self.recomecar()
 
     def recomecar(self):
