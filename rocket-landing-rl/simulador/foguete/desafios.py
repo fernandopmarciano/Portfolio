@@ -1,4 +1,4 @@
-"""Os 15 desafios, em quatro dificuldades. Criar um desafio é criar uma entrada aqui.
+"""Os 12 desafios, em quatro dificuldades. Criar um desafio é criar uma entrada aqui.
 
 Cada campo é a faixa (mínimo, máximo) do sorteio da largada, e são as faixas do projeto original.
 O jogo ainda espalha a largada pelo mapa: ``solta_x`` e ``solta_y`` no ar, ou o barco nas missões.
@@ -135,7 +135,7 @@ _TEMPESTADE = dict(vento=(8, 14), rajada=(4, 8))
 DIFICULDADES = {
     "Fácil": [
         Desafio("classico", "Pouso clássico", "Caia do céu e pouse de pé na barca.", **_CLASSICO),
-        Desafio("alvo", "Caça ao alvo", "Encoste o foguete no alvo.", **_ALVO),
+        Desafio("alvo", "Caça ao alvo", "Acerte o alvo e pouse na barca.", **_ALVO),
         Desafio("chegada", "Chegada veloz", "Venha de longe, freie e pouse.", **_CHEGADA),
     ],
     "Médio": [
@@ -152,10 +152,6 @@ DIFICULDADES = {
             "tempestade", "Tempestade", "Pouse com vento forte e rajadas.",
             **_CHEGADA, **_TEMPESTADE,
         ),
-        Desafio(
-            "missao3", "Missão 3 alvos", "Decole, acerte 3 alvos na ordem e pouse.",
-            tipo=MISSAO, alvos=3, tanque=(0.85, 1.0), tempo=120,
-        ),
     ],
     "Difícil": [
         Desafio(
@@ -169,20 +165,10 @@ DIFICULDADES = {
             altitude=(300, 450), distancia=(0, 60), vx=(-5, 5), vy=(-40, -10), psi=(-0.05, 0.05),
             tanque=(0.05, 0.10), solta_x=(0, 100), solta_y=(300, 450), mapa=(250, 520),
         ),
-        Desafio(
-            "caos", "Caos", "Qualquer lugar, velocidade, posição e vento.",
-            altitude=(150, 600), distancia=(0, 300), vx=(-30, 30), vy=(-50, 10),
-            psi=(-math.pi, math.pi), wz=(-1, 1), tanque=(0.6, 1.0), vento=(0, 6), rajada=(0, 3),
-            barca=(-80, 80), segura=True, mapa=(400, 680),
-        ),
-        Desafio(
-            "maratona", "Maratona 10 alvos", "Dez alvos e o pouso com um tanque só.",
-            tipo=MISSAO, alvos=10, tanque=(1.0, 1.0), tempo=330,
-        ),
     ],
     "Extremo": [
         Desafio(
-            "impossivel", "Missão impossível", "5 alvos, tempestade e barca à deriva.",
+            "impossivel", "5 alvos + pousar", "Decole, acerte 5 alvos na tempestade e pouse.",
             tipo=MISSAO, alvos=5, tanque=(0.85, 1.0), deriva=(1, 3), tempo=180, **_TEMPESTADE,
         ),
         Desafio(
@@ -190,7 +176,7 @@ DIFICULDADES = {
             onda=(3, 4), onda_periodo=(4, 5), **_CHEGADA,
         ),
         Desafio(
-            "alvo_movel", "Alvo em movimento", "Ele voa em círculos: persiga ou espere.",
+            "alvo_movel", "Alvo em movimento", "Ele voa em círculos: acerte e depois pouse.",
             orbita=(60, 80), orbita_periodo=(10, 14), **(_ALVO | {"mapa": (270, 480)}),
         ),
         Desafio(
@@ -199,6 +185,23 @@ DIFICULDADES = {
         ),
     ],
 }  # fmt: skip
+# Saíram do jogo. Ficam aqui porque os testes e o artigo usam os voos deles
+FORA_DO_JOGO = [
+    Desafio(
+        "caos", "Caos", "Qualquer lugar, velocidade, posição e vento.",
+        altitude=(150, 600), distancia=(0, 300), vx=(-30, 30), vy=(-50, 10),
+        psi=(-math.pi, math.pi), wz=(-1, 1), tanque=(0.6, 1.0), vento=(0, 6), rajada=(0, 3),
+        barca=(-80, 80), segura=True, mapa=(400, 680),
+    ),
+    Desafio(
+        "missao3", "Missão 3 alvos", "Decole, acerte 3 alvos na ordem e pouse.",
+        tipo=MISSAO, alvos=3, tanque=(0.85, 1.0), tempo=120,
+    ),
+    Desafio(
+        "maratona", "Maratona 10 alvos", "Dez alvos e o pouso com um tanque só.",
+        tipo=MISSAO, alvos=10, tanque=(1.0, 1.0), tempo=330,
+    ),
+]  # fmt: skip
 POR_CHAVE = {d.chave: d for lista in DIFICULDADES.values() for d in lista}
 
 

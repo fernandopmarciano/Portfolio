@@ -50,28 +50,25 @@ Nos dois modos você escolhe a dificuldade e o desafio. A tela fica parada e mos
 | Dificuldade | Desafio | O que acontece | A IA completa [IC 95%] | Tempo da IA |
 |---|---|---|---|---|
 | Fácil | Pouso clássico | Caia do céu e pouse de pé na barca. | 100,00% [99,81; 100,00] | 13,2 s |
-| Fácil | Caça ao alvo | Encoste o foguete no alvo. | 100,00% [99,81; 100,00] | 7,9 s |
+| Fácil | Caça ao alvo | Acerte o alvo e pouse na barca. | 100,00% [99,81; 100,00] | 21,6 s |
 | Fácil | Chegada veloz | Venha de longe, freie e pouse. | 100,00% [99,81; 100,00] | 13,5 s |
 | Médio | Voo rasante | Baixo e longe: não toque na água. | 99,30% [98,83; 99,58] | 10,5 s |
 | Médio | Barca à deriva | A barca anda: pouse nela em movimento. | 100,00% [99,81; 100,00] | 13,5 s |
 | Médio | Tempestade | Pouse com vento forte e rajadas. | 100,00% [99,81; 100,00] | 13,6 s |
-| Médio | Missão 3 alvos | Decole, acerte 3 alvos na ordem e pouse. | 99,95% [99,72; 99,99] | 38,9 s |
 | Difícil | De cabeça para baixo | Desvire o foguete antes do mar. | 98,75% [98,16; 99,15] | 17,6 s |
 | Difícil | Tanque no fim | Leve demais para pairar: freie em pulsos. | 96,50% [95,60; 97,22] | 9,9 s |
-| Difícil | Caos | Qualquer lugar, velocidade, posição e vento. | 98,10% [97,40; 98,61] | 17,3 s |
-| Difícil | Maratona 10 alvos | Dez alvos e o pouso com um tanque só. | 99,85% [99,56; 99,95] | 92,9 s |
-| Extremo | Missão impossível | 5 alvos, tempestade e barca à deriva. | 99,95% [99,72; 99,99] | 53,8 s |
+| Extremo | 5 alvos + pousar | Decole, acerte 5 alvos na tempestade e pouse. | 99,95% [99,72; 99,99] | 53,8 s |
 | Extremo | Mar agitado | O convés sobe e desce: acerte a hora do toque. | 99,60% [99,21; 99,80] | 22,9 s |
-| Extremo | Alvo em movimento | Ele voa em círculos: persiga ou espere. | 87,20% [85,66; 88,59] | 26,4 s |
+| Extremo | Alvo em movimento | Ele voa em círculos: acerte e depois pouse. | 88,55% [87,08; 89,87] | 40,9 s |
 | Extremo | Motor falhando | O motor apaga por um instante, sem avisar. | 80,00% [78,19; 81,69] | 16,7 s |
 
-**A largada muda a cada voo.** No ar, o foguete aparece num lugar sorteado do mapa. Nas missões, quem muda de lugar é a barca, sem ir para os cantos. No duelo, você e a IA saem juntos do mesmo ponto.
+**A largada muda a cada voo.** No ar, o foguete aparece num lugar sorteado do mapa. Quando se decola da barca, quem muda de lugar é ela, sem ir para os cantos. No duelo, você e a IA saem juntos do mesmo ponto.
 
-Cada linha vem de 2.000 voos da IA neste simulador, com essas largadas, e o tempo é a média dos voos completos. As redes não foram treinadas de novo. No projeto original o foguete larga em faixas mais estreitas, e por isso os números do [artigo](../artigo/README.md) são outros. A divisão em dificuldades foi feita à mão, pensando em quem joga. Ela não foi medida com jogadores.
+Cada linha vem de 2.000 voos da IA neste simulador, com essas largadas, e o tempo é a média dos voos completos. As redes não foram treinadas de novo. No projeto original o foguete larga em faixas mais estreitas, e os desafios de alvo acabam no alvo, sem pouso. Por isso os números do [artigo](../artigo/README.md) são outros. A divisão em dificuldades foi feita à mão, pensando em quem joga. Ela não foi medida com jogadores.
 
 ## A IA
 
-São as duas redes do projeto, sem treino novo. Cada uma tem 20.490 parâmetros e roda só com NumPy, 10 decisões por segundo. O jogo usa em cada desafio a que se sai melhor nele: [ia.json](foguete/ia.json) nos 12 desafios principais e [ia_dificeis.json](foguete/ia_dificeis.json) no Mar agitado, no Alvo em movimento e no Motor falhando. O [artigo](../artigo/README.md) conta como elas foram treinadas e medidas.
+São as duas redes do projeto, sem treino novo. Cada uma tem 20.490 parâmetros e roda só com NumPy, 10 decisões por segundo. O jogo usa [ia_dificeis.json](foguete/ia_dificeis.json) no Mar agitado, no Alvo em movimento e no Motor falhando, e [ia.json](foguete/ia.json) nos outros. No Alvo em movimento as duas se revezam: a primeira persegue o alvo e, depois do acerto, a outra pousa. O [artigo](../artigo/README.md) conta como elas foram treinadas e medidas.
 
 ## O código
 

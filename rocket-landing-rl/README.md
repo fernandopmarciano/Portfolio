@@ -19,7 +19,7 @@ Um controle clássico, feito à mão para estas provas, chega a 99,93% [99,92;�
 
 Fora desses 12 há três provas feitas para a IA perder: mar agitado, alvo em movimento e motor falhando. A primeira rede concluía 34,55% [34,01; 35,09] desses voos. Hoje [uma segunda rede voa só essas três](#por-que-duas-redes) e conclui 91,42% [91,09; 91,73]. Um controle ajustado para elas ainda faz melhor: 98,19% [98,03; 98,33].
 
-**Jogue e confira:** o [simulador aberto](simulador/README.md) traz Solo Play e Vs I.A. nos 15 desafios, e o [artigo](artigo/README.md) traz método, resultados, limitações, referências e dados.
+**Jogue e confira:** o [simulador aberto](simulador/README.md) traz Solo Play e Vs I.A. em 12 desafios, e o [artigo](artigo/README.md) traz método, resultados, limitações, referências e dados.
 
 ---
 

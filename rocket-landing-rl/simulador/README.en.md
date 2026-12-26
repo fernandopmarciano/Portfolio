@@ -50,28 +50,25 @@ Both modes let you pick the difficulty and the challenge. The view stays still a
 | Difficulty | Challenge | What happens | AI success [95% CI] | AI time |
 |---|---|---|---|---|
 | Easy | Classic landing | Fall from the sky and land upright on the barge. | 100.00% [99.81, 100.00] | 13.2 s |
-| Easy | Target hunt | Touch the target with the rocket. | 100.00% [99.81, 100.00] | 7.9 s |
+| Easy | Target hunt | Hit the target and land on the barge. | 100.00% [99.81, 100.00] | 21.6 s |
 | Easy | Fast approach | Come from afar, brake and land. | 100.00% [99.81, 100.00] | 13.5 s |
 | Medium | Low and far | Low and far: stay off the water. | 99.30% [98.83, 99.58] | 10.5 s |
 | Medium | Drifting barge | The barge moves: land on it. | 100.00% [99.81, 100.00] | 13.5 s |
 | Medium | Storm | Land in strong wind and gusts. | 100.00% [99.81, 100.00] | 13.6 s |
-| Medium | 3-target mission | Take off, hit 3 targets in order and land. | 99.95% [99.72, 99.99] | 38.9 s |
 | Hard | Upside down | Flip the rocket before the sea. | 98.75% [98.16, 99.15] | 17.6 s |
 | Hard | Almost out of fuel | Too light to hover: brake in pulses. | 96.50% [95.60, 97.22] | 9.9 s |
-| Hard | Chaos | Any place, speed, attitude and wind. | 98.10% [97.40, 98.61] | 17.3 s |
-| Hard | 10-target marathon | Ten targets and the landing on one tank. | 99.85% [99.56, 99.95] | 92.9 s |
-| Extreme | Mission impossible | 5 targets, a storm and a drifting barge. | 99.95% [99.72, 99.99] | 53.8 s |
+| Extreme | 5 targets + landing | Take off, hit 5 targets in a storm and land. | 99.95% [99.72, 99.99] | 53.8 s |
 | Extreme | Rough sea | The deck rises and falls: time the touch. | 99.60% [99.21, 99.80] | 22.9 s |
-| Extreme | Moving target | It flies in circles: chase it or wait. | 87.20% [85.66, 88.59] | 26.4 s |
+| Extreme | Moving target | It flies in circles: hit it, then land. | 88.55% [87.08, 89.87] | 40.9 s |
 | Extreme | Failing engine | The engine cuts out for a moment, unannounced. | 80.00% [78.19, 81.69] | 16.7 s |
 
-**The start changes on every flight.** In the air, the rocket appears at a random place on the map. In the missions, it is the barge that changes place, staying away from the corners. In the duel, you and the AI leave together from the same point.
+**The start changes on every flight.** In the air, the rocket appears at a random place on the map. When you take off from the barge, it is the barge that changes place, staying away from the corners. In the duel, you and the AI leave together from the same point.
 
-Each row comes from 2,000 AI flights in this simulator, with these starts, and the time is the mean of the completed flights. The networks were not retrained. In the original project the rocket starts within narrower ranges, so the numbers in the [paper](../artigo/README.en.md) are different. The difficulty levels were set by hand with a player in mind. They were not measured with players.
+Each row comes from 2,000 AI flights in this simulator, with these starts, and the time is the mean of the completed flights. The networks were not retrained. In the original project the rocket starts within narrower ranges, and the target challenges end at the target, with no landing, so the numbers in the [paper](../artigo/README.en.md) are different. The difficulty levels were set by hand with a player in mind. They were not measured with players.
 
 ## The AI
 
-These are the project's two networks, with no new training. Each has 20,490 parameters and runs on NumPy alone, 10 decisions per second. In each challenge the game uses the one that does better there: [ia.json](foguete/ia.json) on the 12 main challenges and [ia_dificeis.json](foguete/ia_dificeis.json) on Rough sea, Moving target and Failing engine. The [paper](../artigo/README.en.md) tells how they were trained and measured.
+These are the project's two networks, with no new training. Each has 20,490 parameters and runs on NumPy alone, 10 decisions per second. The game uses [ia_dificeis.json](foguete/ia_dificeis.json) on Rough sea, Moving target and Failing engine, and [ia.json](foguete/ia.json) on the others. On Moving target the two take turns: the first chases the target and, after the hit, the other lands. The [paper](../artigo/README.en.md) tells how they were trained and measured.
 
 ## The code
 

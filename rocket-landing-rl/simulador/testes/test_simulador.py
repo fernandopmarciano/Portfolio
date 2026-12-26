@@ -13,7 +13,7 @@ import pygame  # noqa: E402
 import pytest  # noqa: E402
 
 from foguete import jogo  # noqa: E402
-from foguete.desafios import DIFICULDADES, MISSAO, POR_CHAVE  # noqa: E402
+from foguete.desafios import ALVO, DIFICULDADES, FORA_DO_JOGO, MISSAO, POR_CHAVE  # noqa: E402
 from foguete.pilotos import IA, Jogador  # noqa: E402
 from foguete.voo import Voo, vencedor  # noqa: E402
 
@@ -42,14 +42,14 @@ def dedos(voo):
     }
 
 
-@pytest.mark.parametrize("chave", CHAVES)
-def test_voa_como_o_projeto_original(chave):
+@pytest.mark.parametrize("desafio", [*POR_CHAVE.values(), *FORA_DO_JOGO], ids=lambda d: d.chave)
+def test_voa_como_o_projeto_original(desafio):
     """referencia.json: voos da mesma IA no simulador do projeto. Mesmo fim, no mesmo passo."""
-    casos = [caso for caso in REFERENCIA if caso[0] == chave]
-    ia = IA(POR_CHAVE[chave])
+    casos = [caso for caso in REFERENCIA if caso[0] == desafio.chave]
+    ia = IA(desafio)
     assert casos
     for _, semente, fim, passos in casos:
-        voo = Voo(semente, POR_CHAVE[chave], original=True)
+        voo = Voo(semente, desafio, original=True)
         ia.recomecar()
         while not voo.fim:
             voo.passo(*ia.comandar(voo))
@@ -60,9 +60,9 @@ def test_menu_tem_tres_opcoes():
     assert [nome for nome, _ in jogo.MENU] == ["Solo Play", "Vs I.A.", "Exit"]
 
 
-def test_sao_15_desafios_em_4_dificuldades():
+def test_sao_12_desafios_em_4_dificuldades():
     assert list(DIFICULDADES) == ["Fácil", "Médio", "Difícil", "Extremo"]
-    assert len(CHAVES) == 15 == sum(map(len, DIFICULDADES.values()))
+    assert len(CHAVES) == 12 == sum(map(len, DIFICULDADES.values()))
 
 
 @pytest.mark.parametrize("modo", ["Solo Play", "Vs I.A."])
@@ -192,9 +192,8 @@ def test_sai_rapido_de_uma_queda(tanque):
     assert 1.5 < voo.segundos < 2.0
 
 
-@pytest.mark.parametrize("chave", ["missao3", "maratona", "impossivel"])
-def test_missao_decola_mesmo_sem_apertar_o_motor(chave):
-    voo, eu = Voo(1, POR_CHAVE[chave], jogador=True), Jogador()
+def test_missao_decola_mesmo_sem_apertar_o_motor():
+    voo, eu = Voo(1, POR_CHAVE["impossivel"], jogador=True), Jogador()
     while voo.decolando:
         voo.passo(*eu.comandar(voo))
     assert voo.fim is None and voo.foguete.base_y > voo.conves
@@ -248,6 +247,21 @@ def test_largada_em_lugar_aleatorio_dentro_do_mapa(chave):
     for v in voos:
         if v.alvos:
             assert abs(v.alvos[0][0] - v.foguete.x) + abs(v.alvos[0][1] - v.foguete.y) > 20
+
+
+@pytest.mark.parametrize("chave", ["alvo", "alvo_movel"])
+def test_depois_do_alvo_ainda_falta_pousar(chave):
+    desafio, ia = POR_CHAVE[chave], IA(POR_CHAVE[chave])
+    fins = []
+    for semente in range(6):
+        voo = Voo(semente, desafio)
+        assert desafio.tipo == ALVO and voo.cacando
+        ia.recomecar()
+        while not voo.fim:
+            voo.passo(*ia.comandar(voo))
+        assert not voo.venceu or voo.acertos == 1
+        fins.append(voo.fim)
+    assert "missao" in fins and "alvo" not in fins
 
 
 def test_quem_vence():

@@ -251,7 +251,7 @@ class Partida:
             linhas.append((self.voo_ia, "IA", AZUL))
         for k, (voo, nome, cor) in enumerate(linhas):
             texto = f"{nome}   {numero(voo.segundos)} s"
-            if voo.missao:
+            if voo.alvos:
                 texto += f"   alvos {voo.acertos}/{len(voo.alvos)}"
             escrever(tela, texto, 26, cor, centro=(w - 120, 30 + 62 * k), placa=True)
             if voo.fim:

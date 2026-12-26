@@ -10,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
+from foguete.desafios import ALVO
 from foguete.fisica import EMPUXO_MAR, MOTOR_MIN, limitar
 
 AQUI = Path(__file__).parent
@@ -20,7 +21,16 @@ TAXA_MAX = math.radians(40)  # rad/s
 
 @functools.cache
 def ler_rede(nome):
-    return json.loads((AQUI / nome).read_text(encoding="utf-8"))
+    """As medidas da rede e as camadas dela, já como matrizes."""
+    dados = json.loads((AQUI / nome).read_text(encoding="utf-8"))
+    pesos, camadas, i = np.array(dados["pesos"]), [], 0
+    for n, m in zip(dados["camadas"], dados["camadas"][1:]):
+        w, b = pesos[i : i + n * m].reshape(n, m), pesos[i + n * m : i + n * m + m]
+        camadas.append((w, b))
+        i += n * m + m
+    if i != len(pesos):
+        raise ValueError(f"a rede tem {len(pesos)} pesos, e as camadas pedem {i}")
+    return dados["medidas"], camadas
 
 
 class IA:
@@ -31,32 +41,27 @@ class IA:
     REPETE = 5  # passos com a mesma decisão
 
     def __init__(self, desafio):
-        """Carrega a melhor rede para este desafio: a que tem medida nele."""
-        dados = next(d for d in map(ler_rede, REDES) if desafio.chave in d["medidas"])
-        self.medida = dados["medidas"][desafio.chave]  # taxa de sucesso em 2.000 voos, e IC 95%
-        pesos, self.camadas, i = np.array(dados["pesos"]), [], 0
-        for n, m in zip(dados["camadas"], dados["camadas"][1:]):
-            w, b = pesos[i : i + n * m].reshape(n, m), pesos[i + n * m : i + n * m + m]
-            self.camadas.append((w, b))
-            i += n * m + m
-        if i != len(pesos):
-            raise ValueError(f"a rede tem {len(pesos)} pesos, e as camadas pedem {i}")
+        """Carrega a melhor rede para este desafio: a que tem medida nele.
+
+        Nos desafios de alvo, depois do acerto quem pousa é sempre a rede principal."""
+        medidas, self.antes = next(r for r in map(ler_rede, REDES) if desafio.chave in r[0])
+        self.depois = ler_rede(REDES[0])[1] if desafio.tipo == ALVO else self.antes
+        self.medida = medidas[desafio.chave]  # taxa de sucesso em 2.000 voos, e IC 95%
         self.recomecar()
 
     def recomecar(self):
         self.faltam = 0
 
-    def decidir(self, observacao):
-        x = observacao
-        for k, (w, b) in enumerate(self.camadas):
+    def decidir(self, x, camadas):
+        for k, (w, b) in enumerate(camadas):
             x = x @ w + b
-            if k < len(self.camadas) - 1:
+            if k < len(camadas) - 1:
                 x = np.tanh(x)
         return int(np.argmax(x[:5])), int(np.argmax(x[5:]))
 
     def comandar(self, voo):
         if self.faltam == 0:
-            self.decisao = self.decidir(voo.observar())
+            self.decisao = self.decidir(voo.observar(), self.antes if voo.cacando else self.depois)
             self.faltam = self.REPETE
         self.faltam -= 1
         motor, giro = self.decisao

@@ -5,7 +5,7 @@ from typing import NamedTuple
 
 import numpy as np
 
-from foguete.desafios import MISSAO, vaivem
+from foguete.desafios import ALVO, MISSAO, vaivem
 from foguete.fisica import DT, EMPUXO_MAR, Foguete, Vento, gravidade, limitar
 
 BARCA_LARGURA, CONVES = 50.0, 8.0  # m
@@ -54,14 +54,17 @@ class Voo:
         if not original:  # as largadas do projeto original quase não mudam de lugar
             d = desafio.espalhar(d, np.random.default_rng([semente, 2]))
         self.desafio = desafio
-        self.tempo_max = desafio.tempo if tempo_max is None else tempo_max
+        self.missao = desafio.tipo == MISSAO
+        # No projeto original, o desafio de alvo acaba no alvo. No jogo ainda falta pousar
+        extra = desafio.tipo == ALVO and not original
+        self.pousa_depois = self.missao or extra
+        self.tempo_max = desafio.tempo + 30.0 * extra if tempo_max is None else tempo_max
         self.barca_x, self.barca_vx = d["barca_x"], d["barca_vx"]
         self.conves, self.conves_vy = CONVES, 0.0
         self.alvos, self.acertos = d.get("alvos", []), 0
         self.alvo_v = 0.0, 0.0
         self.onda, self.orbita, self.apagao = (d.get(k) for k in ("onda", "orbita", "apagao"))
         self.centro = self.alvos[0] if self.orbita else None
-        self.missao = desafio.tipo == MISSAO
         if self.missao:  # decola do convés, já com um empurrão
             largada = {"x": self.barca_x, "y": CONVES + 31.3, "vy": 5.0}
         else:
@@ -122,10 +125,10 @@ class Voo:
         self.barca_x += self.barca_vx * DT
         self._mover()
         self.fim = self._regras()
-        if self.missao and self.fim == "alvo":  # um alvo a menos: o voo continua
+        if self.pousa_depois and self.fim == "alvo":  # um alvo a menos: o voo continua
             self.acertos += 1
             self.fim = None
-        elif self.missao and self.fim == "pousou":
+        elif self.pousa_depois and self.fim == "pousou":
             self.fim = "missao"
 
     def _regras(self):
