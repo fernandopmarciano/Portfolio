@@ -1,0 +1,198 @@
+{
+ "motor": "rapido",
+ "regras": "atuais",
+ "voos": 1000,
+ "semente": 2000000,
+ "resultados": {
+  "models/ppo_target_best.zip": {
+   "classico": {
+    "n": 1000,
+    "sucesso": 0.0,
+    "ic95": [
+     0.0,
+     0.38
+    ],
+    "segundos": null,
+    "segundos_dp": null,
+    "toque_m_s": null,
+    "falhas": {
+     "out_of_bounds": 1000
+    },
+    "sem_solucao": 0
+   },
+   "chegada": {
+    "n": 1000,
+    "sucesso": 0.0,
+    "ic95": [
+     0.0,
+     0.38
+    ],
+    "segundos": null,
+    "segundos_dp": null,
+    "toque_m_s": null,
+    "falhas": {
+     "out_of_bounds": 999,
+     "timeout": 1
+    },
+    "sem_solucao": 0
+   },
+   "rasante": {
+    "n": 1000,
+    "sucesso": 0.0,
+    "ic95": [
+     0.0,
+     0.38
+    ],
+    "segundos": null,
+    "segundos_dp": null,
+    "toque_m_s": null,
+    "falhas": {
+     "crash:danger_zone": 7,
+     "out_of_bounds": 938,
+     "timeout": 55
+    },
+    "sem_solucao": 0
+   },
+   "tempestade": {
+    "n": 1000,
+    "sucesso": 0.0,
+    "ic95": [
+     0.0,
+     0.38
+    ],
+    "segundos": null,
+    "segundos_dp": null,
+    "toque_m_s": null,
+    "falhas": {
+     "out_of_bounds": 1000
+    },
+    "sem_solucao": 0
+   },
+   "cambalhota": {
+    "n": 1000,
+    "sucesso": 0.0,
+    "ic95": [
+     0.0,
+     0.38
+    ],
+    "segundos": null,
+    "segundos_dp": null,
+    "toque_m_s": null,
+    "falhas": {
+     "crash:water": 658,
+     "crash:danger_zone": 5,
+     "crash:hard_impact": 5,
+     "crash:body_contact": 141,
+     "out_of_bounds": 191
+    }
+   },
+   "deriva": {
+    "n": 1000,
+    "sucesso": 0.0,
+    "ic95": [
+     0.0,
+     0.38
+    ],
+    "segundos": null,
+    "segundos_dp": null,
+    "toque_m_s": null,
+    "falhas": {
+     "out_of_bounds": 976,
+     "timeout": 24
+    },
+    "sem_solucao": 0
+   },
+   "tanque": {
+    "n": 1000,
+    "sucesso": 0.0,
+    "ic95": [
+     0.0,
+     0.38
+    ],
+    "segundos": null,
+    "segundos_dp": null,
+    "toque_m_s": null,
+    "falhas": {
+     "out_of_bounds": 93,
+     "fuel_empty": 907
+    }
+   },
+   "alvo": {
+    "n": 1000,
+    "sucesso": 40.6,
+    "ic95": [
+     37.6,
+     43.67
+    ],
+    "segundos": 7.88,
+    "segundos_dp": 2.38,
+    "toque_m_s": 39.29,
+    "falhas": {
+     "out_of_bounds": 594
+    },
+    "sem_solucao": null
+   },
+   "missao3": {
+    "n": 1000,
+    "sucesso": 0.0,
+    "ic95": [
+     0.0,
+     0.38
+    ],
+    "segundos": null,
+    "segundos_dp": null,
+    "toque_m_s": null,
+    "falhas": {
+     "out_of_bounds": 1000
+    }
+   },
+   "maratona": {
+    "n": 1000,
+    "sucesso": 0.0,
+    "ic95": [
+     0.0,
+     0.38
+    ],
+    "segundos": null,
+    "segundos_dp": null,
+    "toque_m_s": null,
+    "falhas": {
+     "out_of_bounds": 1000
+    }
+   },
+   "impossivel": {
+    "n": 1000,
+    "sucesso": 0.0,
+    "ic95": [
+     0.0,
+     0.38
+    ],
+    "segundos": null,
+    "segundos_dp": null,
+    "toque_m_s": null,
+    "falhas": {
+     "out_of_bounds": 1000
+    }
+   },
+   "caos": {
+    "n": 1000,
+    "sucesso": 0.0,
+    "ic95": [
+     0.0,
+     0.38
+    ],
+    "segundos": null,
+    "segundos_dp": null,
+    "toque_m_s": null,
+    "falhas": {
+     "crash:water": 209,
+     "crash:danger_zone": 6,
+     "crash:hard_impact": 8,
+     "crash:body_contact": 51,
+     "out_of_bounds": 703,
+     "timeout": 23
+    }
+   }
+  }
+ }
+}

@@ -19,6 +19,8 @@ Um controle clássico, feito à mão para estas provas, chega a 99,93% [99,92;�
 
 Fora desses 12 há três provas feitas para a IA perder: mar agitado, alvo em movimento e motor falhando. A primeira rede concluía 34,55% [34,01; 35,09] desses voos. Hoje [uma segunda rede voa só essas três](#por-que-duas-redes) e conclui 91,42% [91,09; 91,73]. Um controle ajustado para elas ainda faz melhor: 98,19% [98,03; 98,33].
 
+**Jogue e confira:** o [simulador aberto](simulador/README.md) traz Solo Play e Vs I.A. nos 15 desafios, e o [artigo](artigo/README.md) traz método, resultados, limitações, referências e dados.
+
 ---
 
 ## Ficha técnica
@@ -173,6 +175,14 @@ A primeira versão usava um algoritmo genético e travou: na missão mais simple
 
 ## O jogo
 
+### Jogue contra a IA
+
+![A escolha do desafio e um duelo no simulador aberto](assets/simulador.gif)
+
+> O [simulador aberto](simulador/README.md) tem três opções: Solo Play, Vs I.A. e Exit. Você escolhe a dificuldade e o desafio, e a IA voa ao seu lado, um pouco transparente. Neste vídeo, em velocidade real, quem aperta as teclas do P1 é um piloto automático de teste. Escolhi um duelo que ele vence.
+
+### O jogo completo
+
 Dá para jogar 15 provas, os 12 desafios e as três difíceis, assistir à IA ou duelar com ela em tela dividida. Os vídeos rodam a 2x e mostram os primeiros voos do teste em cada prova, sem escolher os mais bonitos. Em todos os desafios o motor gasta combustível.
 
 ![A mesma largada com o melhor modelo de julho e com a IA atual](assets/julho_x_agora.gif)
@@ -238,6 +248,6 @@ Python, PyTorch, Stable-Baselines3, Numba, NumPy, Gymnasium, pygame, Matplotlib,
 
 ## Licença
 
-**All Rights Reserved** — código-fonte em repositório privado.
+**All Rights Reserved** — código-fonte do projeto em repositório privado. A exceção é a pasta [simulador](simulador/), que é código aberto com [licença MIT](simulador/LICENSE).
 
 > Interessado no código ou em uma demonstração? Entre em contato pelo [LinkedIn](https://www.linkedin.com/in/fernandopmarciano/).

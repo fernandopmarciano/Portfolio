@@ -1,0 +1,179 @@
+"""Os 15 desafios, em quatro dificuldades. Criar um desafio é criar uma entrada aqui.
+
+Cada campo é a faixa (mínimo, máximo) do sorteio da largada. São as mesmas faixas em que a IA foi
+medida no projeto original. A divisão em dificuldades é para quem joga: foi escolhida à mão.
+"""
+
+import math
+from dataclasses import dataclass
+
+from foguete.fisica import COMBUSTIVEL_MAX
+
+POUSO, ALVO, MISSAO = "pouso", "alvo", "missao"
+VOLTA = 2 * math.pi
+ZERO = (0.0, 0.0)
+
+
+def altura_segura(vy, psi, wz):
+    """Altitude (m) em que ainda dá tempo de endireitar o foguete e frear."""
+    inclinado = abs(math.atan2(math.sin(psi), math.cos(psi)))
+    contra = max(wz if math.sin(psi) > 0 else -wz, 0.0)
+    t = inclinado / 0.7 + contra + 0.25
+    queda = max(-vy, 0.0)
+    v = queda + 9.81 * t
+    return 35.0 + queda * t + 0.5 * 9.81 * t * t + v * v / 20.0
+
+
+@dataclass(frozen=True)
+class Desafio:
+    chave: str
+    titulo: str
+    frase: str
+    tipo: str = POUSO
+    altitude: tuple = ZERO  # do centro de massa (m)
+    distancia: tuple = ZERO  # horizontal, até o ponto zero, lado sorteado (m)
+    para_a_barca: bool = False  # a velocidade de lado já aponta para a barca
+    vx: tuple = ZERO
+    vy: tuple = ZERO
+    psi: tuple = ZERO  # inclinação (rad)
+    wz: tuple = ZERO  # rotação (rad/s)
+    tanque: tuple = (0.75, 1.0)
+    vento: tuple = ZERO  # a 10 m de altura (m/s)
+    rajada: tuple = ZERO
+    barca: tuple = ZERO  # deslocamento da barca (m)
+    deriva: tuple = ZERO  # velocidade da barca (m/s)
+    alvos: int = 0
+    tempo: float = 60.0  # s, no duelo
+    segura: bool = False  # sobe a largada que já nasceria perdida
+    onda: tuple = ZERO  # quanto o convés sobe e desce (m)
+    onda_periodo: tuple = ZERO
+    orbita: tuple = ZERO  # raio do círculo do alvo (m)
+    orbita_periodo: tuple = ZERO
+    apagao: tuple = ZERO  # duração de cada falha do motor (s)
+    apagao_periodo: tuple = ZERO
+    mapa: tuple = (250, 460)  # o que a tela mostra: metade da largura e teto (m)
+
+    def sortear(self, rng):
+        """A largada de um voo. A ordem dos sorteios é a do projeto original: a mesma semente
+        dá o mesmo voo nos dois."""
+
+        def u(faixa):
+            return float(rng.uniform(*faixa))
+
+        lado = -1.0 if rng.random() < 0.5 else 1.0
+        rumo = -1.0 if rng.random() < 0.5 else 1.0
+        d = {"barca_x": u(self.barca), "barca_vx": rumo * u(self.deriva)}
+        d["combustivel"] = u(self.tanque) * COMBUSTIVEL_MAX
+        d["vento"], d["rajada"] = u(self.vento), u(self.rajada)
+        rng.random()
+        if self.tipo == MISSAO:
+            rng.uniform(1.0, 1.0)
+            d["alvos"] = [(u((-150, 150)), u((100, 350))) for _ in range(self.alvos)]
+        else:
+            vx = u(self.vx)
+            d["x"], d["y"] = lado * u(self.distancia), u(self.altitude)
+            d["vx"], d["vy"] = -lado * vx if self.para_a_barca else vx, u(self.vy)
+            rng.random(2)  # fora do plano da tela
+            d["psi"], d["wz"] = u(self.psi), u(self.wz)
+            if self.segura:
+                d["y"] = max(d["y"], altura_segura(d["vy"], d["psi"], d["wz"]))
+            if self.tipo == ALVO:
+                x = u((-150, 150))
+                d["alvos"] = [(d["barca_x"] + x, u((100, 350)))]
+        if self.onda[1]:
+            d["onda"] = u(self.onda), VOLTA / u(self.onda_periodo), u((0, VOLTA))
+        if self.orbita[1]:
+            giro = 1.0 if u((-1, 1)) > 0 else -1.0
+            d["orbita"] = u(self.orbita), giro * VOLTA / u(self.orbita_periodo), u((0, VOLTA))
+        if self.apagao[1]:
+            dura, cada = u(self.apagao), u(self.apagao_periodo)
+            d["apagao"] = dura, cada, u((0, cada))
+        return d
+
+
+_CLASSICO = dict(
+    altitude=(150, 350), vx=(-8, 8), vy=(-35, -12), psi=(-0.05, 0.05), tanque=(0.7, 1.0),
+    vento=(0, 3), rajada=(0, 1), barca=(-30, 30),
+)  # fmt: skip
+_CHEGADA = dict(
+    altitude=(240, 300), distancia=(140, 160), para_a_barca=True, vx=(26, 38), vy=(-20, -8),
+    psi=(-0.03, 0.03),
+)  # fmt: skip
+_ALVO = dict(
+    tipo=ALVO, altitude=(60, 120), vx=(-10, 10), vy=(-5, 5), psi=(-0.05, 0.05), tanque=(0.7, 1.0)
+)
+_TEMPESTADE = dict(vento=(8, 14), rajada=(4, 8))
+
+DIFICULDADES = {
+    "Fácil": [
+        Desafio("classico", "Pouso clássico", "Caia do céu e pouse de pé na barca.", **_CLASSICO),
+        Desafio("alvo", "Caça ao alvo", "Encoste o foguete no alvo.", **_ALVO),
+        Desafio("chegada", "Chegada veloz", "Venha de longe, freie e pouse.", **_CHEGADA),
+    ],
+    "Médio": [
+        Desafio(
+            "rasante", "Voo rasante", "Baixo e longe: não toque na água.",
+            altitude=(40, 90), distancia=(80, 160), para_a_barca=True, vx=(8, 30), vy=(-8, 0),
+            psi=(-0.03, 0.03), mapa=(210, 260),
+        ),
+        Desafio(
+            "deriva", "Barca à deriva", "A barca anda: pouse nela em movimento.",
+            deriva=(2, 4), **_CHEGADA,
+        ),
+        Desafio(
+            "tempestade", "Tempestade", "Pouse com vento forte e rajadas.",
+            **_CHEGADA, **_TEMPESTADE,
+        ),
+        Desafio(
+            "missao3", "Missão 3 alvos", "Decole, acerte 3 alvos na ordem e pouse.",
+            tipo=MISSAO, alvos=3, tanque=(0.85, 1.0), tempo=120,
+        ),
+    ],
+    "Difícil": [
+        Desafio(
+            "cambalhota", "De cabeça para baixo", "Desvire o foguete antes do mar.",
+            altitude=(400, 550), distancia=(0, 100), vx=(-15, 15), vy=(-25, 0),
+            psi=(0.7 * math.pi, 1.3 * math.pi), wz=(-1, 1), segura=True, mapa=(250, 640),
+        ),
+        Desafio(
+            "tanque", "Tanque no fim", "Leve demais para pairar: freie em pulsos.",
+            altitude=(300, 450), distancia=(0, 60), vx=(-5, 5), vy=(-40, -10), psi=(-0.05, 0.05),
+            tanque=(0.05, 0.10), mapa=(250, 520),
+        ),
+        Desafio(
+            "caos", "Caos", "Qualquer lugar, velocidade, posição e vento.",
+            altitude=(150, 600), distancia=(0, 300), vx=(-30, 30), vy=(-50, 10),
+            psi=(-math.pi, math.pi), wz=(-1, 1), tanque=(0.6, 1.0), vento=(0, 6), rajada=(0, 3),
+            barca=(-80, 80), segura=True, mapa=(400, 680),
+        ),
+        Desafio(
+            "maratona", "Maratona 10 alvos", "Dez alvos e o pouso com um tanque só.",
+            tipo=MISSAO, alvos=10, tanque=(1.0, 1.0), tempo=330,
+        ),
+    ],
+    "Extremo": [
+        Desafio(
+            "impossivel", "Missão impossível", "5 alvos, tempestade e barca à deriva.",
+            tipo=MISSAO, alvos=5, tanque=(0.85, 1.0), deriva=(1, 3), tempo=180, **_TEMPESTADE,
+        ),
+        Desafio(
+            "ondas", "Mar agitado", "O convés sobe e desce: acerte a hora do toque.",
+            onda=(3, 4), onda_periodo=(4, 5), **_CHEGADA,
+        ),
+        Desafio(
+            "alvo_movel", "Alvo em movimento", "Ele voa em círculos: persiga ou espere.",
+            orbita=(60, 80), orbita_periodo=(10, 14), **(_ALVO | {"mapa": (270, 480)}),
+        ),
+        Desafio(
+            "motor", "Motor falhando", "O motor apaga por um instante, sem avisar.",
+            apagao=(0.3, 0.5), apagao_periodo=(3, 5), **_CLASSICO,
+        ),
+    ],
+}  # fmt: skip
+POR_CHAVE = {d.chave: d for lista in DIFICULDADES.values() for d in lista}
+
+
+def vaivem(t, tamanho, ritmo, fase):
+    """Onda no instante t: (deslocamento, velocidade)."""
+    a = fase + ritmo * t
+    return tamanho * math.sin(a), tamanho * ritmo * math.cos(a)
