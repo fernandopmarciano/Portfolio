@@ -175,7 +175,7 @@ class Escolha:
 
 class Partida:
     """Um desafio, sozinho ou contra a IA. No duelo os dois recebem a mesma largada, o mesmo
-    vento e as mesmas falhas; só muda quem decide."""
+    vento e as mesmas falhas. Muda quem decide, e o motor do jogador é mais forte."""
 
     def __init__(self, tela, desafio, duelo, semente=None):
         self.tela, self.desafio, self.duelo = tela, desafio, duelo

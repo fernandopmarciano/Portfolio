@@ -77,6 +77,7 @@ class Foguete:
     combustivel: float = COMBUSTIVEL_MAX
     gimbal: float = 0.0
     motor: float = 0.0  # 0 a 1
+    reforco: float = 1.0  # multiplica o empuxo: 1 é o motor original, o da IA
 
     @property
     def massa(self):
@@ -117,7 +118,7 @@ class Foguete:
         lado = eixo = consumo = 0.0
         if self.combustivel > 0:
             ar = limitar(self.y / 70_000, 0.0, 1.0)
-            empuxo = self.motor * (EMPUXO_MAR + (EMPUXO_VACUO - EMPUXO_MAR) * ar)
+            empuxo = self.reforco * self.motor * (EMPUXO_MAR + (EMPUXO_VACUO - EMPUXO_MAR) * ar)
             if self.y < SOLO_ALTURA:
                 empuxo *= 1.0 + (SOLO_GANHO - 1.0) * (1.0 - self.y / SOLO_ALTURA)
             lado, eixo = empuxo * math.sin(self.gimbal), empuxo * math.cos(self.gimbal)

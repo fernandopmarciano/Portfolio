@@ -182,6 +182,16 @@ def test_motor_obedece_ao_dedo():
     assert parado > 0.1 and voo.foguete.psi == pytest.approx(parado, abs=0.02)
 
 
+@pytest.mark.parametrize("tanque", [18_000, 6_000, 1_500])
+def test_sai_rapido_de_uma_queda(tanque):
+    voo, eu = Voo(1, POR_CHAVE["classico"]), Jogador()
+    f = voo.foguete
+    f.y, f.vy, f.psi, f.wz, f.combustivel = 400.0, -35.0, 0.0, 0.0, tanque
+    while f.vy < 0:
+        voo.passo(*eu.comandar(voo, sobe=True))
+    assert 1.5 < voo.segundos < 2.0
+
+
 @pytest.mark.parametrize("chave", ["missao3", "maratona", "impossivel"])
 def test_missao_decola_mesmo_sem_apertar_o_motor(chave):
     voo, eu = Voo(1, POR_CHAVE[chave]), Jogador()

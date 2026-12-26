@@ -64,12 +64,15 @@ class IA:
 
 
 class Jogador:
-    """W segurado é força total; solto, o motor apaga e a gravidade leva. Não há freio: para
-    frear, é virar o foguete e acelerar no sentido contrário. A/D inclinam; soltos, o giro para
-    e o foguete fica na inclinação em que estava."""
+    """W segurado empurra com 3 vezes o peso, cheio ou vazio; solto, o motor apaga e a gravidade
+    leva. Não há freio: para frear, é virar o foguete e acelerar no sentido contrário. A/D
+    inclinam; soltos, o giro para e o foguete fica na inclinação em que estava.
+
+    É um motor mais forte que o da IA, que foi treinada com o original: com ele, tirar da queda um
+    foguete cheio levava 7 s."""
 
     TAXA = math.radians(60)  # rad/s
-    DECOLAR = 1.12  # empuxo dividido pelo peso
+    FORCA, DECOLAR = 3.0, 1.2  # empuxo dividido pelo peso
 
     def __init__(self):
         self.nivelar = False
@@ -80,11 +83,10 @@ class Jogador:
 
     def comandar(self, voo, sobe=False, esquerda=False, direita=False):
         f = voo.foguete
-        peso = f.massa * gravidade(f.y) / EMPUXO_MAR
-        motor = 1.0 if sobe else 0.0
-        if not sobe and voo.decolando:  # não apaga ainda: o convés não segura o foguete
-            motor = limitar(self.DECOLAR * peso, MOTOR_MIN, 1.0)
-        self.twr = motor / peso
+        # Na decolagem o motor não apaga: o convés não segura o foguete
+        self.twr = self.FORCA if sobe else self.DECOLAR if voo.decolando else 0.0
+        f.reforco = self.FORCA * f.massa * gravidade(f.y) / EMPUXO_MAR
+        motor = max(self.twr / self.FORCA, MOTOR_MIN) if self.twr else 0.0
         taxa = self.TAXA * (esquerda - direita)
         if self.nivelar and esquerda == direita:
             taxa = limitar(-3.0 * f.psi, -self.TAXA, self.TAXA)
