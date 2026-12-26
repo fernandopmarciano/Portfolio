@@ -19,7 +19,7 @@ A classical controller, hand-made for these challenges, reaches 99.93%Â [99.92,Â
 
 Beyond those 12 there are three challenges built for the AI to lose: rough sea, moving target and failing engine. The first network completed 34.55% [34.01, 35.09] of those flights. Now [a second network flies only these three](#why-two-networks) and completes 91.42% [91.09, 91.73]. A controller tuned for them still does better: 98.19% [98.03, 98.33].
 
-**Play it and check it:** the [open simulator](simulador/README.en.md) has Solo Play and Vs I.A. on all 15 challenges, and the [paper](artigo/README.en.md) has the method, results, limitations, references and data.
+**Play it and check it:** the [open simulator](simulador/README.en.md) has Solo Play and Vs I.A. on 12 challenges, and the [paper](artigo/README.en.md) has the method, results, limitations, references and data.
 
 ---
 

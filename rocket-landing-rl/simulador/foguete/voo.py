@@ -1,10 +1,11 @@
 """Um voo: a largada sorteada, o que se mexe sozinho e as regras."""
 
 import math
+from typing import NamedTuple
 
 import numpy as np
 
-from foguete.desafios import MISSAO, vaivem
+from foguete.desafios import ALVO, MISSAO, vaivem
 from foguete.fisica import DT, EMPUXO_MAR, Foguete, Vento, gravidade, limitar
 
 BARCA_LARGURA, CONVES = 50.0, 8.0  # m
@@ -12,8 +13,18 @@ BORDA = 5.0  # m: faixa perigosa nas pontas da barca
 CENTRO = 20.0  # m: distância máxima até o meio da barca
 ALVO_RAIO = 8.0  # m
 
-# Limites do toque, em relação ao convés
-VY_MAX, V_MAX, INCLINACAO_MAX, ROTACAO_MAX = 5.0, 8.0, 10.0, 15.0  # m/s, m/s, graus, graus/s
+
+class Toque(NamedTuple):
+    """Até quanto o toque na barca vale, em relação ao convés."""
+
+    vy: float  # m/s, na vertical
+    v: float  # m/s, no total
+    inclinacao: float  # graus
+    rotacao: float  # graus/s
+
+
+TOQUE_IA = Toque(5.0, 8.0, 10.0, 15.0)  # os do projeto original, em que a IA foi medida
+TOQUE_JOGADOR = Toque(12.0, 15.0, 15.0, 30.0)
 
 FIM = {
     "pousou": "POUSOU!",
@@ -35,24 +46,31 @@ SUCESSO = ("pousou", "missao", "alvo")
 
 
 class Voo:
-    """A mesma semente dá a mesma largada, o mesmo vento e as mesmas falhas."""
+    """A mesma semente dá a mesma largada, o mesmo vento e as mesmas falhas. O toque do
+    jogador é mais tolerante."""
 
-    def __init__(self, semente, desafio, tempo_max=None):
+    def __init__(self, semente, desafio, tempo_max=None, jogador=False, original=False):
         d = desafio.sortear(np.random.default_rng(semente))
+        if not original:  # as largadas do projeto original quase não mudam de lugar
+            d = desafio.espalhar(d, np.random.default_rng([semente, 2]))
         self.desafio = desafio
-        self.tempo_max = desafio.tempo if tempo_max is None else tempo_max
+        self.missao = desafio.tipo == MISSAO
+        # No projeto original, o desafio de alvo acaba no alvo. No jogo ainda falta pousar
+        extra = desafio.tipo == ALVO and not original
+        self.pousa_depois = self.missao or extra
+        self.tempo_max = desafio.tempo + 30.0 * extra if tempo_max is None else tempo_max
         self.barca_x, self.barca_vx = d["barca_x"], d["barca_vx"]
         self.conves, self.conves_vy = CONVES, 0.0
         self.alvos, self.acertos = d.get("alvos", []), 0
         self.alvo_v = 0.0, 0.0
         self.onda, self.orbita, self.apagao = (d.get(k) for k in ("onda", "orbita", "apagao"))
         self.centro = self.alvos[0] if self.orbita else None
-        self.missao = desafio.tipo == MISSAO
         if self.missao:  # decola do convés, já com um empurrão
             largada = {"x": self.barca_x, "y": CONVES + 31.3, "vy": 5.0}
         else:
             largada = {k: d[k] for k in ("x", "y", "vx", "vy", "psi", "wz")}
         self.foguete = Foguete(combustivel=d["combustivel"], **largada)
+        self.toque = TOQUE_JOGADOR if jogador else TOQUE_IA
         self.vento = Vento(semente, d["vento"], d["rajada"])
         self.sopro = self.vento.soprar(self.foguete.y)
         self.passos = 0
@@ -81,6 +99,11 @@ class Voo:
         t = self.segundos
         return t >= primeiro and (t - primeiro) % cada < dura
 
+    @property
+    def decolando(self):
+        """Os 2 primeiros segundos de uma missão, em que encostar no convés não conta."""
+        return self.missao and self.passos <= 100
+
     def _mover(self):
         """Leva o convés e o alvo até onde eles estão neste instante."""
         t = self.segundos
@@ -102,10 +125,10 @@ class Voo:
         self.barca_x += self.barca_vx * DT
         self._mover()
         self.fim = self._regras()
-        if self.missao and self.fim == "alvo":  # um alvo a menos: o voo continua
+        if self.pousa_depois and self.fim == "alvo":  # um alvo a menos: o voo continua
             self.acertos += 1
             self.fim = None
-        elif self.missao and self.fim == "pousou":
+        elif self.pousa_depois and self.fim == "pousou":
             self.fim = "missao"
 
     def _regras(self):
@@ -117,7 +140,6 @@ class Voo:
             ax, ay = self.alvos[self.acertos]
             if any(math.hypot(x - ax, y - ay) <= ALVO_RAIO for _, x, y, _ in sensores):
                 return "alvo"
-        decolando = self.missao and self.passos <= 100
         corpo = False
         for _nome, x, y, apoio in sensores:
             na_barca = abs(x - self.barca_x) < BARCA_LARGURA / 2
@@ -131,13 +153,13 @@ class Voo:
             elif BARCA_LARGURA / 2 - abs(x - self.barca_x) < BORDA:
                 return "borda"
             elif self.cacando:
-                if not decolando:
+                if not self.decolando:
                     return "cedo"
-            elif abs(vy) >= VY_MAX or math.hypot(f.vx, vy) >= V_MAX:
+            elif abs(vy) >= self.toque.vy or math.hypot(f.vx, vy) >= self.toque.v:
                 return "forte"
-            elif abs(f.psi) >= math.radians(INCLINACAO_MAX):
+            elif abs(f.psi) >= math.radians(self.toque.inclinacao):
                 return "inclinado"
-            elif abs(f.wz) >= math.radians(ROTACAO_MAX):
+            elif abs(f.wz) >= math.radians(self.toque.rotacao):
                 return "girando"
             else:
                 return "pousou" if abs(f.x - self.barca_x) < CENTRO else "longe"

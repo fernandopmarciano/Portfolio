@@ -5,46 +5,13 @@ import random
 
 import pygame
 
-from foguete.fisica import ALTURA, RAIO
-from foguete.voo import (
-    ALVO_RAIO,
-    BARCA_LARGURA,
-    BORDA,
-    CONVES,
-    INCLINACAO_MAX,
-    VY_MAX,
-)
-
-BRANCO, CINZA, AZUL = (240, 243, 250), (150, 160, 185), (110, 170, 255)
-VERDE, VERMELHO, OURO = (95, 220, 130), (245, 95, 95), (255, 205, 60)
-CEU_ALTO, CEU_BAIXO = (14, 20, 46), (92, 138, 190)
-MAR, MAR_FUNDO = (24, 62, 108), (10, 26, 56)
-
-_fontes = {}
-
-
-def escrever(tela, texto, tamanho, cor, centro=None, canto=None, placa=False):
-    if tamanho not in _fontes:
-        _fontes[tamanho] = pygame.font.Font(None, tamanho)
-    img = _fontes[tamanho].render(texto, True, cor)
-    area = img.get_rect(center=centro) if centro else img.get_rect(topleft=canto)
-    if placa:
-        fundo = pygame.Surface(area.inflate(18, 10).size, pygame.SRCALPHA)
-        pygame.draw.rect(fundo, (8, 12, 30, 175), fundo.get_rect(), border_radius=6)
-        tela.blit(fundo, area.inflate(18, 10))
-    tela.blit(img, area)
-    return area
-
-
-def numero(valor, casas=1):
-    return f"{valor:.{casas}f}".replace(".", ",").replace("-", "−")
-
-
-def _degrade(tamanho, alto, baixo):
-    faixa = pygame.Surface((1, 64))
-    for k in range(64):
-        faixa.set_at((0, k), [round(a + (b - a) * k / 63) for a, b in zip(alto, baixo)])
-    return pygame.transform.smoothscale(faixa, tamanho)
+from foguete.desafios import NIVEL
+from foguete.fisica import ALTURA, DT, RAIO
+from foguete.visual import (
+    AZUL, BRANCO, CINZA, ESCURO, HORIZONTE, OURO, VERDE, VERMELHO, barra, caixa, escrever, fundo,
+    luz, mar, misturar, numero, nuvens,
+)  # fmt: skip
+from foguete.voo import ALVO_RAIO, BARCA_LARGURA, BORDA, CONVES
 
 
 class Cena:
@@ -58,39 +25,46 @@ class Cena:
 
     def redimensionar(self, tela):
         self.tela = tela
-        self.ceu = _degrade(tela.get_size(), CEU_ALTO, CEU_BAIXO)
 
     def recomecar(self, voo):
         """Escolhe o zoom pelo mapa do desafio. Ele só cresce se a largada for ainda mais alta."""
         meia, teto = voo.desafio.mapa
         self.mapa = meia, max(teto, voo.foguete.y + 60)
+        self.nivel = NIVEL[voo.desafio.chave]
         self.fumaca, self.explosoes, self.quadro = [], [], 0
+        self.riscos = [
+            (random.random(), random.random(), random.uniform(0.6, 1.4)) for _ in range(26)
+        ]
+        self.ventou = self.festa = 0
 
     @property
     def escala(self):
         """Pixels por metro."""
         w, h = self.tela.get_size()
-        return min(w / (2 * self.mapa[0]), 0.83 * h / self.mapa[1])
+        return min(w / (2 * self.mapa[0]), HORIZONTE * h / self.mapa[1])
 
     def ponto(self, x, y):
         w, h = self.tela.get_size()
-        return round(w / 2 + x * self.escala), round(0.83 * h - y * self.escala)
+        return round(w / 2 + x * self.escala), round(HORIZONTE * h - y * self.escala)
 
     # --- mundo --------------------------------------------------------------
     def desenhar(self, foguetes):
         self.quadro += 1
         # A barca e o alvo seguem quem ainda voa; quem já pousou fica parado em cima da barca
         self.vivo = max((f[0] for f in foguetes), key=lambda voo: voo.passos)
-        self.tela.blit(self.ceu, (0, 0))
-        self._mar()
+        self.tela.blit(fundo(self.tela.get_size(), self.nivel), (0, 0))
+        nuvens(self.tela, self.nivel, self.quadro * 0.12 + self.ventou * 0.03)
+        self._vento()
+        mar(self.tela, self.nivel, self.quadro)
         self._barca()
         for voo, nome, cor, _ in foguetes:
             self._alvos(voo, cor, seguintes=voo is foguetes[-1][0], nome=nome)
         self._particulas()
         inteiros = [f for f in foguetes if f[0].fim is None or f[0].venceu or f[0].fim == "tempo"]
-        for voo, _nome, _cor, opacidade in inteiros:
-            self._foguete(voo, opacidade)
+        for voo, _nome, cor, opacidade in inteiros:
+            self._foguete(voo, cor, opacidade)
         self._marcadores(inteiros)
+        self._confete(foguetes[-1][0])
 
     def _no_corpo(self, voo, bx, by):
         """Um ponto do foguete no mundo. Pousado, ele anda e balança junto com a barca."""
@@ -121,32 +95,53 @@ class Cena:
         if nome:
             pygame.draw.circle(self.tela, cor, (x, y), r + (5 if seguintes else 9), 2)
 
-    def _mar(self):
+    def _vento(self):
+        """Riscos no ar: apontam para onde o vento sopra, e correm mais quando ele é forte."""
         w, h = self.tela.get_size()
-        y0 = self.ponto(0, 0)[1]
-        pygame.draw.rect(self.tela, MAR, (0, y0, w, h - y0))
-        for k in range(1, 5):
-            cor = [a + (b - a) * k // 4 for a, b in zip(MAR, MAR_FUNDO)]
-            y = y0 + k * (h - y0) // 5
-            onda = [
-                (x, y + 3 * math.sin(x / (34 + 9 * k) + self.quadro / 28 + 2 * k))
-                for x in range(0, w + 20, 20)
-            ]
-            pygame.draw.polygon(self.tela, cor, [*onda, (w, h), (0, h)])
-        pygame.draw.line(self.tela, (120, 165, 215), (0, y0), (w, y0))
+        sopro = self.vivo.sopro[0]
+        self.ventou += sopro * DT * self.escala * 3
+        forca = min(abs(sopro) / 14, 1.0)
+        if forca < 0.08:
+            return
+        comprido = round(16 + 60 * forca)
+        risco = pygame.Surface((comprido, 2))
+        risco.fill(BRANCO)
+        risco.set_alpha(round(40 + 90 * forca))
+        for x, y, ritmo in self.riscos[: round(6 + 20 * forca)]:
+            onde = (x * w + self.ventou * ritmo) % (w + comprido) - comprido
+            self.tela.blit(risco, (round(onde), round(y * HORIZONTE * h)))
+
+    def _confete(self, voo):
+        """Papel picado quando o jogador completa o desafio."""
+        self.festa = self.festa + 1 if voo.venceu else 0
+        w, h = self.tela.get_size()
+        for k in range(70 if 0 < self.festa < 260 else 0):
+            y = self.festa * (3 + k % 4) - 13 * (k * 7 % 40)
+            x = (k * 0.137 % 1) * w + 24 * math.sin(self.festa / 14 + k)
+            if 0 < y < h:
+                cor = (OURO, VERDE, AZUL, VERMELHO, BRANCO)[k % 5]
+                largo = 2 + abs(round(7 * math.sin(self.festa / 6 + k)))
+                pygame.draw.rect(self.tela, cor, (round(x), y, largo, 7))
 
     def _barca(self):
         x, alto = self.vivo.barca_x, self.vivo.conves
         p, m = self.ponto, BARCA_LARGURA / 2
-        fundo = alto - CONVES - 3
-        casco = [p(x - m, alto), p(x + m, alto), p(x + m - 5, fundo), p(x - m + 5, fundo)]
-        pygame.draw.polygon(self.tela, (44, 50, 66), casco)
-        grosso = max(2, round(1.2 * self.escala))
-        pygame.draw.line(self.tela, (175, 182, 198), casco[0], casco[1], grosso)
+        baixo = alto - CONVES - 3
+        casco = [p(x - m, alto), p(x + m, alto), p(x + m - 5, baixo), p(x - m + 5, baixo)]
+        pygame.draw.polygon(self.tela, (52, 58, 82), casco)
+        faixa = [p(x - m + 2, alto - 4.5), p(x + m - 2, alto - 4.5), p(x + m - 3, alto - 6.5),
+                 p(x - m + 3, alto - 6.5)]  # fmt: skip
+        pygame.draw.polygon(self.tela, (206, 74, 66), faixa)
+        pygame.draw.polygon(self.tela, ESCURO, casco, 1)
+        grosso = max(3, round(1.4 * self.escala))
+        pygame.draw.line(self.tela, (214, 220, 234), casco[0], casco[1], grosso)
         for lado in (-1, 1):  # as pontas, onde o toque não vale
             pontas = p(x + lado * m, alto), p(x + lado * (m - BORDA), alto)
             pygame.draw.line(self.tela, VERMELHO, *pontas, grosso)
-        pygame.draw.line(self.tela, OURO, p(x - 5, alto), p(x + 5, alto), grosso)
+            if self.quadro // 25 % 2:
+                luz(self.tela, *p(x + lado * m, alto), 16, (255, 70, 60))
+        pygame.draw.line(self.tela, OURO, p(x - 6, alto), p(x + 6, alto), grosso)
+        luz(self.tela, *p(x, alto), 30, (90, 74, 26))
 
     def _particulas(self):
         e = self.escala
@@ -166,7 +161,10 @@ class Cena:
             p[3] -= 0.012
             p[4] -= 1
             cor = OURO if p[4] > 35 else (240, 110, 40) if p[4] > 15 else (110, 100, 100)
-            pygame.draw.circle(self.tela, cor, self.ponto(p[0], p[1]), max(2, round(e * p[4] / 14)))
+            onde = self.ponto(p[0], p[1])
+            pygame.draw.circle(self.tela, cor, onde, max(2, round(e * p[4] / 14)))
+            if p[4] > 25:
+                luz(self.tela, *onde, 22, (90, 45, 12))
         self.explosoes = [p for p in self.explosoes if p[4] > 0]
 
     def explodir(self, voo):
@@ -177,7 +175,7 @@ class Cena:
             self.explosoes.append([x, y, v * math.cos(a), v * math.sin(a) + 0.2, vida])
 
     # --- foguetes -----------------------------------------------------------
-    def _foguete(self, voo, opacidade):
+    def _foguete(self, voo, cor, opacidade):
         """Desenha numa folha à parte, para a transparência valer para o foguete inteiro."""
         f, e = voo.foguete, self.escala
         lado = max(24, round(2.6 * ALTURA * e))
@@ -192,6 +190,9 @@ class Cena:
         r, h = RAIO, ALTURA / 2
         if f.motor > 0 and not voo.fim:
             tam = (10 + 16 * f.motor) * random.uniform(0.85, 1.1)
+            claro = opacidade / 255
+            fogo = self.ponto(*f.ponto(0, -h - 6))
+            luz(self.tela, *fogo, 48, misturar((0, 0, 0), (150, 86, 30), claro))
             for largo, parte, cor in (
                 (1.0, 1.0, (255, 120, 40, 170)),
                 (0.7, 0.72, (255, 185, 60, 220)),
@@ -205,18 +206,21 @@ class Cena:
                 self.fumaca.append([x, max(y, voo.conves), vx, vy, 30, opacidade // 3])
         for k in (-1, 1):  # pernas e aletas
             pygame.draw.polygon(
-                folha, (58, 62, 74), [q(k * r, -h + 9), q(k * 2.5 * r, -h), q(k * r, -h + 4)]
+                folha, (64, 70, 92), [q(k * r, -h + 9), q(k * 2.5 * r, -h), q(k * r, -h + 4)]
             )
             pygame.draw.polygon(
-                folha, (58, 62, 74), [q(k * r, h - 9), q(k * 1.9 * r, h - 10), q(k * r, h - 11.5)]
+                folha, (64, 70, 92), [q(k * r, h - 9), q(k * 1.9 * r, h - 10), q(k * r, h - 11.5)]
             )
         corpo = [q(-r, -h + 1.5), q(-r, h - 6), q(0, h), q(r, h - 6), q(r, -h + 1.5)]
-        pygame.draw.polygon(folha, (236, 239, 245), corpo)
+        pygame.draw.polygon(folha, (246, 248, 252), corpo)
         sombra = [q(0.35 * r, -h + 1.5), q(0.35 * r, h - 5), q(r, h - 6), q(r, -h + 1.5)]
-        pygame.draw.polygon(folha, (192, 199, 214), sombra)
+        pygame.draw.polygon(folha, (188, 197, 218), sombra)
         for baixo, alto in ((h - 13.5, h - 11.5), (-2.0, 1.5), (-h + 1.5, -h + 5)):
             faixa = [q(-r, baixo), q(-r, alto), q(r, alto), q(r, baixo)]
-            pygame.draw.polygon(folha, (38, 42, 56), faixa)
+            pygame.draw.polygon(folha, misturar(cor, ESCURO, 0.25), faixa)
+        ponta = [q(-r, h - 6), q(0, h), q(r, h - 6)]
+        pygame.draw.polygon(folha, misturar(cor, ESCURO, 0.1), ponta)
+        pygame.draw.polygon(folha, ESCURO, corpo, 1)
         bocal = [q(-1.2, -h + 1.5), q(1.2, -h + 1.5), q(1.6, -h), q(-1.6, -h)]
         pygame.draw.polygon(folha, (80, 84, 98), bocal)
         folha.set_alpha(opacidade)
@@ -256,44 +260,43 @@ class Cena:
             pygame.draw.polygon(self.tela, cor, seta)
 
 
-def painel(tela, voo, jogador):
-    """O guia do jogador: verde quando a medida já serve para tocar a barca."""
+def painel(tela, voo, jogador, velocidade):
+    """O guia do jogador: a luz fica verde quando a medida já serve para tocar a barca."""
     f = voo.foguete
-    folha = pygame.Surface((236, 222), pygame.SRCALPHA)
-    pygame.draw.rect(folha, (8, 12, 30, 185), folha.get_rect(), border_radius=8)
-    tela.blit(folha, (14, 14))
+    area = pygame.Rect(14, 14, 252, 262)
+    caixa(tela, area)
     graus, cheio = math.degrees(f.psi), f.combustivel / 180
 
-    def cor(serve):
-        return BRANCO if voo.cacando else VERDE if serve else VERMELHO
-
     if voo.cacando:
-        titulo = "GUIA: ACERTE O ALVO"
+        nome = "ACERTE O ALVO"
         ax, ay = voo.alvos[voo.acertos]
-        perto = math.hypot(f.x - ax, f.y - ay)
         vx, vy = f.vx, f.vy
-        linhas = [("Altura no mar", f"{numero(max(f.base_y, 0))} m", BRANCO)]
-        meta = "Até o alvo", f"{numero(perto)} m", OURO
+        linhas = [("Até o alvo", f"{numero(math.hypot(f.x - ax, f.y - ay), 0)} m", None)]
+        linhas.append(("Altura no mar", f"{numero(max(f.base_y, 0), 0)} m", None))
     else:
-        titulo = "GUIA DE POUSO"
+        nome = "POUSE NA BARCA"
         vx, vy = f.vx, f.vy - voo.conves_vy  # o toque é julgado em relação ao convés
         desvio = f.x - voo.barca_x
-        linhas = [("Altura", f"{numero(max(f.base_y - voo.conves, 0))} m", BRANCO)]
-        meta = "Até o centro", f"{numero(desvio)} m", cor(abs(desvio) < 15)
+        linhas = [("Até o centro", f"{numero(desvio, 0)} m", abs(desvio) < 15)]
+        linhas.append(("Altura", f"{numero(max(f.base_y - voo.conves, 0), 0)} m", None))
     linhas += [
-        ("Subida ou queda", f"{numero(vy)} m/s", cor(abs(vy) < VY_MAX)),
-        # Com a queda no limite de 5 m/s, até 6 m/s de lado ainda cabem nos 8 no total
-        ("De lado", f"{numero(vx)} m/s", cor(abs(vx) < 6)),
-        ("Inclinação", f"{numero(graus)}°", cor(abs(graus) < INCLINACAO_MAX)),
-        meta,
-        ("Empuxo / peso", numero(jogador.twr, 2), BRANCO),
-        ("Combustível", f"{cheio:.0f}%", BRANCO if cheio > 3 else VERMELHO),
+        ("Vertical", f"{numero(vy)} m/s", abs(vy) < voo.toque.vy),
+        ("De lado", f"{numero(vx)} m/s", math.hypot(vx, vy) < voo.toque.v),
+        ("Inclinação", f"{numero(graus)}°", abs(graus) < voo.toque.inclinacao),
     ]
-    escrever(tela, titulo, 22, AZUL, canto=(28, 24))
-    for k, (nome, valor, tom) in enumerate(linhas):
-        y = 50 + 21 * k
-        escrever(tela, nome, 21, CINZA, canto=(28, y))
-        img = _fontes[21].render(valor, True, tom)
-        tela.blit(img, (236 - img.get_width(), y))
-    ajuda = "Nivelar sozinho (T): " + ("ligado" if jogador.nivelar else "desligado")
-    escrever(tela, ajuda, 20, VERDE if jogador.nivelar else CINZA, canto=(28, 206))
+    escrever(tela, nome, 26, OURO, canto=(30, 26))
+    for k, (texto, valor, serve) in enumerate(linhas):
+        y = 56 + 25 * k
+        cor = BRANCO if serve is None or voo.cacando else VERDE if serve else VERMELHO
+        pygame.draw.circle(tela, cor, (36, y + 8), 5)
+        escrever(tela, texto, 22, CINZA, canto=(50, y))
+        escrever(tela, valor, 25, cor, direita=(area.right - 16, y - 1))
+    cor = VERDE if cheio > 25 else OURO if cheio > 8 else VERMELHO
+    escrever(tela, "Combustível", 22, CINZA, canto=(30, 184))
+    escrever(tela, f"{cheio:.0f}%", 22, cor, direita=(area.right - 16, 184))
+    barra(tela, pygame.Rect(30, 204, area.w - 32, 11), cheio / 100, cor)
+    ligado = "ligado" if jogador.nivelar else "desligado"
+    cor = VERDE if jogador.nivelar else CINZA
+    escrever(tela, f"T  nivelar sozinho: {ligado}", 20, cor, canto=(30, 226))
+    texto = f"V  velocidade do jogo: {numero(velocidade)}x"
+    escrever(tela, texto, 20, CINZA, canto=(30, 246))

@@ -13,7 +13,7 @@ import pygame  # noqa: E402
 import pytest  # noqa: E402
 
 from foguete import jogo  # noqa: E402
-from foguete.desafios import DIFICULDADES, POR_CHAVE  # noqa: E402
+from foguete.desafios import ALVO, DIFICULDADES, FORA_DO_JOGO, MISSAO, POR_CHAVE  # noqa: E402
 from foguete.pilotos import IA, Jogador  # noqa: E402
 from foguete.voo import Voo, vencedor  # noqa: E402
 
@@ -28,28 +28,28 @@ def tela():
 
 
 def dedos(voo):
-    """Um jogador de teste para os desafios de pouso: só as quatro teclas."""
+    """Um jogador de teste para os desafios de pouso: só as três teclas."""
     f = voo.foguete
     altura = max(f.base_y - voo.conves, 0)
     queda = -(1.2 + (2 * 1.7 * altura) ** 0.5)
     lado = 0.02 * (f.x - voo.barca_x) + 0.09 * f.vx
     inclinar = min(max(lado, -0.2), 0.2) if altura > 15 else 0.0
+    psi = f.psi + 0.5 * f.wz  # onde ele vai parar de girar
     return {
         "sobe": bool(f.vy < queda),
-        "desce": bool(f.vy > queda + 0.8),
-        "esquerda": bool(f.psi < inclinar - 0.04),
-        "direita": bool(f.psi > inclinar + 0.04),
+        "esquerda": bool(psi < inclinar - 0.04),
+        "direita": bool(psi > inclinar + 0.04),
     }
 
 
-@pytest.mark.parametrize("chave", CHAVES)
-def test_voa_como_o_projeto_original(chave):
+@pytest.mark.parametrize("desafio", [*POR_CHAVE.values(), *FORA_DO_JOGO], ids=lambda d: d.chave)
+def test_voa_como_o_projeto_original(desafio):
     """referencia.json: voos da mesma IA no simulador do projeto. Mesmo fim, no mesmo passo."""
-    casos = [caso for caso in REFERENCIA if caso[0] == chave]
-    ia = IA(POR_CHAVE[chave])
+    casos = [caso for caso in REFERENCIA if caso[0] == desafio.chave]
+    ia = IA(desafio)
     assert casos
     for _, semente, fim, passos in casos:
-        voo = Voo(semente, POR_CHAVE[chave])
+        voo = Voo(semente, desafio, original=True)
         ia.recomecar()
         while not voo.fim:
             voo.passo(*ia.comandar(voo))
@@ -60,9 +60,9 @@ def test_menu_tem_tres_opcoes():
     assert [nome for nome, _ in jogo.MENU] == ["Solo Play", "Vs I.A.", "Exit"]
 
 
-def test_sao_15_desafios_em_4_dificuldades():
+def test_sao_12_desafios_em_4_dificuldades():
     assert list(DIFICULDADES) == ["Fácil", "Médio", "Difícil", "Extremo"]
-    assert len(CHAVES) == 15 == sum(map(len, DIFICULDADES.values()))
+    assert len(CHAVES) == 12 == sum(map(len, DIFICULDADES.values()))
 
 
 @pytest.mark.parametrize("modo", ["Solo Play", "Vs I.A."])
@@ -132,7 +132,7 @@ def test_duelo_justo_e_tela_parada(tela, chave):
 
 
 def test_jogador_com_motor_apagado_nao_tem_empuxo():
-    voo, eu = Voo(3, POR_CHAVE["motor"]), Jogador()
+    voo, eu = Voo(3, POR_CHAVE["motor"], jogador=True), Jogador()
     apagou = 0
     while not voo.fim:
         sem = voo.sem_motor
@@ -163,6 +163,113 @@ def test_solo_espera_o_jogador_e_nao_tem_limite_de_tempo(tela):
         partida.atualizar(dedos(partida.voo))
     partida.desenhar()
     assert partida.resultado == "pousou"
+
+
+def test_motor_obedece_ao_dedo():
+    """W liga na hora, soltar apaga na hora, e a inclinação fica onde está."""
+    voo, eu = Voo(1, POR_CHAVE["classico"], jogador=True), Jogador()
+    voo.passo(*eu.comandar(voo, sobe=True))
+    assert voo.foguete.motor == 1.0
+    voo.passo(*eu.comandar(voo))
+    assert voo.foguete.motor == 0.0
+    for _ in range(25):
+        voo.passo(*eu.comandar(voo, esquerda=True))
+    for _ in range(60):
+        voo.passo(*eu.comandar(voo))
+    parado = voo.foguete.psi
+    for _ in range(25):
+        voo.passo(*eu.comandar(voo))
+    assert parado > 0.1 and voo.foguete.psi == pytest.approx(parado, abs=0.02)
+
+
+@pytest.mark.parametrize("tanque", [18_000, 6_000, 1_500])
+def test_sai_rapido_de_uma_queda(tanque):
+    voo, eu = Voo(1, POR_CHAVE["classico"], jogador=True), Jogador()
+    f = voo.foguete
+    f.y, f.vy, f.psi, f.wz, f.combustivel = 400.0, -35.0, 0.0, 0.0, tanque
+    while f.vy < 0:
+        voo.passo(*eu.comandar(voo, sobe=True))
+    assert 1.5 < voo.segundos < 2.0
+
+
+def test_missao_decola_mesmo_sem_apertar_o_motor():
+    voo, eu = Voo(1, POR_CHAVE["impossivel"], jogador=True), Jogador()
+    while voo.decolando:
+        voo.passo(*eu.comandar(voo))
+    assert voo.fim is None and voo.foguete.base_y > voo.conves
+
+
+def test_velocidade_muda_o_ritmo_e_nao_o_voo(tela):
+    j = jogo.Jogo(tela)
+    j._ir("Solo Play")
+    j._ir(POR_CHAVE["classico"])
+    j.partida.esperando = False
+    vistas = []
+    for _ in jogo.VELOCIDADES:
+        antes = j.partida.voo.passos
+        j.quadro()
+        ritmo = (j.partida.voo.passos - antes) * j.quadros * 0.02
+        vistas.append(ritmo)
+        assert ritmo == pytest.approx(jogo.VELOCIDADES[j.marcha][0])
+        j.evento(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_v))
+    assert sorted(vistas) == pytest.approx([1.0, 1.5, 2.0])
+
+
+@pytest.mark.parametrize("queda, jogador, fim", [
+    (4, False, "pousou"), (6, False, "forte"), (11, True, "pousou"), (13, True, "forte"),
+])  # fmt: skip
+def test_toque_do_jogador_e_mais_tolerante(tela, queda, jogador, fim):
+    partida = jogo.Partida(tela, POR_CHAVE["classico"], duelo=False, semente=1)
+    voo = partida.voo = Voo(1, POR_CHAVE["classico"], jogador=jogador)
+    f = voo.foguete
+    f.x, f.vx, f.vy, f.psi, f.wz = voo.barca_x, 0.0, -queda, 0.0, 0.0
+    f.y += voo.conves + 0.05 - f.base_y
+    voo.passo(-1.0, 0.0)
+    assert voo.fim == fim
+    partida.resultado = fim
+    partida.desenhar()
+
+
+@pytest.mark.parametrize("chave", CHAVES)
+def test_largada_em_lugar_aleatorio_dentro_do_mapa(chave):
+    """No ar, muda o lugar do foguete. Nas missões muda o do barco, longe dos cantos."""
+    desafio = POR_CHAVE[chave]
+    meia, teto = desafio.mapa
+    voos = [Voo(s, desafio) for s in range(200)]
+    xs = [v.foguete.x for v in voos]
+    assert max(xs) - min(xs) > 180 and max(map(abs, xs)) < 0.95 * meia
+    if desafio.tipo == MISSAO:
+        assert all(v.foguete.x == v.barca_x and abs(v.barca_x) <= 150 for v in voos)
+        assert all(v.barca_x * v.barca_vx <= 0 for v in voos)
+    else:
+        ys = [v.foguete.y for v in voos]
+        assert max(ys) - min(ys) > 40 and (desafio.segura or max(ys) < teto)
+    for v in voos:
+        if v.alvos:
+            assert abs(v.alvos[0][0] - v.foguete.x) + abs(v.alvos[0][1] - v.foguete.y) > 20
+
+
+@pytest.mark.parametrize("chave", ["alvo", "alvo_movel"])
+def test_depois_do_alvo_ainda_falta_pousar(chave):
+    desafio, ia = POR_CHAVE[chave], IA(POR_CHAVE[chave])
+    fins = []
+    for semente in range(6):
+        voo = Voo(semente, desafio)
+        assert desafio.tipo == ALVO and voo.cacando
+        ia.recomecar()
+        while not voo.fim:
+            voo.passo(*ia.comandar(voo))
+        assert not voo.venceu or voo.acertos == 1
+        fins.append(voo.fim)
+    assert "missao" in fins and "alvo" not in fins
+
+
+@pytest.mark.parametrize("chave", CHAVES)
+def test_acerto_e_tempo_da_ia_tem_erro(chave):
+    m = IA(POR_CHAVE[chave]).medida
+    assert m["ic95"][0] <= m["sucesso"] <= m["ic95"][1] and m["ic95"][0] < m["ic95"][1]
+    assert m["segundos_ic95"][0] < m["segundos"] < m["segundos_ic95"][1]
+    assert jogo.intervalo(1.5, (1.25, 1.75), " s") == "1,50 s [1,25; 1,75]"
 
 
 def test_quem_vence():
