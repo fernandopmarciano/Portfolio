@@ -28,6 +28,7 @@
 | **Funding** | CAPES |
 | **Problem** | Separate electrons from particle jets and assess which unlabelled candidates can reinforce the signal class |
 | **Data** | 2017 proton-proton collisions (Run 2), selected through the Z → e⁺e⁻ decay (Tag and Probe): 164,380 signal and 24,980 background events |
+| **Access** | The dissertation is public. The collision data are private to the ATLAS experiment and are not here: this page only describes and cites them |
 | **Region studied** | Transverse energy from 30 to 40 GeV and pseudorapidity from 2.37 to 2.47, the edge of the area the filter already covers |
 | **Input** | 84 calorimeter energy rings. Of the original 100, I removed the 16 from layers that do not exist in the forward region |
 | **Labels** | Signal: passes the *Medium* criterion. Background: fails *Very Loose*. Unlabelled: everything in between |

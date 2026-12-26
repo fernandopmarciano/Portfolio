@@ -28,6 +28,7 @@
 | **Apoio** | CAPES |
 | **Problema** | Separar elétrons de jatos de partículas e avaliar quais candidatos sem rótulo podem reforçar a classe de sinal |
 | **Dados** | Colisões próton-próton de 2017 (*Run 2*), selecionadas pelo decaimento Z → e⁺e⁻ (*Tag and Probe*): 164.380 eventos de sinal e 24.980 de fundo |
+| **Acesso** | A dissertação é pública. Os dados de colisão são privados, do experimento ATLAS, e não estão aqui: esta página só os descreve e cita |
 | **Região estudada** | Energia transversa entre 30 e 40 GeV e pseudorapidez entre 2,37 e 2,47, a borda da área já coberta pelo filtro |
 | **Entrada** | 84 anéis de energia do calorímetro. Dos 100 originais, saíram os 16 das camadas que não existem na região frontal |
 | **Rótulos** | Sinal: aprovado no critério *Medium*. Fundo: reprovado no *Very Loose*. Sem rótulo: o que fica entre os dois |
