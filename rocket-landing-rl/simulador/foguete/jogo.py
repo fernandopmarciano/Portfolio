@@ -1,5 +1,6 @@
 """O menu, a escolha da dificuldade e os dois modos: Solo Play e Vs I.A."""
 
+import math
 import random
 
 import pygame
@@ -175,7 +176,8 @@ class Escolha:
 
 class Partida:
     """Um desafio, sozinho ou contra a IA. No duelo os dois recebem a mesma largada, o mesmo
-    vento e as mesmas falhas. Muda quem decide, e o motor do jogador é mais forte."""
+    vento e as mesmas falhas. Muda quem decide, e o jogador tem motor
+    mais forte e um toque mais tolerante."""
 
     def __init__(self, tela, desafio, duelo, semente=None):
         self.tela, self.desafio, self.duelo = tela, desafio, duelo
@@ -190,7 +192,7 @@ class Partida:
 
     def repetir(self):
         limite = None if self.duelo else float("inf")
-        self.voo = Voo(self.semente, self.desafio, limite)
+        self.voo = Voo(self.semente, self.desafio, limite, jogador=True)
         self.voo_ia = Voo(self.semente, self.desafio) if self.duelo else None
         self.jogador.recomecar()
         if self.ia:
@@ -266,6 +268,12 @@ class Partida:
         else:
             texto, cor = FIM[self.voo.fim], VERDE if self.voo.venceu else VERMELHO
         escrever(tela, texto, 60, cor, centro=(w // 2, 190), placa=True)
+        if self.voo.fim == "forte":
+            f, limite = self.voo.foguete, self.voo.toque
+            vy = abs(f.vy - self.voo.conves_vy)
+            v, maximo = (vy, limite.vy) if vy >= limite.vy else (math.hypot(f.vx, vy), limite.v)
+            batida = f"Você tocou a {numero(v)} m/s. O máximo é {numero(maximo, 0)}."
+            escrever(tela, batida, 30, OURO, centro=(w // 2, 244), placa=True)
         dica = "R repete este voo     N ou ENTER voo novo     ESC desafios"
         escrever(tela, dica, 26, BRANCO, centro=(w // 2, h - 34), placa=True)
 

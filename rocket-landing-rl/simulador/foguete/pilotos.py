@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from foguete.fisica import EMPUXO_MAR, MOTOR_MIN, gravidade, limitar
+from foguete.fisica import EMPUXO_MAR, MOTOR_MIN, limitar
 
 AQUI = Path(__file__).parent
 REDES = ["ia.json", "ia_dificeis.json"]
@@ -85,7 +85,7 @@ class Jogador:
         f = voo.foguete
         # Na decolagem o motor não apaga: o convés não segura o foguete
         self.twr = self.FORCA if sobe else self.DECOLAR if voo.decolando else 0.0
-        f.reforco = self.FORCA * f.massa * gravidade(f.y) / EMPUXO_MAR
+        f.reforco = self.FORCA * f.peso / EMPUXO_MAR
         motor = max(self.twr / self.FORCA, MOTOR_MIN) if self.twr else 0.0
         taxa = self.TAXA * (esquerda - direita)
         if self.nivelar and esquerda == direita:

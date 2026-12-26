@@ -11,8 +11,6 @@ from foguete.voo import (
     BARCA_LARGURA,
     BORDA,
     CONVES,
-    INCLINACAO_MAX,
-    VY_MAX,
 )
 
 BRANCO, CINZA, AZUL = (240, 243, 250), (150, 160, 185), (110, 170, 255)
@@ -281,10 +279,9 @@ def painel(tela, voo, jogador, velocidade):
         linhas = [("Altura", f"{numero(max(f.base_y - voo.conves, 0))} m", BRANCO)]
         meta = "Até o centro", f"{numero(desvio)} m", cor(abs(desvio) < 15)
     linhas += [
-        ("Subida ou queda", f"{numero(vy)} m/s", cor(abs(vy) < VY_MAX)),
-        # Com a queda no limite de 5 m/s, até 6 m/s de lado ainda cabem nos 8 no total
-        ("De lado", f"{numero(vx)} m/s", cor(abs(vx) < 6)),
-        ("Inclinação", f"{numero(graus)}°", cor(abs(graus) < INCLINACAO_MAX)),
+        ("Subida ou queda", f"{numero(vy)} m/s", cor(abs(vy) < voo.toque.vy)),
+        ("De lado", f"{numero(vx)} m/s", cor(math.hypot(vx, vy) < voo.toque.v)),
+        ("Inclinação", f"{numero(graus)}°", cor(abs(graus) < voo.toque.inclinacao)),
         meta,
         ("Empuxo / peso", numero(jogador.twr, 2), BRANCO),
         ("Combustível", f"{cheio:.0f}%", BRANCO if cheio > 3 else VERMELHO),

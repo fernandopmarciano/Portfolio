@@ -22,7 +22,7 @@ python jogar.py
 O menu tem três opções:
 
 - **Solo Play:** treine voo e pouso, sem adversário e sem limite de tempo.
-- **Vs I.A.:** você e a IA no mesmo voo, com a mesma largada, o mesmo vento e as mesmas falhas, mas com um motor mais forte para você. A IA é o foguete um pouco transparente. **P1** é você e **IA** é ela.
+- **Vs I.A.:** você e a IA no mesmo voo, com a mesma largada, o mesmo vento e as mesmas falhas, mas com um motor mais forte e um pouso mais tolerante para você. A IA é o foguete um pouco transparente. **P1** é você e **IA** é ela.
 - **Exit:** sai do simulador.
 
 Nos dois modos você escolhe a dificuldade e o desafio. A tela fica parada e mostra o mapa inteiro. Se um foguete sair do quadro, uma seta na borda diz a que distância ele está.
@@ -39,11 +39,11 @@ Nos dois modos você escolhe a dificuldade e o desafio. A tela fica parada e mos
 
 **Quem vence o duelo:** quem completa o desafio. Se os dois completam, quem chega antes; menos de 0,1 s de diferença é empate.
 
-**O duelo não é igual no motor:** o seu é mais forte que o da IA. Com o tanque cheio, o dela empurra 1,5 vez o peso, e o seu, 3 vezes. A IA foi treinada com o motor original e voa com ele. Para uma pessoa, ele demorava demais a sair de uma queda: 6,7 s para parar um foguete cheio que cai a 35 m/s, contra 1,8 s agora.
+**O duelo ajuda você em duas coisas.** No pouso, a IA segue os limites do projeto original, mais duros: 5 m/s na vertical, 8 m/s no total, 10° e 15°/s. E o motor: o seu é mais forte que o da IA. Com o tanque cheio, o dela empurra 1,5 vez o peso, e o seu, 3 vezes. A IA foi treinada com o motor original e voa com ele. Para uma pessoa, ele demorava demais a sair de uma queda: 6,7 s para parar um foguete cheio que cai a 35 m/s, contra 1,8 s agora.
 
 **Como frear:** não há freio. Vire o foguete para o lado contrário ao do movimento e acelere.
 
-**Como pousar:** toque a barca com as pernas a menos de 5 m/s na vertical e de 8 m/s no total, com menos de 10° de inclinação e de 15°/s de rotação, a pelo menos 5 m da borda. O guia no canto da tela mostra em verde o que já está dentro do limite. A velocidade do jogo só muda o ritmo na tela: a física, a IA e os segundos do relógio são os mesmos.
+**Como pousar:** toque a barca com as pernas a menos de 12 m/s na vertical e de 15 m/s no total, com menos de 15° de inclinação e de 30°/s de rotação, a pelo menos 5 m da borda. O guia no canto da tela mostra em verde o que já está dentro do limite. A velocidade do jogo só muda o ritmo na tela: a física, a IA e os segundos do relógio são os mesmos.
 
 ## Os desafios
 

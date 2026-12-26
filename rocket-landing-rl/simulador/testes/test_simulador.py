@@ -132,7 +132,7 @@ def test_duelo_justo_e_tela_parada(tela, chave):
 
 
 def test_jogador_com_motor_apagado_nao_tem_empuxo():
-    voo, eu = Voo(3, POR_CHAVE["motor"]), Jogador()
+    voo, eu = Voo(3, POR_CHAVE["motor"], jogador=True), Jogador()
     apagou = 0
     while not voo.fim:
         sem = voo.sem_motor
@@ -167,7 +167,7 @@ def test_solo_espera_o_jogador_e_nao_tem_limite_de_tempo(tela):
 
 def test_motor_obedece_ao_dedo():
     """W liga na hora, soltar apaga na hora, e a inclinação fica onde está."""
-    voo, eu = Voo(1, POR_CHAVE["classico"]), Jogador()
+    voo, eu = Voo(1, POR_CHAVE["classico"], jogador=True), Jogador()
     voo.passo(*eu.comandar(voo, sobe=True))
     assert voo.foguete.motor == 1.0
     voo.passo(*eu.comandar(voo))
@@ -184,7 +184,7 @@ def test_motor_obedece_ao_dedo():
 
 @pytest.mark.parametrize("tanque", [18_000, 6_000, 1_500])
 def test_sai_rapido_de_uma_queda(tanque):
-    voo, eu = Voo(1, POR_CHAVE["classico"]), Jogador()
+    voo, eu = Voo(1, POR_CHAVE["classico"], jogador=True), Jogador()
     f = voo.foguete
     f.y, f.vy, f.psi, f.wz, f.combustivel = 400.0, -35.0, 0.0, 0.0, tanque
     while f.vy < 0:
@@ -194,7 +194,7 @@ def test_sai_rapido_de_uma_queda(tanque):
 
 @pytest.mark.parametrize("chave", ["missao3", "maratona", "impossivel"])
 def test_missao_decola_mesmo_sem_apertar_o_motor(chave):
-    voo, eu = Voo(1, POR_CHAVE[chave]), Jogador()
+    voo, eu = Voo(1, POR_CHAVE[chave], jogador=True), Jogador()
     while voo.decolando:
         voo.passo(*eu.comandar(voo))
     assert voo.fim is None and voo.foguete.base_y > voo.conves
@@ -214,6 +214,21 @@ def test_velocidade_muda_o_ritmo_e_nao_o_voo(tela):
         assert ritmo == pytest.approx(jogo.VELOCIDADES[j.marcha][0])
         j.evento(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_v))
     assert sorted(vistas) == pytest.approx([1.0, 1.5, 2.0])
+
+
+@pytest.mark.parametrize("queda, jogador, fim", [
+    (4, False, "pousou"), (6, False, "forte"), (11, True, "pousou"), (13, True, "forte"),
+])  # fmt: skip
+def test_toque_do_jogador_e_mais_tolerante(tela, queda, jogador, fim):
+    partida = jogo.Partida(tela, POR_CHAVE["classico"], duelo=False, semente=1)
+    voo = partida.voo = Voo(1, POR_CHAVE["classico"], jogador=jogador)
+    f = voo.foguete
+    f.x, f.vx, f.vy, f.psi, f.wz = voo.barca_x, 0.0, -queda, 0.0, 0.0
+    f.y += voo.conves + 0.05 - f.base_y
+    voo.passo(-1.0, 0.0)
+    assert voo.fim == fim
+    partida.resultado = fim
+    partida.desenhar()
 
 
 def test_quem_vence():

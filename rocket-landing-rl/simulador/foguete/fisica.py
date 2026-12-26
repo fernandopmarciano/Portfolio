@@ -84,6 +84,10 @@ class Foguete:
         return MASSA_SECA + self.combustivel
 
     @property
+    def peso(self):
+        return self.massa * gravidade(self.y)
+
+    @property
     def cg(self):
         """Centro de massa em relação ao meio do foguete (m): sobe conforme o tanque esvazia."""
         return -5.0 + 3.0 * (1.0 - self.combustivel / COMBUSTIVEL_MAX)
@@ -142,7 +146,7 @@ class Foguete:
                 ar_y += sustentacao * ny / norma
 
         fx = c * lado - s * eixo + ar_x
-        fy = s * lado + c * eixo + ar_y - self.massa * gravidade(self.y)
+        fy = s * lado + c * eixo + ar_y - self.peso
         if self.y < JATO_LATERAL_TETO:
             fx += giro * JATO_LATERAL * (1.0 - self.y / JATO_LATERAL_TETO)
         torque = (

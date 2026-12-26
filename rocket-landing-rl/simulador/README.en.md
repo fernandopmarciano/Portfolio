@@ -22,7 +22,7 @@ python jogar.py
 The menu has three options:
 
 - **Solo Play:** practice flying and landing, with no opponent and no time limit.
-- **Vs I.A.:** you and the AI in the same flight, with the same start, wind and failures, but with a stronger engine for you. The AI is the slightly transparent rocket. **P1** is you and **IA** is the AI.
+- **Vs I.A.:** you and the AI in the same flight, with the same start, wind and failures, but with a stronger engine and a more tolerant landing for you. The AI is the slightly transparent rocket. **P1** is you and **IA** is the AI.
 - **Exit:** leaves the simulator.
 
 Both modes let you pick the difficulty and the challenge. The view stays still and shows the whole map. If a rocket leaves the frame, an arrow at the edge tells how far away it is.
@@ -39,11 +39,11 @@ Both modes let you pick the difficulty and the challenge. The view stays still a
 
 **Who wins the duel:** whoever completes the challenge. If both do, whoever arrives first; under 0.1 s apart is a tie.
 
-**The duel is not even on engines:** yours is stronger than the AI's. On a full tank, the AI's pushes 1.5 times the weight, and yours, 3 times. The AI was trained with the original engine and flies with it. For a person, that engine took too long to get out of a fall: 6.7 s to stop a full rocket falling at 35 m/s, against 1.8 s now.
+**The duel helps you in two ways.** On landing, the AI follows the original project's stricter limits: 5 m/s vertically, 8 m/s in total, 10° and 15°/s. And the engine: yours is stronger than the AI's. On a full tank, the AI's pushes 1.5 times the weight, and yours, 3 times. The AI was trained with the original engine and flies with it. For a person, that engine took too long to get out of a fall: 6.7 s to stop a full rocket falling at 35 m/s, against 1.8 s now.
 
 **How to brake:** there is no brake. Point the rocket against its motion and accelerate.
 
-**How to land:** touch the barge with the legs at less than 5 m/s vertically and 8 m/s in total, with less than 10° of tilt and 15°/s of rotation, at least 5 m from the edge. The guide in the corner turns green for what is already within the limit. Game speed only changes the pace on screen: the physics, the AI and the clock's seconds stay the same.
+**How to land:** touch the barge with the legs at less than 12 m/s vertically and 15 m/s in total, with less than 15° of tilt and 30°/s of rotation, at least 5 m from the edge. The guide in the corner turns green for what is already within the limit. Game speed only changes the pace on screen: the physics, the AI and the clock's seconds stay the same.
 
 ## The challenges
 

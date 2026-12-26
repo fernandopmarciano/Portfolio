@@ -1,6 +1,7 @@
 """Um voo: a largada sorteada, o que se mexe sozinho e as regras."""
 
 import math
+from typing import NamedTuple
 
 import numpy as np
 
@@ -12,8 +13,18 @@ BORDA = 5.0  # m: faixa perigosa nas pontas da barca
 CENTRO = 20.0  # m: distância máxima até o meio da barca
 ALVO_RAIO = 8.0  # m
 
-# Limites do toque, em relação ao convés
-VY_MAX, V_MAX, INCLINACAO_MAX, ROTACAO_MAX = 5.0, 8.0, 10.0, 15.0  # m/s, m/s, graus, graus/s
+
+class Toque(NamedTuple):
+    """Até quanto o toque na barca vale, em relação ao convés."""
+
+    vy: float  # m/s, na vertical
+    v: float  # m/s, no total
+    inclinacao: float  # graus
+    rotacao: float  # graus/s
+
+
+TOQUE_IA = Toque(5.0, 8.0, 10.0, 15.0)  # os do projeto original, em que a IA foi medida
+TOQUE_JOGADOR = Toque(12.0, 15.0, 15.0, 30.0)
 
 FIM = {
     "pousou": "POUSOU!",
@@ -35,9 +46,10 @@ SUCESSO = ("pousou", "missao", "alvo")
 
 
 class Voo:
-    """A mesma semente dá a mesma largada, o mesmo vento e as mesmas falhas."""
+    """A mesma semente dá a mesma largada, o mesmo vento e as mesmas falhas. O toque do
+    jogador é mais tolerante."""
 
-    def __init__(self, semente, desafio, tempo_max=None):
+    def __init__(self, semente, desafio, tempo_max=None, jogador=False):
         d = desafio.sortear(np.random.default_rng(semente))
         self.desafio = desafio
         self.tempo_max = desafio.tempo if tempo_max is None else tempo_max
@@ -53,6 +65,7 @@ class Voo:
         else:
             largada = {k: d[k] for k in ("x", "y", "vx", "vy", "psi", "wz")}
         self.foguete = Foguete(combustivel=d["combustivel"], **largada)
+        self.toque = TOQUE_JOGADOR if jogador else TOQUE_IA
         self.vento = Vento(semente, d["vento"], d["rajada"])
         self.sopro = self.vento.soprar(self.foguete.y)
         self.passos = 0
@@ -137,11 +150,11 @@ class Voo:
             elif self.cacando:
                 if not self.decolando:
                     return "cedo"
-            elif abs(vy) >= VY_MAX or math.hypot(f.vx, vy) >= V_MAX:
+            elif abs(vy) >= self.toque.vy or math.hypot(f.vx, vy) >= self.toque.v:
                 return "forte"
-            elif abs(f.psi) >= math.radians(INCLINACAO_MAX):
+            elif abs(f.psi) >= math.radians(self.toque.inclinacao):
                 return "inclinado"
-            elif abs(f.wz) >= math.radians(ROTACAO_MAX):
+            elif abs(f.wz) >= math.radians(self.toque.rotacao):
                 return "girando"
             else:
                 return "pousou" if abs(f.x - self.barca_x) < CENTRO else "longe"
