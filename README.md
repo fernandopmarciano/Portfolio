@@ -15,7 +15,7 @@
 
 | Projeto | O que faz | Resultado |
 |---------|-----------|-----------|
-| [AVTP — Assistente Totalmente Privado](avtp/) | Assistente de IA 100% local (LLM, RAG, voz, 30+ tools criadas) rodando no proprio hardware | TTFT ~32-140ms, ~37 tok/s em uma RX 6600, speculative decoding +40.9%, ~975 testes (e2e e de segurança), custo R$ 0/mes |
+| [AVTP — Assistente Totalmente Privado](avtp/) | Assistente de IA 100% local (LLM, RAG, voz, 30+ tools criadas) rodando no proprio hardware | TTFT ~32-140ms, ~37 tok/s em uma RX 6600, speculative decoding +33,1% [29,9; 36,3] em tarefas com ferramentas (IC 95%), ~975 testes (e2e e de segurança), custo R$ 0/mes |
 | [FM IA Solutions](fm-ia-solutions/) | Plataforma de IA com chatbot, TTS e painel administrativo | produtos, 924+ prompts estruturados para profissionais de diversas areas de atuacao, LGPD compliant |
 | [Hermes Telegram Bot](hermes-telegram-bot/) | Assistente pessoal no Telegram com controle financeiro, agenda e automações | 12 skills, 8 cron jobs, 124 testes E2E, operando 24/7 | Validado |
 
@@ -25,13 +25,13 @@
 
 | Projeto | Area | Resultado Principal |
 |---------|------|---------------------|
-| [Market Forecast](market-forecast/) | Series Temporais / Finanças | Directional Accuracy 60.2%, Sharpe 2.31, retorno simulado de +1368% (backtest 2017-2024) |
-| [Logo Forgery Detection](logo-forgery-detection/) | Visao Computacional | AUC-ROC 0.97, Recall@1 de 0.95 na busca por similaridade |
-| [NLP Sentiment](nlp-sentiment/) | Processamento de Linguagem Natural | 4 abordagens comparadas: TF-IDF, Word2Vec, BERT, FinBERT + exportacao de sentimento cross-project |
-| [Fraud Detection](fraud-detection/) | Classificação Binaria / Financas | PR-AUC >0.98 em 6.3M de transacoes + analise de quadrantes e emulacao de fila |
-| [Rocket Landing RL](rocket-landing-rl/) | Aprendizado por Reforco / Neuroevolucao | Pouso autonomo rotate-and-thrust em fisica 6DOF: 100% na fase curta e 82% vindo de 140-160m sob criterios estritos(a melhorar) |
+| [Market Forecast](market-forecast/) | Series Temporais / Finanças | Acerta a direcao do IBOVESPA em 59,5% [57,6; 61,6] dos dias, +7,6 pp [4,9; 10,5] sobre chutar sempre alta; com filtro de operacoes, Sharpe 2,45 [1,84; 3,11] (backtest 2017-2024, IC 95%) |
+| [Logo Forgery Detection](logo-forgery-detection/) | Visao Computacional | Reconhece a marca de um logo: AUC-ROC 0,957 [0,937; 0,973] em fotos que o treino nao viu, e a busca por similaridade acerta 94,4% [93,0; 95,7] das consultas (IC 95%). Ainda aceita a maioria das copias adulteradas |
+| [NLP Sentiment](nlp-sentiment/) | Processamento de Linguagem Natural | FinBERT ajustado acerta 93,8% ± 0,1% [92,0; 95,4] das sentencas financeiras, +10,7 pp [7,9; 13,6] sobre o SVM com TF-IDF (83,1% [80,1; 85,7]); responder sempre neutro acerta 62,1% [58,4; 65,6] (IC 95%) |
+| [Fraud Detection](fraud-detection/) | Classificação Binaria / Financas | PR-AUC 0,9987 [0,9950; 0,9997] em 1,27M de transacoes de teste; recall de 99,82% [99,46; 99,94] com 64 ± 16 alertas falsos (IC 95%) |
+| [Rocket Landing RL](rocket-landing-rl/) | Aprendizado por Reforco Profundo (PPO multitarefa) | Redes de 20 mil parametros, treinadas do zero em CPU: uma conclui 99,72% [99,69; 99,75] dos voos na media de 12 desafios (IC 95%, 10.000 voos por desafio); o melhor modelo anterior concluia 28,35% [27,79; 28,93]. A outra conclui 91,42% [91,09; 91,73] de tres provas mais dificeis |
 | [Pokemon TCG Agent](pokemon-tcg-agent/) | Agentes / Metodologia de Medicao | Pokemon TCG AI Battle Challenge (Strategy), encerrado em 13/09/2026: 37 pp de vitoria atribuidos ao agente pertenciam as cartas; lista sozinha vence 89,2% [88,0; 90,2] |
-| [Iris Classifier](iris-classifier/) | Classificacao Multiclasse | Analise exploratoria completa, 7 algoritmos comparados, "hello world" |
+| [Iris Classifier](iris-classifier/) | Classificacao Multiclasse | 7 algoritmos comparados: LDA e SVM com 97,5% [94,6; 100] no 10-fold; o LDA acerta 30 de 30 flores no teste, 100% [88,6; 100] (IC 95%) |
 
 ---
 

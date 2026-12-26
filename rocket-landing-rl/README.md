@@ -1,89 +1,232 @@
 # Rocket Landing RL
 
-> Pouso autonomo de foguete em navio, com fisica 6DOF e neuroevolucao.
+🇧🇷 **Português**  ·  🇬🇧 [English](README.en.md)
+
+> Uma rede neural de 20 mil parâmetros aprendeu do zero, em menos de uma hora num PC comum e sem GPU, a pousar um foguete numa barca, caçar alvos no ar e cumprir missões inteiras.
 
 [![Python](https://img.shields.io/badge/python-3.12-blue)](https://www.python.org/)
-[![Version](https://img.shields.io/badge/version-0.10.0-informational)](#)
-[![Tests](https://img.shields.io/badge/tests-445%20passing-brightgreen)](#)
-[![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red)](#licenca)
+[![Algoritmo](https://img.shields.io/badge/PPO-multitarefa-ee4c2c)](#ficha-técnica)
+[![Estatística](https://img.shields.io/badge/IC%2095%25-em%20toda%20medida-brightgreen)](#resultados)
+[![Testes](https://img.shields.io/badge/testes-739-brightgreen)](#como-garanto-os-números)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-0.18.0-informational)](#)
+[![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red)](#licença)
+
+| 99,72% [99,69; 99,75] | 99,49% ± 0,27 [98,82; 100,00] | 50 a 56 minutos | cerca de 1.600 vezes |
+|:---:|:---:|:---:|:---:|
+| dos voos concluídos, na média de 12 desafios (IC 95%) | na média de 3 treinos do zero: o resultado se repete (± desvio, IC 95%) | de treino, sem GPU | mais rápido que o simulador original, núcleo contra núcleo |
+
+Um controle clássico, feito à mão para estas provas, chega a 99,93% [99,92; 99,95]: [o que a IA faz a mais, e o que não faz](#um-controle-clássico-não-faria-o-mesmo).
+
+Fora desses 12 há três provas feitas para a IA perder: mar agitado, alvo em movimento e motor falhando. A primeira rede concluía 34,55% [34,01; 35,09] desses voos. Hoje [uma segunda rede voa só essas três](#por-que-duas-redes) e conclui 91,42% [91,09; 91,73]. Um controle ajustado para elas ainda faz melhor: 98,19% [98,03; 98,33].
 
 ---
 
-## Sobre o Projeto
+## Ficha técnica
 
-Simulacao física completa de um foguete (inspirado na recuperacao do booster Falcon 9) em jogo interativo usando pygame e pipeline de treinamento por **neuroevolução** (algoritmo genético): o agente aprende a pousar na barca vindo de ate 160 m de distancia, controlando empuxo e rotação.
-
-O diferencial da versão atual e o **controle realista rotate-and-thrust**: as ações de inclinação viram um comando de taxa de rotacao fly-by-wire (±40°/s) — para se deslocar lateralmente o agente precisa *inclinar o corpo e empurrar*, exatamente como um foguete de verdade. Nada de deslizar de lado "em pe".
-
-![Pouso autonomo rotate-and-thrust no navio-drone](assets/realistic_landing.gif)
-
-> O agente inclina o corpo na aproximacao, freia, endireita e toca o deck abaixo de 1° de inclinacao a ~1,5 m/s — telemetria ao vivo (altitude, velocidades, inclinacao, throttle, combustivel). A chama do motor aparece apenas na frenagem ativa.
-
-![Fly-in de longo alcance: ~150 m de downrange](assets/realistic_longrange.gif)
-
-> Aproximacao completa a partir de **~150 m de distancia**: cruzeiro inclinado na direcao da barca, flip de frenagem e pouso vertical.
-
-![Caca aos alvos: 10 voos ate alvos aereos em posicoes distintas](assets/target_montage.gif)
-
-> **Task de alvo aereo**: um bullseye nasce em posicao aleatoria no ceu e o agente voa ate ENCOSTAR nele (acerto por contato, raio de 8 m — nao proximidade). Treinado por transfer do modelo generalista: **85% de acerto** em alvos aleatorios held-out, zero crashes. No jogo, a tecla B do modo Solo ativa o treino de alvo com som de conquista.
-
-![Montagem: 10 pousos a partir de 10 condicoes diferentes](assets/generalist_montage.gif)
-
-> **O modelo generalista pousando de 10 condicoes de spawn diferentes**: vertical puro, solto parado perto e longe, FUGINDO da barca a 12 m/s, baixo e longe, alto e perto, passando reto por cima, mergulho a 18 m/s, fly-in classico e deriva lenta. Este modelo faz **100% de pouso (140/140) na suite fora-da-distribuicao**, com zero crashes em todas as avaliacoes — as 10 cenas do GIF pousaram na primeira tentativa de gravacao.
+| Item | O que usei |
+|---|---|
+| **Problema** | Controlar um foguete no plano da tela: pousar, caçar alvos e cumprir missões |
+| **Física** | Corpo rígido com arrasto, vento e rajadas, motor que só regula de 0,4 a 1,0 da força e massa que cai com o combustível. As equações têm 6 graus de liberdade; o voo usa 3, dois de posição e um de rotação |
+| **Tipo de treinamento** | Aprendizado por reforço profundo, *model-free*, *on-policy* e multitarefa: 23 cenários ao mesmo tempo (26 na segunda rede) |
+| **Algoritmo** | PPO (*Proximal Policy Optimization*) com GAE, em PyTorch e Stable-Baselines3 |
+| **Rede** | Ator-crítico, duas MLPs com ativação tanh. Ator 20 → 128 → 128 → 10, com 20.490 parâmetros. Crítico 20 → 128 → 128 → 1, com 19.329, usado só no treino. O jogo tem duas redes desta forma: uma voa os 12 desafios, e a outra, [só as três provas difíceis](#por-que-duas-redes) |
+| **Entrada** | 20 variáveis: distância e velocidade até o objetivo, atitude, rotação, relação empuxo/peso, objetivo atual e o seguinte |
+| **Saída** | 5 níveis de motor × 5 níveis de inclinação, 10 decisões por segundo |
+| **Otimização** | Adam, taxa de aprendizado de 5·10⁻⁴ com queda linear, minilotes de 4.096, 4 épocas por coleta, norma do gradiente limitada a 0,5 |
+| **Hiperparâmetros** | clip 0,2 · λ 0,95 · γ 0,998 (0,9995 na segunda rede) · KL alvo 0,03 · entropia de 0,01 a 0,0005 |
+| **Recompensa** | *Shaping* por potencial (Ng et al., 1999), bônus por objetivo cumprido e multa proporcional à força da batida |
+| **Generalização** | Currículo automático, com mais voos no que a IA está aprendendo, e *domain randomization* de vento, combustível, barca e largada |
+| **Simulador** | Próprio, integrador RK4 a 50 Hz, compilado com Numba: 1.024 foguetes em paralelo, cerca de 5 milhões de passos por segundo |
+| **Escala** | 40 milhões de decisões por treino, ou 46 dias de voo simulados em 50 a 56 minutos |
+| **Hardware** | Um Ryzen 5 5600G, sem GPU |
+| **Avaliação** | 3 treinos independentes, 10.000 voos por desafio, sementes separadas para treino, seleção e teste. Adversário: um controle clássico com ganhos ajustados por CMA-ES |
 
 ---
 
 ## Resultados
 
-Modelo oficial treinado sob **criterios de pouso estritos**: um toque so conta
-como pouso abaixo de 5 m/s vertical e 10° de inclinacao — mar, contato do
-corpo e impactos rapidos sao crash. (Um booster real toca a < 2 m/s.)
+![Voos concluídos em cada um dos 12 desafios: melhor modelo de julho contra a IA atual, com IC 95%](assets/resultados_pt.png)
 
-| Fase de aproximacao (downrange) | Taxa de pouso valido (n=40, seeds held-out) |
-|---------------------------------|----------------------------------------------|
-| Fase 1 (25–45 m)   | **100%** |
-| Fase 6 (140–160 m) | **82%** — zero crashes (falhas restantes: paira sem bater) |
-| **Spawn aleatorio** (qualquer posicao/velocidade, modelo generalista) | **100%** (140/140) — zero crashes |
-| **Alvo aereo** (bullseye aleatorio no ceu, acerto por contato) | **85%** em alvos held-out — zero crashes |
+**O que conta como voo concluído.** Pouso: as pernas ou o motor tocam a barca a menos de 5 m/s na vertical e de 8 m/s no total, com menos de 10° de inclinação e de 15°/s de rotação, a pelo menos 5 m da borda. Alvo: alguma parte do foguete chega a 8 m do centro dele. Missão: todos os alvos, na ordem, e o pouso. Qualquer outro fim é falha, inclusive o tempo esgotado.
 
-Metricas de realismo comportamental (protocolo proprio, alem da taxa de pouso):
+Julho é a versão anterior: seis modelos, um para cada estilo de voo. Nestes 12 desafios, a IA atual é **uma única rede**.
 
-| Metrica | Valor |
-|---------|-------|
-| Velocidade vertical no toque | **1,47 m/s** em media (max 1,71) — territorio de booster real |
-| Inclinacao maxima em voo | ate ~55° nas aproximacoes longas (inclina de verdade para se deslocar) |
-| Inclinacao no toque | **0,2–0,9°** (endireita para pousar) |
-| Uso do comando de rotacao | 100% dos passos |
+| Comparação, em voos concluídos | Julho | IA atual |
+|---|---|---|
+| Os 12 desafios, com o melhor de julho em cada um | 36,42% [35,82; 37,04] | **99,72% [99,69; 99,75]** |
+| Só os 5 desafios que julho treinou, com o melhor de julho em cada um | 61,27% [60,31; 62,22] | **99,88% [99,85; 99,91]** |
+| Os mesmos 5, nas condições do treino de julho: tanque parado em 4 deles | 66,18% [64,86; 67,48] | **99,98% [99,97; 99,99]** |
+| Os 12 desafios, com um modelo só para tudo | 28,35% [27,79; 28,93] | **99,72% [99,69; 99,75]** |
+
+O melhor de julho é escolhido no próprio teste, o que favorece julho. Já sete dos 12 desafios não existiam no treino dele, e nos outros ele quase sempre treinou sem gastar combustível: a terceira linha é a comparação mais justa.
+
+**Funciona no que nunca treinou.** Três desafios têm combinações que não existem no treino da IA atual:
+
+| Desafio fora do treino | IA do jogo [IC 95%] | Três treinos: média ± desvio [IC 95%] |
+|---|---|---|
+| Tempestade: chegar de longe com vento forte e rajadas (no treino, vento forte só em descidas) | 100,00% [99,96; 100,00] | 100,00% ± 0,00 [99,99; 100,00] |
+| Maratona: 10 alvos e o pouso com um tanque só (no treino, no máximo 3 alvos) | 99,96% [99,90; 99,98] | 98,67% ± 1,86 [94,05; 100,00] |
+| Missão impossível: 5 alvos com tempestade e barca à deriva (no treino, missões sem vento) | 99,81% [99,70; 99,88] | 99,25% ± 0,68 [97,57; 100,00] |
+
+**O método repete.** Três treinos do zero, com sementes diferentes, chegam a 99,49% ± 0,27 [98,82; 100,00] na média dos 12 desafios (média ± desvio-padrão [IC 95%]). A IA do jogo é a melhor deles numa prova de seleção separada do teste.
+
+![Curva de aprendizado de três treinos independentes](assets/treino_pt.png)
+
+### Um controle clássico não faria o mesmo?
+
+**Faria, e faz um pouco melhor.** Essa é a primeira pergunta de uma banca. Para responder, escrevi um adversário sem rede e sem aprendizado. Ele calcula a que velocidade dá para correr e ainda parar, transforma o erro de velocidade em força do motor e gira o foguete com um PD. Como a IA, lê as mesmas 20 variáveis, escolhe entre as mesmas 25 ações e decide 10 vezes por segundo. São três versões da mesma lei, cada uma com os seus 38 ganhos. Média dos 12 desafios:
+
+| Piloto | Voos concluídos | Duração do voo | Duelos que a IA vence |
+|---|---|---|---|
+| **IA atual** | **99,72%<br>[99,69; 99,75]** | 24,4 s | – |
+| Controle preciso | 99,93%<br>[99,92; 99,95] | 27,4 s | 81,98%<br>[81,76; 82,19] |
+| Controle rápido | 99,78%<br>[99,75; 99,80] | 23,6 s | 27,65%<br>[27,40; 27,91] |
+| Controle calmo | 99,79%<br>[99,76; 99,82] | 30,6 s | 95,51%<br>[95,39; 95,63] |
+
+Duelo: as mesmas largadas; vence quem conclui e, se os dois concluem, quem chega antes. A IA desta tabela é a do jogo.
+
+- **O que a IA não faz a mais.** Não conclui mais voos: fica atrás das três versões. Da precisa, por 0,21 ponto [0,18; 0,25]: empata em 7 desafios, com diferença menor que o erro, e perde em 5 (Voo rasante, De cabeça para baixo, Tanque no fim, Missão impossível e Caos). Contra a rápida, perde também 68,71% [68,44; 68,97] dos duelos.
+- **O que ela faz a mais.** Chega mais cedo que a precisa e a calma, 24,4 s por voo contra 27,4 e 30,6 s, e vence as duas na maioria dos duelos.
+- **Como ela chegou lá.** Ninguém escreveu como voar. O controle precisou de uma lei feita à mão para este foguete e de outra para caçar alvos, corrigidas olhando voos. A IA partiu do zero, com uma recompensa e 23 cenários.
+
+<details>
+<summary><b>Os 12 desafios, um a um</b></summary>
+
+| Desafio | Melhor de julho | Controle clássico | IA atual | IA menos controle, em pontos |
+| --- | --- | --- | --- | --- |
+| Pouso clássico | 59,8% [57,6; 61,9] | 100,00% [99,96; 100,00] | 100,00% [99,96; 100,00] | 0,00 [-0,04; +0,04] |
+| Chegada veloz | 76,5% [74,6; 78,3] | 100,00% [99,96; 100,00] | 100,00% [99,96; 100,00] | 0,00 [-0,04; +0,04] |
+| Voo rasante | 83,0% [81,2; 84,5] | 100,00% [99,96; 100,00] | 99,40% [99,23; 99,53] | -0,60 [-0,77; -0,46] |
+| Tempestade \* † | 76,0% [74,1; 77,9] | 100,00% [99,96; 100,00] | 100,00% [99,96; 100,00] | 0,00 [-0,04; +0,04] |
+| De cabeça para baixo † | 13,3% [11,9; 14,9] | 99,67% [99,54; 99,76] | 99,20% [99,01; 99,36] | -0,47 [-0,68; -0,26] |
+| Barca à deriva † | 20,1% [18,4; 22,0] | 100,00% [99,96; 100,00] | 100,00% [99,96; 100,00] | 0,00 [-0,04; +0,04] |
+| Tanque no fim † | 0,0% [0,0; 0,2] | 99,98% [99,93; 99,99] | 99,84% [99,74; 99,90] | -0,14 [-0,24; -0,06] |
+| Caça ao alvo | 86,5% [85,0; 88,0] | 100,00% [99,96; 100,00] | 100,00% [99,96; 100,00] | 0,00 [-0,04; +0,04] |
+| Missão 3 alvos | 0,6% [0,3; 1,0] | 100,00% [99,96; 100,00] | 100,00% [99,96; 100,00] | 0,00 [-0,04; +0,04] |
+| Maratona 10 alvos \* † | 0,0% [0,0; 0,2] | 100,00% [99,96; 100,00] | 99,96% [99,90; 99,98] | -0,04 [-0,10; 0,00] |
+| Missão impossível \* † | 0,0% [0,0; 0,2] | 100,00% [99,96; 100,00] | 99,81% [99,70; 99,88] | -0,19 [-0,30; -0,11] |
+| Caos † | 21,2% [19,5; 23,1] | 99,55% [99,40; 99,66] | 98,45% [98,19; 98,67] | -1,10 [-1,38; -0,83] |
+| **Média dos 12** | 36,42% [35,82; 37,04] | 99,93% [99,92; 99,95] | 99,72% [99,69; 99,75] | -0,21 [-0,25; -0,18] |
+| **Média dos 5 que julho treinou** | 61,27% [60,31; 62,22] | 100,00% [99,99; 100,00] | 99,88% [99,85; 99,91] | -0,12 [-0,15; -0,09] |
+
+\* Combinação que não existe no treino da IA atual. † Desafio que não existia no treino de julho. Controle clássico: a versão precisa. Onde a última coluna é negativa, ele ganha da IA.
+
+</details>
+
+### Três provas feitas para a IA perder
+
+Os 12 desafios ficaram fáceis. Criei mais três, com as mesmas largadas da Chegada veloz, da Caça ao alvo e do Pouso clássico, e uma novidade em cada:
+
+- **Mar agitado.** O convés sobe e desce até 4 m para cada lado, em ondas de 4 a 5 s.
+- **Alvo em movimento.** Ele voa em círculos de 60 a 80 m de raio, entre 27 e 50 m/s.
+- **Motor falhando.** A cada 3 a 5 s o motor apaga por 0,3 a 0,5 s, sem avisar.
+
+![As três provas difíceis: à esquerda, o controle ajustado para elas; à direita, a IA do jogo](assets/novos.gif)
+
+> O primeiro voo de teste de cada prova, a 2x, sem escolher. À esquerda, o controle ajustado para elas; à direita, a IA. Nos três, os dois concluem e a IA chega antes.
+
+Em 10.000 voos por prova, quem mais conclui é o controle ajustado:
+
+| Piloto | Mar agitado | Alvo em movimento | Motor falhando |
+| --- | --- | --- | --- |
+| **IA do jogo nestas provas: a segunda rede** | 99,39% [99,22; 99,52] | 90,80% [90,22; 91,35] | 84,06% [83,33; 84,76] |
+| A rede dos 12 desafios | 49,67% [48,69; 50,65] | 43,05% [42,08; 44,02] | 10,93% [10,33; 11,56] |
+| **Controle ajustado para estas provas** | 100,00% [99,96; 100,00] | 95,18% [94,74; 95,58] | 99,38% [99,21; 99,52] |
+| Controle calmo | 94,95% [94,50; 95,36] | 49,09% [48,11; 50,07] | 90,19% [89,59; 90,76] |
+| Controle preciso | 86,09% [85,40; 86,75] | 90,41% [89,82; 90,97] | 5,55% [5,12; 6,02] |
+| Controle rápido | 17,58% [16,85; 18,34] | 90,41% [89,82; 90,97] | 2,25% [1,98; 2,56] |
+| Largadas que ninguém venceu | 0 de 10.000 | 0 de 10.000 | 42 de 10.000 |
+
+- **As três dão para vencer.** O controle ajustado é a mesma lei, com os ganhos refeitos para elas, e lê as mesmas 20 variáveis que a IA.
+- **No duelo, a IA vence mais.** Contra o controle ajustado, ela ganha 72,11% [71,60; 72,61] dos duelos nas três provas: no mar e no motor, chega antes.
+- **Estas provas não entram na média dos 12.** Escolhi a dificuldade em voos de treino, de propósito, para separar os pilotos.
+
+### Por que duas redes
+
+Tentei três vezes ter uma rede só para tudo, e nenhuma passou nas regras que escrevi antes de cada teste. Quem aprende a ter cautela nas provas difíceis tem cautela em todas, e nos 12 desafios isso só custa tempo. A rede não sabe em que prova está, mas o jogo sabe. Então cada rede voa só onde é boa.
+
+A segunda rede é a melhor de 138 guardadas ao longo de seis treinos, escolhida em voos separados do teste. O número é dela, e não do método: outro treino pode dar outro. E ela não serve para tudo: nos 12 desafios concluiria 93,82% [93,68; 93,96] dos voos, contra 99,72% [99,69; 99,75] da primeira.
 
 ---
 
-## Destaques Tecnicos
+## Como cheguei aqui
 
-- **Fisica 6DOF realista**: gravidade, arrasto, gimbal TVC, RCS, depleicao de massa, vento, CG baixo (instabilidade de pendulo)
-- **Curriculo de aproximacao (fly-in)**: 6 fases progressivas, nascendo cada vez mais longe (25 → 160 m) com velocidade de entrada
-- **Reward anti-hover**: timeout punido pior que crash e bonus de descida pago *por metro* (nao por passo) — eliminou o otimo local de "pairar" que travou 4 runs anteriores
-- **Validacao com seeds held-out + early stopping**: o melhor modelo por validacao vence o melhor por fitness de treino no protocolo real (confirmado em duas runs)
-- **Jogo interativo** (pygame): voo manual, corrida de 8 IAs, espectador navegando geracoes e replay acelerado do treinamento
-- **Treino headless paralelo** com snapshots por geracao e checkpoint completo da populacao
-- **445 testes** automatizados (fisica, env, reward, GA, modos de jogo em SDL headless)
+A primeira versão usava um algoritmo genético e travou: na missão mais simples, com um alvo só, concluía 26,5% [23,9; 29,3] dos voos, e mais treino não ajudava. Em vez de insistir, medi por que ela falhava.
+
+| O que a medição mostrou | O que mudei |
+|---|---|
+| Longe do alvo, a rede recebia sempre os mesmos números | Observação nova, de 20 variáveis, sem teto |
+| A IA decidia 50 vezes por segundo, mas só "enxergava" 4 s à frente | 10 decisões por segundo e horizonte de cerca de 50 s |
+| Nas fases mais altas, o vento empurrava num eixo que a IA não via nem controlava | Voo no plano da tela, e uma busca que mede quantas largadas têm solução |
+| O simulador original era lento demais para experimentar | O mesmo jogo compilado e em lote, cerca de 1.600 vezes mais rápido |
+| Com horizonte maior, a IA passou a pairar ao lado do alvo até o tempo acabar | Incentivo mais forte nos últimos metros |
+| Cada tarefa tinha o seu modelo | Uma rede para os 12 desafios |
+
+### Como garanto os números
+
+- **Sementes separadas** para treinar, para escolher o modelo e para testar. O teste não participa de nenhuma escolha.
+- **10.000 voos por desafio**, com intervalo de Wilson. Entre treinos, média, desvio-padrão e intervalo t de Student.
+- **O simulador rápido é idêntico ao jogo**, passo a passo, e um teste automático reprova qualquer diferença.
+- **739 testes automáticos**, inclusive um que recusa percentual publicado sem erro ou sem dado de origem.
+
+---
+
+## O jogo
+
+Dá para jogar 15 provas, os 12 desafios e as três difíceis, assistir à IA ou duelar com ela em tela dividida. Os vídeos rodam a 2x e mostram os primeiros voos do teste em cada prova, sem escolher os mais bonitos. Em todos os desafios o motor gasta combustível.
+
+![A mesma largada com o melhor modelo de julho e com a IA atual](assets/julho_x_agora.gif)
+
+> **Antes e depois:** os três primeiros voos do teste no pouso clássico. Mesma largada e mesmo vento; à esquerda, o melhor modelo de julho nessa prova; à direita, a IA atual. Julho pousa um, em 37,1 s, e perde dois. A IA atual pousa os três, entre 10,5 e 13,9 s.
+
+![Missão impossível: cinco alvos no meio da tempestade e pouso numa barca à deriva](assets/impossivel.gif)
+
+> **Missão impossível:** decolar, acertar cinco alvos na ordem no meio de uma tempestade e pousar numa barca à deriva. A IA nunca treinou essa combinação e conclui 99,81% [99,70; 99,88] dos voos.
+
+![Tempestade, de cabeça para baixo, voo rasante e tanque no fim](assets/desafios.gif)
+
+> **Quatro desafios:** tempestade, de cabeça para baixo, voo rasante e tanque no fim. No último, o difícil não é a falta de combustível: com um décimo do tanque ou menos, o foguete fica tão leve que o motor, no mínimo, empurra de 3 a 4 vezes o peso. Pairar é impossível. A IA desce em pulsos: acende o motor 13,0 ± 1,3 vezes por voo e gasta 9,41% ± 1,20 [9,39; 9,43] do que tinha.
+
+![A mesma largada com a IA em quatro momentos do treino](assets/evolucao.gif)
+
+> **A IA aprendendo:** a mesma largada com a rede aos 1, 2 e 3 minutos de treino e com ela pronta. Neste voo, as três primeiras pairam até o tempo acabar; a pronta pousa em 8,3 s.
+
+![A primeira falha da IA no Caos](assets/falha.gif)
+
+> **Quando ela falha:** a primeira falha no Caos é o voo 16 do teste. O foguete nasce quase de cabeça para baixo, caindo a 42 m/s e fugindo da barca a 29 m/s, e sai do campo de voo antes de conseguir voltar.
+
+---
+
+## Limites
+
+- **O voo é no plano da tela.** As equações têm 6 graus de liberdade, o jogo usa 3.
+- **Os 12 desafios já não separam a IA de um bom controle clássico.** As três provas difíceis separam, e nelas o controle ajustado ainda ganha. A dificuldade delas foi escolhida para a primeira rede perder.
+- **A IA do jogo são duas redes, e nenhuma sabe em que prova está.** Quem escolhe é o jogo, pelo nome da prova. Num foguete de verdade, alguém teria de saber antes que o motor vai falhar.
+- **"Nunca treinou" quer dizer combinação nova de condições**, no mesmo simulador. Não é outra física.
+- **O desafio mais difícil é o Caos**, com 98,45% [98,19; 98,67]. São 155 falhas em 10.000 voos: 80 na água, 50 fora do campo de voo, 13 com o foguete inclinado, 6 na borda da barca e 6 por batida forte.
+- **Nem todo treino sai igual.** Na maratona, as três sementes vão de 96,54% [96,16; 96,88] a 99,96% [99,90; 99,98].
 
 ---
 
 ## Arquitetura
 
+```mermaid
+flowchart LR
+    A["23 ou 26 cenários<br/>currículo automático"] --> B["Simulador em lote<br/>1.024 foguetes"]
+    B -- "20 variáveis" --> C["Rede<br/>20-128-128-10"]
+    C -- "motor e inclinação<br/>10 vezes por segundo" --> B
+    B -- "recompensa" --> D["PPO + Adam"]
+    D -- "atualiza" --> C
+    C --> E["Seleção<br/>sementes próprias"]
+    E --> F["Teste<br/>10.000 voos por desafio"]
+    F --> G["Jogo<br/>uma rede para os 12 desafios<br/>outra para as três provas difíceis"]
 ```
-Fisica 6DOF (dt=0.02s) → Env Gymnasium (obs 7D, MultiDiscrete [5 throttle × 3 rotacao])
-    → Neuroevolucao GA (pop 200, rede [7, 64, 32, 8] = 1.480 parametros)
-    → Validacao held-out por geracao → best-val checkpoint → jogo/GIFs
-```
-
-Baseline PPO (Stable-Baselines3) incluido para comparacao com o GA.
 
 ---
 
 ## Tecnologias
 
-Python, NumPy, Gymnasium, pygame, multiprocessing (treino paralelo), Stable-Baselines3 (baseline PPO), pytest.
+Python, PyTorch, Stable-Baselines3, Numba, NumPy, Gymnasium, pygame, Matplotlib, pytest.
 
 ---
 
@@ -93,8 +236,8 @@ Python, NumPy, Gymnasium, pygame, multiprocessing (treino paralelo), Stable-Base
 
 ---
 
-## Licenca
+## Licença
 
-**All Rights Reserved** — codigo-fonte em repositorio privado.
+**All Rights Reserved** — código-fonte em repositório privado.
 
-> Interessado no codigo ou em uma demonstracao? Entre em contato pelo [LinkedIn](https://www.linkedin.com/in/fernandopmarciano/).
+> Interessado no código ou em uma demonstração? Entre em contato pelo [LinkedIn](https://www.linkedin.com/in/fernandopmarciano/).
