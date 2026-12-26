@@ -72,19 +72,19 @@ July's best model is picked on the test itself, which favors July. On the other 
 
 ### Wouldn't a classical controller do the same?
 
-**It would and, with perfect readings, it does slightly better.** That is the first question an examiner would ask. To answer it, I wrote an opponent with no network and no learning. It works out how fast it can go and still stop, turns the velocity error into engine thrust and rotates the rocket with a PD controller. Like the AI, it reads the same 20 variables, picks from the same 25 actions and decides 10 times per second. There are three versions of the same law, each with its own 38 gains. Average of the 12 challenges:
+**It would, and it does slightly better.** That is the first question an examiner would ask. To answer it, I wrote an opponent with no network and no learning. It works out how fast it can go and still stop, turns the velocity error into engine thrust and rotates the rocket with a PD controller. Like the AI, it reads the same 20 variables, picks from the same 25 actions and decides 10 times per second. There are three versions of the same law, each with its own 38 gains. Average of the 12 challenges:
 
-| Pilot | Completed flights | Flight time | Duels the AI wins | With bad sensors | With 200 ms of delay |
-|---|---|---|---|---|---|
-| **Current AI** | **99.72%<br>[99.69, 99.75]** | 24.4 s | – | 99.17%<br>[98.99, 99.31] | 91.82%<br>[91.31, 92.29] |
-| Precise controller | 99.93%<br>[99.92, 99.95] | 27.4 s | 81.98%<br>[81.76, 82.19] | 89.00%<br>[88.43, 89.55] | 53.06%<br>[52.16, 53.95] |
-| Fast controller | 99.78%<br>[99.75, 99.80] | 23.6 s | 27.65%<br>[27.40, 27.91] | 50.43%<br>[49.54, 51.33] | 63.20%<br>[62.33, 64.06] |
-| Calm controller | 99.79%<br>[99.76, 99.82] | 30.6 s | 95.51%<br>[95.39, 95.63] | 93.03%<br>[92.56, 93.48] | 89.95%<br>[89.40, 90.48] |
+| Pilot | Completed flights | Flight time | Duels the AI wins |
+|---|---|---|---|
+| **Current AI** | **99.72%<br>[99.69, 99.75]** | 24.4 s | – |
+| Precise controller | 99.93%<br>[99.92, 99.95] | 27.4 s | 81.98%<br>[81.76, 82.19] |
+| Fast controller | 99.78%<br>[99.75, 99.80] | 23.6 s | 27.65%<br>[27.40, 27.91] |
+| Calm controller | 99.79%<br>[99.76, 99.82] | 30.6 s | 95.51%<br>[95.39, 95.63] |
 
-Duel: the same starts; whoever completes the flight wins and, if both do, whoever finishes first. Bad sensors: an error of 2 m, 1 m/s, 2° and 2°/s on every reading. The AI in this table is the one in the game, the most tolerant of the three trainings.
+Duel: the same starts; whoever completes the flight wins and, if both do, whoever finishes first. The AI in this table is the one in the game.
 
 - **What the AI does not do better.** It does not complete more flights: it trails all three versions. It trails the precise one by 0.21 points [0.18, 0.25]: a tie on 7 challenges, where the difference is smaller than the error, and a loss on 5 (Low and far, Upside down, Almost out of fuel, Mission impossible and Chaos). Against the fast one, it also loses 68.71% [68.44, 68.97] of the duels.
-- **What it does better.** It is fast and tolerant at the same time. The precise and fast versions drop much further than the AI with bad sensors or delay. The calm one holds up, but takes 30.6 s per flight, against 24.4 s for the AI.
+- **What it does better.** It arrives earlier than the precise and calm versions, 24.4 s per flight against 27.4 and 30.6 s, and beats both in most duels.
 - **How it got there.** Nobody wrote down how to fly. The controller needed a law hand-made for this rocket and another one for hunting targets, both corrected by watching flights. The AI started from scratch, with a reward and 23 scenarios.
 
 <details>
@@ -110,18 +110,6 @@ Duel: the same starts; whoever completes the flight wins and, if both do, whoeve
 \* A combination that does not exist in the current AI's training. † A challenge that did not exist in July's training. Classical controller: the precise version. Where the last column is negative, it beats the AI.
 
 </details>
-
-### How much the AI can take
-
-![Completed flights with sensor errors and with delayed decisions: the AI and three versions of the classical controller, with 95% CI](assets/limites_en.png)
-
-The same 12 challenges, with an error on every reading or with a delay between reading and acting. Nobody was trained or tuned for this. The AI is the mean of three trainings (mean ± SD [95% CI]):
-
-| | Error on every reading | Delay |
-|---|---|---|
-| **Barely notices** | 1 m, 0.5 m/s, 1°: 99.64% ± 0.26 [99.00, 100.00] | 100 ms: 99.43% ± 0.38 [98.47, 100.00] |
-| **Starts to fail** | 2 m, 1 m/s, 2°: 98.12% ± 1.42 [94.60, 100.00] | 200 ms: 85.41% ± 6.61 [68.99, 100.00] |
-| **Fails a lot** | 4 m, 2 m/s, 4°: 68.11% ± 8.38 [47.30, 88.92] | 300 ms: 51.83% ± 9.96 [27.11, 76.56] |
 
 ---
 
@@ -177,7 +165,6 @@ You can play the 12 challenges, watch the AI or duel against it in split screen.
 
 - **The flight is in the screen plane.** The equations have 6 degrees of freedom, the game uses 3.
 - **The 12 challenges no longer tell the AI apart from a good classical controller.** Harder ones are needed.
-- **The AI trained with perfect readings**, with no noise and no delay, and the controller was tuned the same way. I measured both outside those conditions, but neither was prepared for them.
 - **"Never trained" means a new combination of conditions** in the same simulator. It is not different physics.
 - **The hardest challenge is Chaos**, at 98.45% [98.19, 98.67]. That is 155 failures in 10,000 flights: 80 in the water, 50 outside the flight area, 13 tilted at touchdown, 6 on the edge of the barge and 6 from hitting too hard.
 - **Not every training turns out the same.** On the marathon, the three seeds range from 96.54% [96.16, 96.88] to 99.96% [99.90, 99.98].

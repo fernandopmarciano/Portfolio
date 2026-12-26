@@ -72,19 +72,19 @@ O melhor de julho é escolhido no próprio teste, o que favorece julho. Já sete
 
 ### Um controle clássico não faria o mesmo?
 
-**Faria e, com leitura perfeita, faz um pouco melhor.** Essa é a primeira pergunta de uma banca. Para responder, escrevi um adversário sem rede e sem aprendizado. Ele calcula a que velocidade dá para correr e ainda parar, transforma o erro de velocidade em força do motor e gira o foguete com um PD. Como a IA, lê as mesmas 20 variáveis, escolhe entre as mesmas 25 ações e decide 10 vezes por segundo. São três versões da mesma lei, cada uma com os seus 38 ganhos. Média dos 12 desafios:
+**Faria, e faz um pouco melhor.** Essa é a primeira pergunta de uma banca. Para responder, escrevi um adversário sem rede e sem aprendizado. Ele calcula a que velocidade dá para correr e ainda parar, transforma o erro de velocidade em força do motor e gira o foguete com um PD. Como a IA, lê as mesmas 20 variáveis, escolhe entre as mesmas 25 ações e decide 10 vezes por segundo. São três versões da mesma lei, cada uma com os seus 38 ganhos. Média dos 12 desafios:
 
-| Piloto | Voos concluídos | Duração do voo | Duelos que a IA vence | Com sensor ruim | Com 200 ms de atraso |
-|---|---|---|---|---|---|
-| **IA atual** | **99,72%<br>[99,69; 99,75]** | 24,4 s | – | 99,17%<br>[98,99; 99,31] | 91,82%<br>[91,31; 92,29] |
-| Controle preciso | 99,93%<br>[99,92; 99,95] | 27,4 s | 81,98%<br>[81,76; 82,19] | 89,00%<br>[88,43; 89,55] | 53,06%<br>[52,16; 53,95] |
-| Controle rápido | 99,78%<br>[99,75; 99,80] | 23,6 s | 27,65%<br>[27,40; 27,91] | 50,43%<br>[49,54; 51,33] | 63,20%<br>[62,33; 64,06] |
-| Controle calmo | 99,79%<br>[99,76; 99,82] | 30,6 s | 95,51%<br>[95,39; 95,63] | 93,03%<br>[92,56; 93,48] | 89,95%<br>[89,40; 90,48] |
+| Piloto | Voos concluídos | Duração do voo | Duelos que a IA vence |
+|---|---|---|---|
+| **IA atual** | **99,72%<br>[99,69; 99,75]** | 24,4 s | – |
+| Controle preciso | 99,93%<br>[99,92; 99,95] | 27,4 s | 81,98%<br>[81,76; 82,19] |
+| Controle rápido | 99,78%<br>[99,75; 99,80] | 23,6 s | 27,65%<br>[27,40; 27,91] |
+| Controle calmo | 99,79%<br>[99,76; 99,82] | 30,6 s | 95,51%<br>[95,39; 95,63] |
 
-Duelo: as mesmas largadas; vence quem conclui e, se os dois concluem, quem chega antes. Sensor ruim: erro de 2 m, 1 m/s, 2° e 2°/s em cada leitura. A IA desta tabela é a do jogo, a mais tolerante dos três treinos.
+Duelo: as mesmas largadas; vence quem conclui e, se os dois concluem, quem chega antes. A IA desta tabela é a do jogo.
 
 - **O que a IA não faz a mais.** Não conclui mais voos: fica atrás das três versões. Da precisa, por 0,21 ponto [0,18; 0,25]: empata em 7 desafios, com diferença menor que o erro, e perde em 5 (Voo rasante, De cabeça para baixo, Tanque no fim, Missão impossível e Caos). Contra a rápida, perde também 68,71% [68,44; 68,97] dos duelos.
-- **O que ela faz a mais.** É rápida e tolerante ao mesmo tempo. A versão precisa e a rápida caem bem mais que ela com sensor ruim ou atraso. A calma aguenta, mas leva 30,6 s por voo, contra 24,4 s da IA.
+- **O que ela faz a mais.** Chega mais cedo que a precisa e a calma, 24,4 s por voo contra 27,4 e 30,6 s, e vence as duas na maioria dos duelos.
 - **Como ela chegou lá.** Ninguém escreveu como voar. O controle precisou de uma lei feita à mão para este foguete e de outra para caçar alvos, corrigidas olhando voos. A IA partiu do zero, com uma recompensa e 23 cenários.
 
 <details>
@@ -110,18 +110,6 @@ Duelo: as mesmas largadas; vence quem conclui e, se os dois concluem, quem chega
 \* Combinação que não existe no treino da IA atual. † Desafio que não existia no treino de julho. Controle clássico: a versão precisa. Onde a última coluna é negativa, ele ganha da IA.
 
 </details>
-
-### Até onde a IA aguenta
-
-![Voos concluídos com erro nos sensores e com atraso na decisão: a IA e três versões do controle clássico, com IC 95%](assets/limites_pt.png)
-
-Os mesmos 12 desafios, com erro em cada leitura ou com atraso entre ler e agir. Ninguém foi treinado nem ajustado para isso. A IA é a média de três treinos (média ± desvio [IC 95%]):
-
-| | Erro em cada leitura | Atraso |
-|---|---|---|
-| **Quase não sente** | 1 m, 0,5 m/s, 1°: 99,64% ± 0,26 [99,00; 100,00] | 100 ms: 99,43% ± 0,38 [98,47; 100,00] |
-| **Começa a falhar** | 2 m, 1 m/s, 2°: 98,12% ± 1,42 [94,60; 100,00] | 200 ms: 85,41% ± 6,61 [68,99; 100,00] |
-| **Falha muito** | 4 m, 2 m/s, 4°: 68,11% ± 8,38 [47,30; 88,92] | 300 ms: 51,83% ± 9,96 [27,11; 76,56] |
 
 ---
 
@@ -177,7 +165,6 @@ Dá para jogar os 12 desafios, assistir à IA ou duelar com ela em tela dividida
 
 - **O voo é no plano da tela.** As equações têm 6 graus de liberdade, o jogo usa 3.
 - **Os 12 desafios já não separam a IA de um bom controle clássico.** Faltam provas mais difíceis.
-- **A IA treinou com leitura perfeita**, sem ruído nem atraso, e o controle foi ajustado assim. Medi os dois fora disso, mas nenhum preparado para isso.
 - **"Nunca treinou" quer dizer combinação nova de condições**, no mesmo simulador. Não é outra física.
 - **O desafio mais difícil é o Caos**, com 98,45% [98,19; 98,67]. São 155 falhas em 10.000 voos: 80 na água, 50 fora do campo de voo, 13 com o foguete inclinado, 6 na borda da barca e 6 por batida forte.
 - **Nem todo treino sai igual.** Na maratona, as três sementes vão de 96,54% [96,16; 96,88] a 99,96% [99,90; 99,98].
