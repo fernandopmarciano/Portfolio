@@ -12,9 +12,9 @@
 [![Validação](https://img.shields.io/badge/valida%C3%A7%C3%A3o-10%20folds-brightgreen)](#resultados)
 [![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red)](#licença)
 
-| 189.360 | 84 → 9 | 2.178 | 10 de 10 |
+| 189.360 | 84 → 9 → 2 | 2.178 | 10 de 10 |
 |:---:|:---:|:---:|:---:|
-| candidatos a elétron, de colisões reais a 13 TeV | dimensões, guardando ao menos 95% da variância | neurônios no mapa que organiza os dados | *folds* em que a silhueta escolheu 2 grupos |
+| candidatos a elétron, de colisões reais a 13 TeV | dimensões: a PCA vai a 9, com ao menos 95% da variância, e o mapa SOM, a 2 | neurônios no mapa que organiza os dados | *folds* em que a silhueta escolheu 2 grupos |
 
 ---
 
@@ -36,7 +36,7 @@
 | **Entrada** | 84 anéis de energia do calorímetro. Dos 100 originais, saíram os 16 das camadas que não existem na região frontal |
 | **Rótulos** | Sinal: aprovado no critério *Medium*. Fundo: reprovado no *Very Loose*. Sem rótulo: o que fica entre os dois |
 | **Pré-processamento** | Normalização L1: cada anel dividido pela soma dos anéis |
-| **Redução de dimensão** | PCA com branqueamento, por SVD: de 84 para 9 componentes |
+| **Redução de dimensão** | De 84 para 9 com PCA (branqueamento, por SVD), e de 9 para 2 com o mapa SOM |
 | **Rede** | Mapa auto-organizável de Kohonen (SOM) de 33 × 66 neurônios, vizinhança gaussiana, σ = 1 e taxa de aprendizado com queda exponencial |
 | **Agrupamento** | K-Means sobre os neurônios do mapa, com *k-means++*, 50 reinícios e *k* de 2 a 10, escolhido pela silhueta |
 | **Validação** | Validação cruzada estratificada de 10 *folds* |
@@ -94,7 +94,7 @@ A outra dificuldade é o rótulo: ninguém sabe com certeza o que é elétron. O
 flowchart LR
     A["84 anéis<br/>de energia"] --> B["Normalização L1"]
     B --> C["PCA<br/>84 → 9"]
-    C --> D["SOM<br/>33 × 66 neurônios"]
+    C --> D["SOM<br/>9 → 2<br/>33 × 66 neurônios"]
     D --> E["K-Means<br/>k pela silhueta"]
     E --> F["Compara com o<br/>rótulo do ATLAS"]
     G["Candidatos<br/>sem rótulo"] -. "só aplicação,<br/>sem treino" .-> C
