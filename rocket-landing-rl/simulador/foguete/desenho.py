@@ -256,10 +256,10 @@ class Cena:
             pygame.draw.polygon(self.tela, cor, seta)
 
 
-def painel(tela, voo, jogador):
+def painel(tela, voo, jogador, velocidade):
     """O guia do jogador: verde quando a medida já serve para tocar a barca."""
     f = voo.foguete
-    folha = pygame.Surface((236, 222), pygame.SRCALPHA)
+    folha = pygame.Surface((236, 244), pygame.SRCALPHA)
     pygame.draw.rect(folha, (8, 12, 30, 185), folha.get_rect(), border_radius=8)
     tela.blit(folha, (14, 14))
     graus, cheio = math.degrees(f.psi), f.combustivel / 180
@@ -297,3 +297,5 @@ def painel(tela, voo, jogador):
         tela.blit(img, (236 - img.get_width(), y))
     ajuda = "Nivelar sozinho (T): " + ("ligado" if jogador.nivelar else "desligado")
     escrever(tela, ajuda, 20, VERDE if jogador.nivelar else CINZA, canto=(28, 206))
+    texto = f"Velocidade do jogo (V): {numero(velocidade)}x"
+    escrever(tela, texto, 20, CINZA, canto=(28, 228))

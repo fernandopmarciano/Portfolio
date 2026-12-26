@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from foguete.fisica import DT, EMPUXO_MAR, MOTOR_MIN, gravidade, limitar
+from foguete.fisica import EMPUXO_MAR, MOTOR_MIN, gravidade, limitar
 
 AQUI = Path(__file__).parent
 REDES = ["ia.json", "ia_dificeis.json"]
@@ -64,30 +64,28 @@ class IA:
 
 
 class Jogador:
-    """W/S movem um acelerador que fica onde você deixar. A/D giram; soltos, o giro para."""
+    """W segurado é força total; solto, o motor apaga e a gravidade leva. Não há freio: para
+    frear, é virar o foguete e acelerar no sentido contrário. A/D inclinam; soltos, o giro para
+    e o foguete fica na inclinação em que estava."""
 
-    SOBE = 1.8  # curso do acelerador por segundo, de -1 a 1
-    TWR_MAX, TWR_ACENDE = 1.5, 0.6  # empuxo dividido pelo peso
+    TAXA = math.radians(60)  # rad/s
+    DECOLAR = 1.12  # empuxo dividido pelo peso
 
     def __init__(self):
-        self.nivelar = True
+        self.nivelar = False
         self.recomecar()
 
-    def recomecar(self, decolando=False):
-        """Nas missões o motor já começa aceso: o convés não segura o foguete."""
-        self.acelerador, self.twr = 0.5 if decolando else -1.0, 0.0
+    def recomecar(self):
+        self.twr = 0.0
 
-    def comandar(self, voo, sobe=False, desce=False, esquerda=False, direita=False):
+    def comandar(self, voo, sobe=False, esquerda=False, direita=False):
         f = voo.foguete
-        self.acelerador = limitar(self.acelerador + self.SOBE * DT * (sobe - desce), -1.0, 1.0)
-        # O comando pede empuxo/peso, e não força: o foguete responde igual cheio ou vazio
-        peso = f.massa * gravidade(f.y)
-        pedido = (self.acelerador + 1) / 2 * self.TWR_MAX
-        motor = pedido * peso / EMPUXO_MAR
-        if motor < MOTOR_MIN:
-            motor = MOTOR_MIN if pedido >= self.TWR_ACENDE else 0.0
-        self.twr = min(motor, 1.0) * EMPUXO_MAR / peso
-        taxa = TAXA_MAX * (esquerda - direita)
+        peso = f.massa * gravidade(f.y) / EMPUXO_MAR
+        motor = 1.0 if sobe else 0.0
+        if not sobe and voo.decolando:  # não apaga ainda: o convés não segura o foguete
+            motor = limitar(self.DECOLAR * peso, MOTOR_MIN, 1.0)
+        self.twr = motor / peso
+        taxa = self.TAXA * (esquerda - direita)
         if self.nivelar and esquerda == direita:
-            taxa = limitar(-3.0 * f.psi, -TAXA_MAX, TAXA_MAX)
+            taxa = limitar(-3.0 * f.psi, -self.TAXA, self.TAXA)
         return 2 * motor - 1, GANHO_GIRO * (taxa - f.wz)

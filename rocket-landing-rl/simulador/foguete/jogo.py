@@ -21,6 +21,8 @@ from foguete.pilotos import IA, Jogador
 from foguete.voo import FIM, Voo, vencedor
 
 TAMANHO, QUADROS = (1280, 720), 50
+# Velocidade do jogo: (quantas vezes o tempo real, quadros por segundo, passos por quadro)
+VELOCIDADES = [(1.0, 50, 1), (1.5, 75, 1), (2.0, 50, 2)]
 OPACIDADE_IA = 140  # de 255: um pouco transparente
 MENU = [
     ("Solo Play", "Treine voo e pouso, sozinho e sem limite de tempo."),
@@ -34,7 +36,8 @@ TECLAS = {
     "esquerda": (pygame.K_a, pygame.K_LEFT),
     "direita": (pygame.K_d, pygame.K_RIGHT),
 }
-DE_VOO = {tecla for par in TECLAS.values() for tecla in par}
+VOAR = {nome: TECLAS[nome] for nome in ("sobe", "esquerda", "direita")}  # não há freio
+DE_VOO = {tecla for par in VOAR.values() for tecla in par}
 CONFIRMA = (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE)
 
 
@@ -189,7 +192,7 @@ class Partida:
         limite = None if self.duelo else float("inf")
         self.voo = Voo(self.semente, self.desafio, limite)
         self.voo_ia = Voo(self.semente, self.desafio) if self.duelo else None
-        self.jogador.recomecar(decolando=self.voo.missao)
+        self.jogador.recomecar()
         if self.ia:
             self.ia.recomecar()
         self.cena = Cena(self.tela, self.voo)
@@ -200,7 +203,7 @@ class Partida:
         self.cena.redimensionar(tela)
 
     def atualizar(self, teclas):
-        """Um passo de 0,02 s. ``teclas``: quais dos quatro comandos estão apertados."""
+        """Um passo de 0,02 s. ``teclas``: quais dos três comandos estão apertados."""
         if self.esperando:
             return
         for voo, piloto, extra in (
@@ -216,14 +219,14 @@ class Partida:
             if self.duelo:
                 self.placar[self.resultado] += 1
 
-    def desenhar(self):
+    def desenhar(self, velocidade=1.0):
         tela = self.tela
         w, h = tela.get_size()
         foguetes = [(self.voo, "P1", VERDE, 255)]
         if self.duelo:  # a IA vai atrás, e um pouco transparente
             foguetes.insert(0, (self.voo_ia, "IA", AZUL, OPACIDADE_IA))
         self.cena.desenhar(foguetes)
-        painel(tela, self.voo, self.jogador)
+        painel(tela, self.voo, self.jogador, velocidade)
         self._placar(tela, w)
         if self.voo.sem_motor and not self.voo.fim and not self.esperando:
             escrever(tela, "MOTOR APAGOU!", 44, VERMELHO, centro=(w // 2, 76), placa=True)
@@ -232,7 +235,7 @@ class Partida:
         elif self.esperando:
             frase = self.desafio.frase
             escrever(tela, frase, 30, BRANCO, centro=(w // 2, h - 74), placa=True)
-            teclas = "W/S motor     A/D gira     T nivela sozinho     aperte uma delas para começar"
+            teclas = "Segure W: acelera     Solte: a gravidade leva     A/D: inclina     Aperte uma para começar"
             escrever(tela, teclas, 26, OURO, centro=(w // 2, h - 34), placa=True)
 
     def _placar(self, tela, w):
@@ -284,6 +287,11 @@ class Jogo:
         self.tela = tela
         self.menu, self.escolha = Menu(tela), Escolha()
         self.duelo, self.partida, self.onde, self.aberto = False, None, "menu", True
+        self.marcha = 0  # em VELOCIDADES
+
+    @property
+    def quadros(self):
+        return VELOCIDADES[self.marcha][1] if self.onde == "partida" else QUADROS
 
     def _ir(self, resposta):
         if resposta is None:
@@ -306,6 +314,8 @@ class Jogo:
                 self.partida.redimensionar(self.tela)
         elif e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE:
             self.onde = {"partida": "escolha", "escolha": "menu"}.get(self.onde, "menu")
+        elif e.type == pygame.KEYDOWN and self.onde == "partida" and e.key == pygame.K_v:
+            self.marcha = (self.marcha + 1) % len(VELOCIDADES)
         elif e.type == pygame.KEYDOWN and self.onde == "partida":
             self.partida.tecla(e.key)
         elif e.type == pygame.KEYDOWN:
@@ -321,9 +331,11 @@ class Jogo:
             self.escolha.desenhar(self.tela, self.duelo)
         else:
             apertadas = pygame.key.get_pressed()
-            teclas = {nome: any(apertadas[t] for t in par) for nome, par in TECLAS.items()}
-            self.partida.atualizar(teclas)
-            self.partida.desenhar()
+            teclas = {nome: any(apertadas[t] for t in par) for nome, par in VOAR.items()}
+            vezes, _, passos = VELOCIDADES[self.marcha]
+            for _ in range(passos):
+                self.partida.atualizar(teclas)
+            self.partida.desenhar(vezes)
 
 
 def rodar():
@@ -336,4 +348,4 @@ def rodar():
         if jogo.aberto:
             jogo.quadro()
             pygame.display.flip()
-            relogio.tick(QUADROS)
+            relogio.tick(jogo.quadros)

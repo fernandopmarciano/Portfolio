@@ -29,16 +29,19 @@ Both modes let you pick the difficulty and the challenge. The view stays still a
 
 | Key | What it does |
 |---|---|
-| **W / S** or ↑ / ↓ | Raises or lowers the throttle. It stays where you leave it |
-| **A / D** or ← / → | Rotates the rocket |
-| **T** | Turns auto-leveling on or off |
+| **W** or ↑ | Hold for full thrust. Let go and the engine cuts and gravity takes over |
+| **A / D** or ← / → | Tilts the rocket. Let go and it keeps the tilt it has |
+| **T** | Turns auto-leveling on or off, a help for beginners |
+| **V** | Changes the game speed: 1x, 1.5x or 2x |
 | **R** | Repeats the same flight |
 | **N** or **ENTER** | New flight, after the end |
 | **ESC** | Goes back one screen |
 
 **Who wins the duel:** whoever completes the challenge. If both do, whoever arrives first; under 0.1 s apart is a tie.
 
-**How to land:** touch the barge with the legs at less than 5 m/s vertically and 8 m/s in total, with less than 10° of tilt and 15°/s of rotation, at least 5 m from the edge. The guide in the corner turns green for what is already within the limit. The engine does not throttle below 40% of its force: it is that or off.
+**How to brake:** there is no brake. Point the rocket against its motion and accelerate.
+
+**How to land:** touch the barge with the legs at less than 5 m/s vertically and 8 m/s in total, with less than 10° of tilt and 15°/s of rotation, at least 5 m from the edge. The guide in the corner turns green for what is already within the limit. The engine does not throttle below 40% of its force: it is that or off. Game speed only changes the pace on screen: the physics, the AI and the clock's seconds stay the same.
 
 ## The challenges
 

@@ -81,6 +81,11 @@ class Voo:
         t = self.segundos
         return t >= primeiro and (t - primeiro) % cada < dura
 
+    @property
+    def decolando(self):
+        """Os 2 primeiros segundos de uma missão, em que encostar no convés não conta."""
+        return self.missao and self.passos <= 100
+
     def _mover(self):
         """Leva o convés e o alvo até onde eles estão neste instante."""
         t = self.segundos
@@ -117,7 +122,6 @@ class Voo:
             ax, ay = self.alvos[self.acertos]
             if any(math.hypot(x - ax, y - ay) <= ALVO_RAIO for _, x, y, _ in sensores):
                 return "alvo"
-        decolando = self.missao and self.passos <= 100
         corpo = False
         for _nome, x, y, apoio in sensores:
             na_barca = abs(x - self.barca_x) < BARCA_LARGURA / 2
@@ -131,7 +135,7 @@ class Voo:
             elif BARCA_LARGURA / 2 - abs(x - self.barca_x) < BORDA:
                 return "borda"
             elif self.cacando:
-                if not decolando:
+                if not self.decolando:
                     return "cedo"
             elif abs(vy) >= VY_MAX or math.hypot(f.vx, vy) >= V_MAX:
                 return "forte"

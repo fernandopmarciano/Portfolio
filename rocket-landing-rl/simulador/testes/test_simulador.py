@@ -28,17 +28,17 @@ def tela():
 
 
 def dedos(voo):
-    """Um jogador de teste para os desafios de pouso: só as quatro teclas."""
+    """Um jogador de teste para os desafios de pouso: só as três teclas."""
     f = voo.foguete
     altura = max(f.base_y - voo.conves, 0)
     queda = -(1.2 + (2 * 1.7 * altura) ** 0.5)
     lado = 0.02 * (f.x - voo.barca_x) + 0.09 * f.vx
     inclinar = min(max(lado, -0.2), 0.2) if altura > 15 else 0.0
+    psi = f.psi + 0.5 * f.wz  # onde ele vai parar de girar
     return {
         "sobe": bool(f.vy < queda),
-        "desce": bool(f.vy > queda + 0.8),
-        "esquerda": bool(f.psi < inclinar - 0.04),
-        "direita": bool(f.psi > inclinar + 0.04),
+        "esquerda": bool(psi < inclinar - 0.04),
+        "direita": bool(psi > inclinar + 0.04),
     }
 
 
@@ -163,6 +163,47 @@ def test_solo_espera_o_jogador_e_nao_tem_limite_de_tempo(tela):
         partida.atualizar(dedos(partida.voo))
     partida.desenhar()
     assert partida.resultado == "pousou"
+
+
+def test_motor_obedece_ao_dedo():
+    """W liga na hora, soltar apaga na hora, e a inclinação fica onde está."""
+    voo, eu = Voo(1, POR_CHAVE["classico"]), Jogador()
+    voo.passo(*eu.comandar(voo, sobe=True))
+    assert voo.foguete.motor == 1.0
+    voo.passo(*eu.comandar(voo))
+    assert voo.foguete.motor == 0.0
+    for _ in range(25):
+        voo.passo(*eu.comandar(voo, esquerda=True))
+    for _ in range(60):
+        voo.passo(*eu.comandar(voo))
+    parado = voo.foguete.psi
+    for _ in range(25):
+        voo.passo(*eu.comandar(voo))
+    assert parado > 0.1 and voo.foguete.psi == pytest.approx(parado, abs=0.02)
+
+
+@pytest.mark.parametrize("chave", ["missao3", "maratona", "impossivel"])
+def test_missao_decola_mesmo_sem_apertar_o_motor(chave):
+    voo, eu = Voo(1, POR_CHAVE[chave]), Jogador()
+    while voo.decolando:
+        voo.passo(*eu.comandar(voo))
+    assert voo.fim is None and voo.foguete.base_y > voo.conves
+
+
+def test_velocidade_muda_o_ritmo_e_nao_o_voo(tela):
+    j = jogo.Jogo(tela)
+    j._ir("Solo Play")
+    j._ir(POR_CHAVE["classico"])
+    j.partida.esperando = False
+    vistas = []
+    for _ in jogo.VELOCIDADES:
+        antes = j.partida.voo.passos
+        j.quadro()
+        ritmo = (j.partida.voo.passos - antes) * j.quadros * 0.02
+        vistas.append(ritmo)
+        assert ritmo == pytest.approx(jogo.VELOCIDADES[j.marcha][0])
+        j.evento(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_v))
+    assert sorted(vistas) == pytest.approx([1.0, 1.5, 2.0])
 
 
 def test_quem_vence():

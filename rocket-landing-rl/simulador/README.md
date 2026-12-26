@@ -29,16 +29,19 @@ Nos dois modos você escolhe a dificuldade e o desafio. A tela fica parada e mos
 
 | Tecla | O que faz |
 |---|---|
-| **W / S** ou ↑ / ↓ | Aumenta ou diminui o motor. Ele fica onde você deixar |
-| **A / D** ou ← / → | Gira o foguete |
-| **T** | Liga ou desliga o nivelamento automático |
+| **W** ou ↑ | Segure para acelerar com força total. Soltou, o motor apaga e a gravidade leva |
+| **A / D** ou ← / → | Inclina o foguete. Soltou, ele fica na inclinação em que está |
+| **T** | Liga ou desliga o nivelamento automático, uma ajuda para começar |
+| **V** | Muda a velocidade do jogo: 1x, 1,5x ou 2x |
 | **R** | Repete o mesmo voo |
 | **N** ou **ENTER** | Voo novo, depois do fim |
 | **ESC** | Volta uma tela |
 
 **Quem vence o duelo:** quem completa o desafio. Se os dois completam, quem chega antes; menos de 0,1 s de diferença é empate.
 
-**Como pousar:** toque a barca com as pernas a menos de 5 m/s na vertical e de 8 m/s no total, com menos de 10° de inclinação e de 15°/s de rotação, a pelo menos 5 m da borda. O guia no canto da tela mostra em verde o que já está dentro do limite. O motor não regula abaixo de 40% da força: ou isso, ou apagado.
+**Como frear:** não há freio. Vire o foguete para o lado contrário ao do movimento e acelere.
+
+**Como pousar:** toque a barca com as pernas a menos de 5 m/s na vertical e de 8 m/s no total, com menos de 10° de inclinação e de 15°/s de rotação, a pelo menos 5 m da borda. O guia no canto da tela mostra em verde o que já está dentro do limite. O motor não regula abaixo de 40% da força: ou isso, ou apagado. A velocidade do jogo só muda o ritmo na tela: a física, a IA e os segundos do relógio são os mesmos.
 
 ## Os desafios
 
