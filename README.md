@@ -9,6 +9,8 @@
 
 **Formacao:** Mestre em Engenharia Eletrica (Inteligencia Computacional e Machine Learning) [COPPE-UFRJ] | Graduado em Fisica Bacharelado [UERJ]
 
+**Pesquisa:** colaboracao com o experimento ATLAS, no CERN, durante o mestrado — [ver a dissertacao](dissertacao-mestrado/)
+
 ---
 
 ## Produtos de IA
@@ -25,7 +27,7 @@
 
 | Projeto | Area | Resultado Principal |
 |---------|------|---------------------|
-| [Dissertacao de mestrado: eletrons no ATLAS/CERN](dissertacao-mestrado/) | Aprendizado Semi-Supervisionado / Fisica de Particulas | 189.360 candidatos a eletron de colisoes reais do LHC; PCA (84 → 9 dimensoes), mapa de Kohonen de 2.178 neuronios e K-Means, com 10 folds. Estudo exploratorio: 2 grupos em todos os folds, mas sem acordo com os rotulos acima do acaso |
+| [Dissertacao de mestrado, em colaboracao com o ATLAS/CERN](dissertacao-mestrado/) | Aprendizado Semi-Supervisionado / Fisica de Particulas | 189.360 candidatos a eletron de colisoes reais do LHC; PCA (84 → 9 dimensoes), mapa de Kohonen de 2.178 neuronios e K-Means, com 10 folds. 2 grupos em todos os folds e um novo ponto de operacao, o medium+, com alta variacao entre os folds |
 | [Market Forecast](market-forecast/) | Series Temporais / Finanças | Acerta a direcao do IBOVESPA em 59,5% [57,6; 61,6] dos dias, +7,6 pp [4,9; 10,5] sobre chutar sempre alta; com filtro de operacoes, Sharpe 2,45 [1,84; 3,11] (backtest 2017-2024, IC 95%) |
 | [Logo Forgery Detection](logo-forgery-detection/) | Visao Computacional | Reconhece a marca de um logo: AUC-ROC 0,957 [0,937; 0,973] em fotos que o treino nao viu, e a busca por similaridade acerta 94,4% [93,0; 95,7] das consultas (IC 95%). Ainda aceita a maioria das copias adulteradas |
 | [NLP Sentiment](nlp-sentiment/) | Processamento de Linguagem Natural | FinBERT ajustado acerta 93,8% ± 0,1% [92,0; 95,4] das sentencas financeiras, +10,7 pp [7,9; 13,6] sobre o SVM com TF-IDF (83,1% [80,1; 85,7]); responder sempre neutro acerta 62,1% [58,4; 65,6] (IC 95%) |

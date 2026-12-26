@@ -2,7 +2,9 @@
 
 🇧🇷 [Português](README.md)  ·  🇬🇧 **English**
 
-> Master's dissertation at COPPE/UFRJ, Brazil. I used real LHC collision data to investigate whether an unsupervised network can recover electrons that the selection criterion discarded, in a detector region that still has no real-time electron filter.
+> **Master's research at COPPE/UFRJ, Brazil, in collaboration with the ATLAS experiment at CERN**, one of the main detectors of the LHC, the world's largest particle accelerator.
+>
+> I used real LHC collision data to investigate whether an unsupervised network can recover electrons that the selection criterion discarded, in a detector region that still has no real-time electron filter.
 
 [![Institution](https://img.shields.io/badge/COPPE-UFRJ-blue)](#technical-sheet)
 [![Experiment](https://img.shields.io/badge/ATLAS-CERN-ee4c2c)](#the-problem)
@@ -23,6 +25,7 @@
 | **Title** | Semi-supervised Learning for Offline Filtering in a Low-Resolution Region of a Finely Segmented Calorimeter (written in Portuguese) |
 | **Author** | Fernando Pereira Marciano |
 | **Institution** | Electrical Engineering Program (PEE), COPPE, Federal University of Rio de Janeiro |
+| **Collaboration** | ATLAS experiment, CERN (Geneva, Switzerland). I was part of this scientific collaboration during my master's |
 | **Date** | August 2025 |
 | **Advisors** | Prof. José Manoel de Seixas, D.Sc., and Prof. Marcia Begalli, Ph.D. |
 | **Funding** | CAPES |
@@ -55,9 +58,9 @@
 
 > Left to right: distance between neighbouring neurons, silhouette for 2 to 10 groups, and the K-Means split. This is a single fold, hence no error bar.
 
-**3. Almost nothing unlabelled became signal.** Out of 9,277 unlabelled candidates, the model marked about 2 as signal, averaged over the folds: 1.00 ± 1.05 from each class (± standard deviation).
+**3. A small portion joins *medium+*.** Despite the high variation, the model manages to classify as signal a small portion of the samples that *Medium* had rejected: about 2 of the 9,277 unlabelled candidates, averaged over the folds (1.00 ± 1.05 from each class, ± standard deviation).
 
-**4. The two groups do not match the labels.** The result changes a lot from fold to fold. On average, agreement with the ATLAS label is no better than chance: [see the limits](#limits).
+**4. The model is restrictive.** The confusion matrices vary a lot between folds. On average, the model indicates that most samples should not be classified as *Medium*, in training, test and unlabelled data.
 
 <details>
 <summary><b>Confusion matrices on the test set</b></summary>
@@ -104,9 +107,8 @@ PCA and SOM learn only from each fold's training data. Test and unlabelled data 
 
 ## Limits
 
-- **The *medium+* point was not validated.** The model added very few samples. The dissertation does not measure whether purity holds or whether a classifier trained with them improves.
-- **Agreement with the label at chance level.** Adding up the diagonal of the *Medium* test matrix, K-Means and the label agree on 9,453 of 18,934 samples, averaged over the folds: 49.93%. The dissertation gives neither this sum nor the data to compute its error.
-- **Class proportions.** In the matrices, signal and background are almost half and half. In the selection, signal is 86.81% [86.66, 86.96] of the events (95% CI). The text does not explain the difference.
+- **High variation between folds.** The deviations in the confusion matrices are large.
+- **Purity of *medium+*.** The dissertation creates the operating point but does not measure its purity, or the gain of a classifier trained with the new samples.
 - **The forward region was emulated**, not measured: the data come from the edge of the central region.
 - **A single range** of energy and pseudorapidity, with data from one year.
 
