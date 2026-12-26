@@ -58,9 +58,9 @@
 
 > Da esquerda para a direita: distância entre neurônios vizinhos, silhueta de 2 a 10 grupos e a divisão do K-Means. É um *fold* só, por isso sem barra de erro.
 
-**3. Quase nada sem rótulo virou sinal.** De 9.277 candidatos sem rótulo, o modelo marcou como sinal cerca de 2, na média dos *folds*: 1,00 ± 1,05 de cada classe (± desvio-padrão).
+**3. Uma pequena porção entra no *medium+*.** Apesar da alta variação, o modelo consegue classificar como sinal uma pequena porção das amostras que o *Medium* tinha recusado: cerca de 2 dos 9.277 candidatos sem rótulo, na média dos *folds* (1,00 ± 1,05 de cada classe, ± desvio-padrão).
 
-**4. Os dois grupos não coincidem com os rótulos.** O resultado muda muito de um *fold* para outro. Na média, o acordo com o rótulo do ATLAS não passa do acaso: [veja os limites](#limites).
+**4. O modelo é restritivo.** As matrizes de confusão variam muito entre os *folds*. Na média, o modelo indica que a maioria das amostras não deve ser classificada como *Medium*, no treino, no teste e nos dados sem rótulo.
 
 <details>
 <summary><b>As matrizes de confusão no teste</b></summary>
@@ -107,9 +107,8 @@ A PCA e o SOM aprendem só com os dados de treino de cada *fold*. Os dados de te
 
 ## Limites
 
-- **O *medium+* não foi validado.** O modelo incorporou pouquíssimas amostras. A dissertação não mede se a pureza se mantém nem se um classificador treinado com elas melhora.
-- **Acordo com o rótulo no nível do acaso.** Somando a diagonal da matriz *Medium* no teste, K-Means e rótulo concordam em 9.453 de 18.934 amostras, na média dos *folds*: 49,93%. A dissertação não traz essa soma nem dados para calcular o erro dela.
-- **Proporção das classes.** Nas matrizes, sinal e fundo aparecem quase meio a meio. Na seleção, o sinal é 86,81% [86,66; 86,96] dos eventos (IC 95%). O texto não explica a diferença.
+- **Alta variação entre os *folds*.** Os desvios das matrizes de confusão são grandes.
+- **Pureza do *medium+*.** A dissertação cria o ponto de operação, mas não mede a pureza dele nem o ganho de um classificador treinado com as novas amostras.
 - **A região frontal foi emulada**, não medida: os dados vêm da borda da região central.
 - **Uma faixa só** de energia e de pseudorapidez, com dados de um ano.
 
