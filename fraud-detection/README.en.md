@@ -261,8 +261,8 @@ was validated by test (sum of SHAP + base = probability, error ~1e-14).
 
 ## Author
 
-**Fernando Marciano** — [LinkedIn](https://www.linkedin.com/in/fernandopmarciano/)
+**Fernando Marciano** — [LinkedIn](https://www.linkedin.com/in/fernandomarciano/)
 
 ---
 
-> Interested in the source code or a demo? Reach out on [LinkedIn](https://www.linkedin.com/in/fernandopmarciano/).
+> Interested in the source code or a demo? Reach out on [LinkedIn](https://www.linkedin.com/in/fernandomarciano/).

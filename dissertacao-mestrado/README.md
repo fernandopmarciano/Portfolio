@@ -2,7 +2,7 @@
 
 🇧🇷 **Português**  ·  🇬🇧 [English](README.en.md)
 
-**Fernando Pereira Marciano** · [LinkedIn](https://www.linkedin.com/in/fernandopmarciano/) · agosto de 2025
+**Fernando Pereira Marciano** · [LinkedIn](https://www.linkedin.com/in/fernandomarciano/) · agosto de 2025
 
 Dissertação de mestrado, Programa de Engenharia Elétrica (PEE), COPPE/UFRJ. Pesquisa realizada em colaboração com o experimento **ATLAS**, no **CERN**.
 

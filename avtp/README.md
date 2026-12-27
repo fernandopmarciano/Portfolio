@@ -114,7 +114,7 @@ LLMs locais alucinam chamadas de ferramenta. Um mecanismo de **tool retry** com 
 
 ## Autor
 
-**Fernando Marciano** — Mestre em Engenharia Elétrica (Inteligência Computacional e Machine Learning) — [LinkedIn](https://www.linkedin.com/in/fernandopmarciano/)
+**Fernando Marciano** — Mestre em Engenharia Elétrica (Inteligência Computacional e Machine Learning) — [LinkedIn](https://www.linkedin.com/in/fernandomarciano/)
 
 ---
 
@@ -124,4 +124,4 @@ Todos os direitos reservados (All Rights Reserved). Projeto privado por design (
 
 ---
 
-> Este é um estudo de caso. O código-fonte é privado. Interessado em uma demonstração ou nos detalhes de arquitetura? Entre em contato pelo [LinkedIn](https://www.linkedin.com/in/fernandopmarciano/).
+> Este é um estudo de caso. O código-fonte é privado. Interessado em uma demonstração ou nos detalhes de arquitetura? Entre em contato pelo [LinkedIn](https://www.linkedin.com/in/fernandomarciano/).
