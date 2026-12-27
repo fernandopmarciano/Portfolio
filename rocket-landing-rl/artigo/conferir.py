@@ -1,10 +1,11 @@
-"""Refaz as contas do artigo a partir de dados/ e confere cada percentual das duas versões.
+"""Refaz as contas do artigo a partir de dados/ e confere cada medida com erro das duas versões.
 
     python conferir.py
 
 Só usa a biblioteca padrão. Um percentual passa se algum voo contado em dados/ o produz: uma prova,
 a soma de várias provas do mesmo piloto, ou a média de três treinos. As diferenças em pontos são
-refeitas pelo método de Newcombe (entre pilotos) ou de Welch (entre três treinos e três). Aceita uma
+refeitas pelo método de Newcombe (entre pilotos) ou de Welch (entre três treinos e três). Os tempos são a
+média das provas: com IC 95% dos voos concluídos ou, entre três treinos, com desvio e IC t. Aceita uma
 unidade de diferença na última casa, porque os arquivos já guardam valores arredondados.
 """
 
@@ -75,6 +76,33 @@ def welch(a, b):
     return pontos(mb - ma, mb - ma - raio, mb - ma + raio)
 
 
+def tempo(piloto):
+    """Média das provas, em segundos, com o IC 95% dos voos concluídos."""
+    provas = piloto.values()
+    m = sum(r["segundos"] for r in provas) / len(provas)
+    raio = 1.96 * math.sqrt(
+        sum(r["segundos_dp"] ** 2 / (r["n"] * r["sucesso"] / 100) for r in provas)
+    )
+    raio /= len(provas)
+    return f"{texto(m, 2)} s [{texto(m - raio, 2)}; {texto(m + raio, 2)}]"
+
+
+def tempo_dos_treinos(trio):
+    m, dp = media_dp([sum(r["segundos"] for r in p.values()) / len(p) for p in trio])
+    raio = T95[2] * dp / math.sqrt(3)
+    return f"{texto(m, 1)} ± {texto(dp, 1)} s [{texto(m - raio, 1)}; {texto(m + raio, 1)}]"
+
+
+def tempos():
+    prontos = set()
+    for arquivo in (AQUI / "dados").glob("*.json"):
+        pilotos = list(json.loads(arquivo.read_text(encoding="utf-8"))["resultados"].values())
+        if len(pilotos) == 3 and all(r.get("segundos") for p in pilotos for r in p.values()):
+            prontos.add(tempo_dos_treinos(pilotos))
+        prontos |= {tempo(p) for p in pilotos if all(r.get("segundos_dp") for r in p.values())}
+    return prontos
+
+
 def ler():
     """{arquivo: [{prova: (acertos, voos)} de cada piloto]}, e as linhas cruas."""
     modelos, crus = {}, []
@@ -117,7 +145,7 @@ def sustentados():
 
 
 N = r"[+-]?\d+\.\d+"
-CITADO = re.compile(rf"{N}%?(?: ± {N})? \[{N}; {N}\]")
+CITADO = re.compile(rf"{N}%?(?: ± {N})?(?: s)? \[{N}; {N}\]")
 
 
 def citados(pagina):
@@ -142,7 +170,7 @@ def tem_dado(citado, prontos):
 
 
 if __name__ == "__main__":
-    prontos = {(forma, tuple(v)) for forma, v in map(partes, sustentados())}
+    prontos = {(forma, tuple(v)) for forma, v in map(partes, sustentados() | tempos())}
     ruins = 0
     for pagina in (AQUI / "README.md", AQUI / "README.en.md"):
         achados = citados(pagina)

@@ -72,11 +72,11 @@ A **landing** counts when legs or engine touch the barge at less than 5 m/s vert
 
 ### 3.3 Network, observation and action
 
-The policy is a network with two hidden layers of 128 tanh units: 20 → 128 → 128 → 10, with 20,490 parameters. The critic has the same size (19,329 parameters) and exists only in training. The 20 inputs are distances to the goal at two scales, velocities at two scales, sine and cosine of the tilt, rotation, weight-to-thrust ratio, current throttle, type of goal and position of the next goal. Distances go through an inverse hyperbolic sine, which separates small values well without clipping large ones. The 10 outputs choose one of five throttle levels and one of five rotation levels. The network decides 10 times per second and, in the test, always uses the most likely action [S: [pilotos.py](../simulador/foguete/pilotos.py)].
+The policy is a network with two hidden layers of 128 tanh units: 20 → 128 → 128 → 10, with 20,490 parameters. The critic has the same size (19,329 parameters) and exists only in training. The 20 inputs are distances to the goal at two scales, velocities at two scales, sine and cosine of the tilt, rotation, weight-to-thrust ratio, current throttle, type of goal, position of the next goal and a clock of time without descending. The clock only runs early in training (section 3.5). In selection, in the test and in the game it is always zero, so the network flies on 19 useful inputs. Distances go through an inverse hyperbolic sine, which separates small values well without clipping large ones. The 10 outputs choose one of five throttle levels and one of five rotation levels. The network decides 10 times per second and, in the test, always uses the most likely action [S: [pilotos.py](../simulador/foguete/pilotos.py)].
 
 ### 3.4 Reward
 
-The reward combines a potential term, small costs per decision and a value at the end of the flight. The potential term follows Ng, Harada and Russell, who proved that this form does not change the optimal policy [[16]](#ref-16):
+The reward combines a potential term, small costs per decision and a value at the end of the flight. The potential term follows Ng, Harada and Russell, who proved that this form does not change the optimal policy [[16]](#ref-16). In missions the proof does not fully apply, as explained at the end of this section:
 
 ```math
 r_t = \gamma\,\Phi(s_{t+1}) - \Phi(s_t) - 0.006 - 0.012\,|\omega| - 0.006\,n_t - 0.02\,c_t + R_{\mathrm{end}}
@@ -91,12 +91,14 @@ where $`\omega`$ is the rotation (rad/s), $`n_t`$ counts how many of the two com
 with $`d`$ the distance to the goal (m), $`v`$ the speed relative to the deck (m/s), $`h`$ the height above it (m) and $`\psi`$ the tilt (rad). The bracketed term exists only when landing. At the end of the flight, $`R_{\mathrm{end}}`$ is:
 
 - landing or mission: $`10 + 5q`$, where $`q`$ goes from 0 to 1 and measures softness, centering and uprightness;
-- target: $`5`$;
+- target: $`5`$, also for each intermediate target of a mission, without ending the flight;
 - crash: $`-(10 + 4\min(|\Delta x|/100,\,1) + 3\min(v/30,\,1))`$, so that a near miss costs less;
 - leaving the flight area or an empty tank: $`-17`$;
 - 3 s without descending, a rule that holds only early in training: $`-14`$.
 
 Running out of time is not punished: it is treated as truncation, with the value estimated by the critic.
+
+**Where the proof does not hold.** When the network hits an intermediate target, that target's potential is closed at zero, and the next goal's starts counting from its own value. At that step, the formula above loses the term $`\gamma\,\Phi(s_{t+1})`$. Since $`\Phi`$ is negative, this amounts to an extra prize per target, larger the farther away the next goal is. So in missions there is no guarantee that the optimal policy is the same as without the potential. I did not measure the effect.
 
 ### 3.5 Training
 
@@ -123,7 +125,9 @@ A discount of 0.998 gives a horizon of 500 decisions, or 50 s. Training mixes 23
 
 **Statistics.** Flight proportions carry Wilson's 95% interval [[24]](#ref-24), which has better coverage than the usual one when the proportion is near 100% [[25]](#ref-25). Differences between pilots use Newcombe's method from the two intervals [[26]](#ref-26). Means across trainings carry a standard deviation and a t interval [[27]](#ref-27), and the difference between two training methods uses Welch's [[28]](#ref-28). If all three trainings tie at 100%, the Wilson interval of the pooled flights is used.
 
-**Adoption rules.** Every change to the game's AI was judged by a criterion written before the measurement.
+**Times.** Mean time counts completed flights only and is the plain average of the challenges. Its 95% interval comes from the standard deviation of the flights in each challenge. Across trainings, the standard deviation and the t interval apply.
+
+**Adoption rules.** Every change to the game's AI was judged by a criterion written before the measurement. The judgment used the test seeds. So the test chose no network, but it decided whether a method entered the game (section 6).
 
 ## 4. Results
 
@@ -165,13 +169,13 @@ Network 1 completes 99.72% [99.69, 99.75] of the flights on average. In seven ch
 
 ### 4.2 Speed and duels
 
-**Table 3.** Network 1 against the three versions of the controller, averaged over the 12 challenges. The network takes 24.4 s per flight. In a duel, from the same start, whoever completes wins and, if both complete, whoever arrives first; under 0.1 s is a tie. Data: [[D1]](#dados), [[D5]](#dados), [[D6]](#dados).
+**Table 3.** Network 1 against the three versions of the controller, averaged over the 12 challenges. The network takes 24.41 s [24.38, 24.43] per flight. Times with 95% CI. In a duel, from the same start, whoever completes wins and, if both complete, whoever arrives first; under 0.1 s is a tie. Data: [[D1]](#dados), [[D5]](#dados), [[D6]](#dados).
 
 | Controller | Completed | Mean time | Network 1 − controller | Network 1 wins | Network 1 loses | Ties |
 |---|---|---|---|---|---|---|
-| Precise | 99.93% [99.92, 99.95] | 27.4 s | −0.21 [−0.25, −0.18] | 81.98% [81.76, 82.19] | 15.23% [15.03, 15.43] | 2.79% [2.70, 2.89] |
-| Fast | 99.78% [99.75, 99.80] | 23.6 s | −0.06 [−0.10, −0.02] | 27.65% [27.40, 27.91] | 68.71% [68.44, 68.97] | 3.64% [3.54, 3.75] |
-| Calm | 99.79% [99.76, 99.82] | 30.6 s | −0.07 [−0.11, −0.03] | 95.51% [95.39, 95.63] | 3.86% [3.75, 3.97] | 0.63% [0.59, 0.68] |
+| Precise | 99.93% [99.92, 99.95] | 27.35 s [27.32, 27.38] | −0.21 [−0.25, −0.18] | 81.98% [81.76, 82.19] | 15.23% [15.03, 15.43] | 2.79% [2.70, 2.89] |
+| Fast | 99.78% [99.75, 99.80] | 23.56 s [23.54, 23.58] | −0.06 [−0.10, −0.02] | 27.65% [27.40, 27.91] | 68.71% [68.44, 68.97] | 3.64% [3.54, 3.75] |
+| Calm | 99.79% [99.76, 99.82] | 30.56 s [30.54, 30.59] | −0.07 [−0.11, −0.03] | 95.51% [95.39, 95.63] | 3.86% [3.75, 3.97] | 0.63% [0.59, 0.68] |
 
 The network is faster than the precise and calm versions and beats both in most duels. The fast version is better on both criteria: it completes more and arrives first.
 
@@ -200,21 +204,29 @@ In the duels pooled over the three tests, network 2 beats the tuned controller 7
 
 ### 4.4 One network for everything: three rejected attempts
 
-Before using two networks, I tried three times to train one for all 15 tests. Among other criteria, the rule required the loss on the 12 challenges not to exceed 1 point, with the whole 95% CI above that limit. In the last two attempts, it also required a mean time per flight below 30.6 s, the calm controller's.
+Before using two networks, I tried three times to train one for all 15 tests. Among other criteria, the rule required the loss on the 12 challenges not to exceed 1 point, with the whole 95% CI above that limit. In the last two attempts, it also required a mean time per flight below 30.6 s, the calm controller's. That criterion used the mean, not the interval.
 
 **Table 5.** Three trainings per attempt, mean ± deviation [95% CI]. The difference is from the three trainings of network 1. The last column gives the criteria that were enough to reject it. Data: [[D16]](#dados), [[D2]](#dados).
 
 | Attempt | The 12 challenges | Difference (points) | Time per flight | The 3 hard tests | Why it was rejected |
 |---|---|---|---|---|---|
-| 26 scenarios, γ = 0.998 | 98.74% ± 0.21 [98.22, 99.25] | −0.75 [−1.38, −0.12] | 33.0 ± 3.1 s | 87.76% ± 1.55 [83.90, 91.62] | may lose more than 1 point |
-| 26 scenarios, γ = 0.9995 | 97.79% ± 2.00 [92.82, 100.00] | −1.70 [−6.72, +3.32] | 32.9 ± 2.6 s | 88.12% ± 1.15 [85.25, 90.98] | may lose more than 1 point; slower than 30.6 s |
-| Same, sampling the action | 99.29% ± 0.33 [98.48, 100.00] | −0.20 [−0.98, +0.58] | 30.8 ± 1.9 s | 88.91% ± 0.83 [86.86, 90.96] | slower than 30.6 s |
+| 26 scenarios, γ = 0.998 | 98.74% ± 0.21 [98.22, 99.25] | −0.75 [−1.38, −0.12] | 33.0 ± 3.1 s [25.4, 40.7] | 87.76% ± 1.55 [83.90, 91.62] | may lose more than 1 point |
+| 26 scenarios, γ = 0.9995 | 97.79% ± 2.00 [92.82, 100.00] | −1.70 [−6.72, +3.32] | 32.9 ± 2.6 s [26.4, 39.3] | 88.12% ± 1.15 [85.25, 90.98] | may lose more than 1 point; slower than 30.6 s |
+| Same, sampling the action | 99.29% ± 0.33 [98.48, 100.00] | −0.20 [−0.98, +0.58] | 30.8 ± 1.9 s [26.2, 35.4] | 88.91% ± 0.83 [86.86, 90.96] | slower than 30.6 s |
 
-All three gain a lot on the hard tests and none passed the rule. The way out was to use two networks, each where it is good. The second was chosen among 138 networks saved along six trainings, in two rounds of selection flights [[D17]](#dados). In the test, it beats network 1 on all three (Table 4). Elsewhere it is no use: on the 12 challenges it would complete 93.82% [93.68, 93.96] [[D14]](#dados). The game picks the network, by the name of the test, because none of the 20 variables carries that information.
+All three gain a lot on the hard tests and none passed the rule. On time, the rejection comes from the mean: with only three trainings, the intervals are wide and include 30.6 s. The way out was to use two networks, each where it is good. The second was chosen among 138 networks saved along six trainings, in two rounds of selection flights [[D17]](#dados). In the test, it beats network 1 on all three (Table 4). Elsewhere it is no use: on the 12 challenges it would complete 93.82% [93.68, 93.96] [[D14]](#dados). The game picks the network, by the name of the test, because none of the 20 variables carries that information.
 
 ### 4.5 Check in the open simulator
 
-The published simulator was written anew, without Numba, with only the three degrees of freedom in use. In 258 reference flights spread over the 15 tests, every flight ends the same way and at the same step as in the original project [S: [test_simulador.py](../simulador/testes/test_simulador.py)]. In 10,000 new Failing-engine flights, on seeds no earlier stage had used, network 2 completes 83.94% [83.21, 84.65] [[D18]](#dados), consistent with the 84.06% [83.33, 84.76] of Table 4.
+The published simulator was written anew, without Numba, with only the three degrees of freedom in use. In 258 reference flights spread over the 15 tests, every flight ends the same way and at the same step as in the original project [S: [test_simulador.py](../simulador/testes/test_simulador.py)]. In 10,000 new Failing-engine flights, on seeds no earlier stage had used, network 2 completes 83.94% [83.21, 84.65] [[D18]](#dados), consistent with the 84.06% [83.33, 84.76] of Table 4. To repeat it: `python testes/medir_ia.py motor 10000 --original`.
+
+**The published game is not the same as this article's test.** After these measurements, it changed to play better. The `--original` option undoes the changes:
+
+- the start is drawn from a larger area of the map;
+- target challenges end only after the landing;
+- Chaos, 3-target mission and 10-target marathon left the menu, and Mission impossible is now called 5 targets + landing.
+
+The networks are the same, with no new training, but the numbers change. In 2,000 flights per challenge under the game's rules, network 1 completes 96.5% [95.6, 97.2] on Almost out of fuel, and network 2 completes 80.0% [78.2, 81.7] on Failing engine [[D19]](#dados). The values in this article hold only for the conditions in Table 1. The game also runs in the [browser](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/), with nothing to install.
 
 ## 5. Discussion
 
@@ -245,6 +257,7 @@ The published simulator was written anew, without Numba, with only the three deg
 **External validity**
 
 - **It is a game.** The physics is simplified, the flight is planar and the state is read perfectly. Nothing here supports conclusions about a real rocket.
+- **No claim of robustness to reading errors.** I ran a test with sensor errors, and it was one of the rule's criteria in the last two attempts of Table 5. The third also failed it. The results were left out of this article, which is about the game, where readings are perfect.
 - **The opponent is not the state of the art.** I did not compare with guidance by convex optimization [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4).
 - **No test with people.** The difficulty levels in the open simulator (Easy to Extreme) were assigned by me, not measured with players.
 - **The training is not public.** The networks, the simulator and the data are; the training code is not. Section 3 describes what is needed to redo it, but an exact repetition depends on the author.
@@ -257,9 +270,13 @@ A 20-thousand-parameter network, trained in under an hour without a graphics car
 
 ## Data and code availability
 
-- **Data:** every file cited with a D code is in [dados/](dados/). The program [conferir.py](conferir.py) redoes the arithmetic and checks every percentage on this page.
-- **Simulator and networks:** [open source](../simulador/README.en.md), MIT license.
+- **Data:** every file cited with a D code is in [dados/](dados/). The program [conferir.py](conferir.py) redoes the arithmetic and checks every percentage and every time with an interval on this page.
+- **Simulator and networks:** [open source](../simulador/README.en.md), MIT license, also [in the browser](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/).
 - **Training code:** private repository, available from the author on request.
+
+## How to cite
+
+MARCIANO, F. *A small neural network lands rockets in a game: multitask reinforcement learning against a classical controller*. Technical report, 2026. <https://github.com/fernandopmarciano/Portfolio/tree/main/rocket-landing-rl/artigo>
 
 ## Statements
 
@@ -287,9 +304,10 @@ A 20-thousand-parameter network, trained in under an hour without a graphics car
 | D15 | How much of the available braking each pilot uses | [novos_freada.csv](dados/novos_freada.csv) |
 | D16 | The three single-network attempts, three trainings each | [regra_5_7_nova_12.json](dados/regra_5_7_nova_12.json), [regra_5_7_nova_provas.json](dados/regra_5_7_nova_provas.json), [regra_5_8_nova_12.json](dados/regra_5_8_nova_12.json), [regra_5_8_nova_provas.json](dados/regra_5_8_nova_provas.json), [regra_5_9_nova_12.json](dados/regra_5_9_nova_12.json), [regra_5_9_nova_provas.json](dados/regra_5_9_nova_provas.json) |
 | D17 | How the second network was chosen among 138 | [regra_5_10_rodada_1.csv](dados/regra_5_10_rodada_1.csv), [regra_5_10_rodada_2.json](dados/regra_5_10_rodada_2.json) |
-| D18 | The second network in the open simulator, 10,000 new Failing-engine flights | [simulador_aberto.json](dados/simulador_aberto.json) |
+| D18 | The second network in the open simulator, with the original starts, 10,000 new Failing-engine flights | [simulador_aberto.json](dados/simulador_aberto.json) |
+| D19 | Both networks in the published game, with the game's starts, 2,000 flights per challenge | [simulador_jogo.json](dados/simulador_jogo.json) |
 
-In the files, `n` is the number of flights, `sucesso` the percentage completed, `ic95` the Wilson interval, and `falhas` counts the reasons for failure. The [dados/](dados/) folder holds unmodified copies of the project's files.
+In the files, `n` is the number of flights, `sucesso` the percentage completed, `ic95` the Wilson interval, and `falhas` counts the reasons for failure. The [dados/](dados/) folder holds unmodified copies of the project's files. D18 and D19 come from the open simulator.
 
 ## References
 

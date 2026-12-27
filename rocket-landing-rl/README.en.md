@@ -34,7 +34,7 @@ Beyond those 12 there are three challenges built for the AI to lose: rough sea, 
 | **Type of training** | Deep reinforcement learning, model-free, on-policy and multitask: 23 scenarios at once (26 for the second network) |
 | **Algorithm** | PPO (Proximal Policy Optimization) with GAE, in PyTorch and Stable-Baselines3 |
 | **Network** | Actor-critic, two MLPs with tanh activation. Actor 20 → 128 → 128 → 10, with 20,490 parameters. Critic 20 → 128 → 128 → 1, with 19,329, used only in training. The game has two networks of this shape: one flies the 12 challenges, the other [only the three hard ones](#why-two-networks) |
-| **Input** | 20 variables: distance and velocity to the goal, attitude, rotation, thrust-to-weight ratio, current goal and the next one |
+| **Input** | 20 variables: distance and velocity to the goal, attitude, rotation, thrust-to-weight ratio, current goal and the next one. One of them is a clock that only runs early in training: in the game, 19 carry information |
 | **Output** | 5 throttle levels × 5 tilt levels, 10 decisions per second |
 | **Optimization** | Adam, learning rate 5·10⁻⁴ with linear decay, minibatches of 4,096, 4 epochs per rollout, gradient norm clipped at 0.5 |
 | **Hyperparameters** | clip 0.2 · λ 0.95 · γ 0.998 (0.9995 for the second network) · target KL 0.03 · entropy from 0.01 to 0.0005 |
@@ -82,15 +82,15 @@ July's best model is picked on the test itself, which favors July. On the other 
 
 | Pilot | Completed flights | Flight time | Duels the AI wins |
 |---|---|---|---|
-| **Current AI** | **99.72%<br>[99.69, 99.75]** | 24.4 s | – |
-| Precise controller | 99.93%<br>[99.92, 99.95] | 27.4 s | 81.98%<br>[81.76, 82.19] |
-| Fast controller | 99.78%<br>[99.75, 99.80] | 23.6 s | 27.65%<br>[27.40, 27.91] |
-| Calm controller | 99.79%<br>[99.76, 99.82] | 30.6 s | 95.51%<br>[95.39, 95.63] |
+| **Current AI** | **99.72%<br>[99.69, 99.75]** | 24.41 s<br>[24.38, 24.43] | – |
+| Precise controller | 99.93%<br>[99.92, 99.95] | 27.35 s<br>[27.32, 27.38] | 81.98%<br>[81.76, 82.19] |
+| Fast controller | 99.78%<br>[99.75, 99.80] | 23.56 s<br>[23.54, 23.58] | 27.65%<br>[27.40, 27.91] |
+| Calm controller | 99.79%<br>[99.76, 99.82] | 30.56 s<br>[30.54, 30.59] | 95.51%<br>[95.39, 95.63] |
 
-Duel: the same starts; whoever completes the flight wins and, if both do, whoever finishes first. The AI in this table is the one in the game.
+Duel: the same starts; whoever completes the flight wins and, if both do, whoever finishes first. The AI in this table is the one in the game. Duration is the mean of completed flights. In brackets, the 95% CI.
 
 - **What the AI does not do better.** It does not complete more flights: it trails all three versions. It trails the precise one by 0.21 points [0.18, 0.25]: a tie on 7 challenges, where the difference is smaller than the error, and a loss on 5 (Low and far, Upside down, Almost out of fuel, Mission impossible and Chaos). Against the fast one, it also loses 68.71% [68.44, 68.97] of the duels.
-- **What it does better.** It arrives earlier than the precise and calm versions, 24.4 s per flight against 27.4 and 30.6 s, and beats both in most duels.
+- **What it does better.** It arrives earlier than the precise and calm versions, 24.41 s [24.38, 24.43] per flight against 27.35 s [27.32, 27.38] and 30.56 s [30.54, 30.59], and beats both in most duels.
 - **How it got there.** Nobody wrote down how to fly. The controller needed a law hand-made for this rocket and another one for hunting targets, both corrected by watching flights. The AI started from scratch, with a reward and 23 scenarios.
 
 <details>
@@ -168,7 +168,7 @@ The first version used a genetic algorithm and got stuck: on the simplest missio
 
 ### How I back the numbers
 
-- **Separate seeds** for training, for choosing the model and for testing. The test takes no part in any choice.
+- **Separate seeds** for training, for choosing the model and for testing. The test chooses no network. But it did judge, by rules written beforehand, whether each new method entered the game, so it was consulted more than once.
 - **10,000 flights per challenge**, with Wilson intervals. Across trainings, mean, standard deviation and Student's t interval.
 - **The fast simulator is identical to the game**, step by step, and an automated test rejects any difference.
 - **739 automated tests**, including one that rejects any published percentage without an error or without source data.

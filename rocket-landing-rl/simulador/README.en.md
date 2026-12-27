@@ -93,7 +93,7 @@ pip install pytest
 python -m pytest testes
 ```
 
-To measure the AI yourself, `python testes/medir_ia.py motor 1000` flies a thousand times and shows the result with its error estimate. The first name is the challenge's in `desafios.py`.
+To measure the AI yourself, `python testes/medir_ia.py motor 1000` flies a thousand times and shows the result with its error estimate. The first name is the challenge's in `desafios.py`. With `--original`, the starts and the end of the flight are the original project's, as in the article.
 
 ## In the browser
 

@@ -93,7 +93,7 @@ pip install pytest
 python -m pytest testes
 ```
 
-Para medir a IA você mesmo, `python testes/medir_ia.py motor 1000` voa mil vezes e mostra o resultado com a estimativa de erro. O primeiro nome é o do desafio em `desafios.py`.
+Para medir a IA você mesmo, `python testes/medir_ia.py motor 1000` voa mil vezes e mostra o resultado com a estimativa de erro. O primeiro nome é o do desafio em `desafios.py`. Com `--original`, as largadas e o fim do voo são os do projeto original, como no artigo.
 
 ## No navegador
 

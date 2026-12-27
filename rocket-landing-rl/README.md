@@ -34,7 +34,7 @@ Fora desses 12 há três provas feitas para a IA perder: mar agitado, alvo em mo
 | **Tipo de treinamento** | Aprendizado por reforço profundo, *model-free*, *on-policy* e multitarefa: 23 cenários ao mesmo tempo (26 na segunda rede) |
 | **Algoritmo** | PPO (*Proximal Policy Optimization*) com GAE, em PyTorch e Stable-Baselines3 |
 | **Rede** | Ator-crítico, duas MLPs com ativação tanh. Ator 20 → 128 → 128 → 10, com 20.490 parâmetros. Crítico 20 → 128 → 128 → 1, com 19.329, usado só no treino. O jogo tem duas redes desta forma: uma voa os 12 desafios, e a outra, [só as três provas difíceis](#por-que-duas-redes) |
-| **Entrada** | 20 variáveis: distância e velocidade até o objetivo, atitude, rotação, relação empuxo/peso, objetivo atual e o seguinte |
+| **Entrada** | 20 variáveis: distância e velocidade até o objetivo, atitude, rotação, relação empuxo/peso, objetivo atual e o seguinte. Uma delas é um relógio que só funciona no começo do treino: no jogo, 19 informam algo |
 | **Saída** | 5 níveis de motor × 5 níveis de inclinação, 10 decisões por segundo |
 | **Otimização** | Adam, taxa de aprendizado de 5·10⁻⁴ com queda linear, minilotes de 4.096, 4 épocas por coleta, norma do gradiente limitada a 0,5 |
 | **Hiperparâmetros** | clip 0,2 · λ 0,95 · γ 0,998 (0,9995 na segunda rede) · KL alvo 0,03 · entropia de 0,01 a 0,0005 |
@@ -82,15 +82,15 @@ O melhor de julho é escolhido no próprio teste, o que favorece julho. Já sete
 
 | Piloto | Voos concluídos | Duração do voo | Duelos que a IA vence |
 |---|---|---|---|
-| **IA atual** | **99,72%<br>[99,69; 99,75]** | 24,4 s | – |
-| Controle preciso | 99,93%<br>[99,92; 99,95] | 27,4 s | 81,98%<br>[81,76; 82,19] |
-| Controle rápido | 99,78%<br>[99,75; 99,80] | 23,6 s | 27,65%<br>[27,40; 27,91] |
-| Controle calmo | 99,79%<br>[99,76; 99,82] | 30,6 s | 95,51%<br>[95,39; 95,63] |
+| **IA atual** | **99,72%<br>[99,69; 99,75]** | 24,41 s<br>[24,38; 24,43] | – |
+| Controle preciso | 99,93%<br>[99,92; 99,95] | 27,35 s<br>[27,32; 27,38] | 81,98%<br>[81,76; 82,19] |
+| Controle rápido | 99,78%<br>[99,75; 99,80] | 23,56 s<br>[23,54; 23,58] | 27,65%<br>[27,40; 27,91] |
+| Controle calmo | 99,79%<br>[99,76; 99,82] | 30,56 s<br>[30,54; 30,59] | 95,51%<br>[95,39; 95,63] |
 
-Duelo: as mesmas largadas; vence quem conclui e, se os dois concluem, quem chega antes. A IA desta tabela é a do jogo.
+Duelo: as mesmas largadas; vence quem conclui e, se os dois concluem, quem chega antes. A IA desta tabela é a do jogo. A duração é a média dos voos concluídos. Entre colchetes, o IC 95%.
 
 - **O que a IA não faz a mais.** Não conclui mais voos: fica atrás das três versões. Da precisa, por 0,21 ponto [0,18; 0,25]: empata em 7 desafios, com diferença menor que o erro, e perde em 5 (Voo rasante, De cabeça para baixo, Tanque no fim, Missão impossível e Caos). Contra a rápida, perde também 68,71% [68,44; 68,97] dos duelos.
-- **O que ela faz a mais.** Chega mais cedo que a precisa e a calma, 24,4 s por voo contra 27,4 e 30,6 s, e vence as duas na maioria dos duelos.
+- **O que ela faz a mais.** Chega mais cedo que a precisa e a calma, 24,41 s [24,38; 24,43] por voo contra 27,35 s [27,32; 27,38] e 30,56 s [30,54; 30,59], e vence as duas na maioria dos duelos.
 - **Como ela chegou lá.** Ninguém escreveu como voar. O controle precisou de uma lei feita à mão para este foguete e de outra para caçar alvos, corrigidas olhando voos. A IA partiu do zero, com uma recompensa e 23 cenários.
 
 <details>
@@ -168,7 +168,7 @@ A primeira versão usava um algoritmo genético e travou: na missão mais simple
 
 ### Como garanto os números
 
-- **Sementes separadas** para treinar, para escolher o modelo e para testar. O teste não participa de nenhuma escolha.
+- **Sementes separadas** para treinar, para escolher o modelo e para testar. O teste não escolhe nenhuma rede. Mas ele julgou, por regras escritas antes, se cada método novo entrava no jogo, e por isso foi consultado mais de uma vez.
 - **10.000 voos por desafio**, com intervalo de Wilson. Entre treinos, média, desvio-padrão e intervalo t de Student.
 - **O simulador rápido é idêntico ao jogo**, passo a passo, e um teste automático reprova qualquer diferença.
 - **739 testes automáticos**, inclusive um que recusa percentual publicado sem erro ou sem dado de origem.

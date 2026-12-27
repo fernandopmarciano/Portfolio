@@ -72,11 +72,11 @@ Um **pouso** vale quando pernas ou motor tocam a barca a menos de 5 m/s na verti
 
 ### 3.3 Rede, observação e ação
 
-A política é uma rede de duas camadas ocultas de 128 neurônios com ativação tanh: 20 → 128 → 128 → 10, com 20.490 parâmetros. O crítico tem o mesmo tamanho (19.329 parâmetros) e só existe no treino. As 20 entradas são distâncias ao objetivo em duas escalas, velocidades em duas escalas, seno e cosseno da inclinação, rotação, relação entre peso e empuxo, motor atual, tipo de objetivo e posição do objetivo seguinte. As distâncias passam por arco-seno hiperbólico, que distingue bem os valores pequenos sem cortar os grandes. As 10 saídas escolhem um de cinco níveis de motor e um de cinco de rotação. A rede decide 10 vezes por segundo e, no teste, usa sempre a ação mais provável [S: [pilotos.py](../simulador/foguete/pilotos.py)].
+A política é uma rede de duas camadas ocultas de 128 neurônios com ativação tanh: 20 → 128 → 128 → 10, com 20.490 parâmetros. O crítico tem o mesmo tamanho (19.329 parâmetros) e só existe no treino. As 20 entradas são distâncias ao objetivo em duas escalas, velocidades em duas escalas, seno e cosseno da inclinação, rotação, relação entre peso e empuxo, motor atual, tipo de objetivo, posição do objetivo seguinte e um relógio de tempo sem descer. O relógio só funciona no começo do treino (seção 3.5). Na seleção, no teste e no jogo ele vale sempre zero, e a rede voa com 19 entradas úteis. As distâncias passam por arco-seno hiperbólico, que distingue bem os valores pequenos sem cortar os grandes. As 10 saídas escolhem um de cinco níveis de motor e um de cinco de rotação. A rede decide 10 vezes por segundo e, no teste, usa sempre a ação mais provável [S: [pilotos.py](../simulador/foguete/pilotos.py)].
 
 ### 3.4 Recompensa
 
-A recompensa combina um termo de potencial, custos pequenos por decisão e um valor no fim do voo. O termo de potencial segue Ng, Harada e Russell, que provaram que essa forma não muda a política ótima [[16]](#ref-16):
+A recompensa combina um termo de potencial, custos pequenos por decisão e um valor no fim do voo. O termo de potencial segue Ng, Harada e Russell, que provaram que essa forma não muda a política ótima [[16]](#ref-16). Nas missões a prova não se aplica por inteiro, como explico no fim desta seção:
 
 ```math
 r_t = \gamma\,\Phi(s_{t+1}) - \Phi(s_t) - 0{,}006 - 0{,}012\,|\omega| - 0{,}006\,n_t - 0{,}02\,c_t + R_{\mathrm{fim}}
@@ -91,12 +91,14 @@ em que $`\omega`$ é a rotação (rad/s), $`n_t`$ conta quantos dos dois comando
 com $`d`$ a distância ao objetivo (m), $`v`$ a velocidade em relação ao convés (m/s), $`h`$ a altura sobre ele (m) e $`\psi`$ a inclinação (rad). O termo entre colchetes só existe no pouso. No fim do voo, $`R_{\mathrm{fim}}`$ é:
 
 - pouso ou missão: $`10 + 5q`$, em que $`q`$ vai de 0 a 1 e mede a suavidade, a centralização e o prumo;
-- alvo: $`5`$;
+- alvo: $`5`$, também para cada alvo intermediário de uma missão, sem encerrar o voo;
 - batida: $`-(10 + 4\min(|\Delta x|/100,\,1) + 3\min(v/30,\,1))`$, para que errar por pouco custe menos;
 - saída do campo de voo ou tanque vazio: $`-17`$;
 - 3 s sem descer, regra que só vale no começo do treino: $`-14`$.
 
 O fim do tempo não é punido: é tratado como interrupção, com o valor estimado pelo crítico.
+
+**Onde a prova não vale.** Quando a rede acerta um alvo intermediário, o potencial dele é encerrado em zero, e o do objetivo seguinte começa a contar já do seu próprio valor. A fórmula acima perde, nesse passo, o termo $`\gamma\,\Phi(s_{t+1})`$. Como $`\Phi`$ é negativo, isso equivale a um prêmio extra por alvo, maior quanto mais longe estiver o próximo objetivo. Portanto, nas missões não há garantia de que a política ótima seja a mesma da recompensa sem o potencial. Não medi o efeito disso.
 
 ### 3.5 Treino
 
@@ -123,7 +125,9 @@ O desconto de 0,998 dá um horizonte de 500 decisões, ou 50 s. O treino mistura
 
 **Estatística.** Proporções de voos trazem o intervalo de 95% de Wilson [[24]](#ref-24), que cobre melhor que o usual quando a proporção está perto de 100% [[25]](#ref-25). Diferenças entre pilotos usam o método de Newcombe a partir dos dois intervalos [[26]](#ref-26). As médias entre treinos trazem desvio-padrão e intervalo t [[27]](#ref-27), e a diferença entre dois métodos de treino, o de Welch [[28]](#ref-28). Se os três treinos empatam em 100%, vale o intervalo de Wilson dos voos somados.
 
-**Regras de adoção.** Cada mudança na IA do jogo foi julgada por um critério escrito antes da medida.
+**Tempos.** O tempo médio conta só os voos concluídos e é a média simples dos desafios. O intervalo de 95% vem do desvio-padrão dos voos em cada desafio. Entre treinos, valem o desvio-padrão e o intervalo t.
+
+**Regras de adoção.** Cada mudança na IA do jogo foi julgada por um critério escrito antes da medida. O julgamento usou as sementes de teste. Portanto, o teste não escolheu nenhuma rede, mas decidiu se um método entrava no jogo (seção 6).
 
 ## 4. Resultados
 
@@ -165,13 +169,13 @@ A rede 1 conclui 99,72% [99,69; 99,75] dos voos na média. Em sete desafios, a d
 
 ### 4.2 Velocidade e duelos
 
-**Tabela 3.** A rede 1 contra as três versões do controle, na média dos 12 desafios. A rede leva 24,4 s por voo. No duelo, com a mesma largada, vence quem conclui e, se os dois concluem, quem chega antes; menos de 0,1 s é empate. Dados: [[D1]](#dados), [[D5]](#dados), [[D6]](#dados).
+**Tabela 3.** A rede 1 contra as três versões do controle, na média dos 12 desafios. A rede leva 24,41 s [24,38; 24,43] por voo. Tempos com IC 95%. No duelo, com a mesma largada, vence quem conclui e, se os dois concluem, quem chega antes; menos de 0,1 s é empate. Dados: [[D1]](#dados), [[D5]](#dados), [[D6]](#dados).
 
 | Controle | Concluídos | Tempo médio | Rede 1 − controle | Rede 1 vence | Rede 1 perde | Empates |
 |---|---|---|---|---|---|---|
-| Preciso | 99,93% [99,92; 99,95] | 27,4 s | −0,21 [−0,25; −0,18] | 81,98% [81,76; 82,19] | 15,23% [15,03; 15,43] | 2,79% [2,70; 2,89] |
-| Rápido | 99,78% [99,75; 99,80] | 23,6 s | −0,06 [−0,10; −0,02] | 27,65% [27,40; 27,91] | 68,71% [68,44; 68,97] | 3,64% [3,54; 3,75] |
-| Calmo | 99,79% [99,76; 99,82] | 30,6 s | −0,07 [−0,11; −0,03] | 95,51% [95,39; 95,63] | 3,86% [3,75; 3,97] | 0,63% [0,59; 0,68] |
+| Preciso | 99,93% [99,92; 99,95] | 27,35 s [27,32; 27,38] | −0,21 [−0,25; −0,18] | 81,98% [81,76; 82,19] | 15,23% [15,03; 15,43] | 2,79% [2,70; 2,89] |
+| Rápido | 99,78% [99,75; 99,80] | 23,56 s [23,54; 23,58] | −0,06 [−0,10; −0,02] | 27,65% [27,40; 27,91] | 68,71% [68,44; 68,97] | 3,64% [3,54; 3,75] |
+| Calmo | 99,79% [99,76; 99,82] | 30,56 s [30,54; 30,59] | −0,07 [−0,11; −0,03] | 95,51% [95,39; 95,63] | 3,86% [3,75; 3,97] | 0,63% [0,59; 0,68] |
 
 A rede é mais rápida que as versões precisa e calma e vence as duas na maioria dos duelos. A versão rápida é melhor nos dois critérios: conclui mais e chega antes.
 
@@ -200,21 +204,29 @@ Nos duelos somados das três provas, a rede 2 vence o controle ajustado em 72,11
 
 ### 4.4 Uma rede para tudo: três tentativas recusadas
 
-Antes de usar duas redes, tentei três vezes treinar uma só para as 15 provas. A regra pedia, entre outros critérios, que a perda nos 12 desafios não passasse de 1 ponto, com o IC 95% inteiro acima desse limite. Nas duas últimas tentativas, pedia também um tempo médio por voo abaixo de 30,6 s, o do controle calmo.
+Antes de usar duas redes, tentei três vezes treinar uma só para as 15 provas. A regra pedia, entre outros critérios, que a perda nos 12 desafios não passasse de 1 ponto, com o IC 95% inteiro acima desse limite. Nas duas últimas tentativas, pedia também um tempo médio por voo abaixo de 30,6 s, o do controle calmo. Nesse critério valia a média, e não o intervalo.
 
 **Tabela 5.** Três treinos por tentativa, média ± desvio [IC 95%]. A diferença é para os três treinos da rede 1. A última coluna traz os critérios que bastaram para recusar. Dados: [[D16]](#dados), [[D2]](#dados).
 
 | Tentativa | Os 12 desafios | Diferença (pontos) | Tempo por voo | As 3 provas difíceis | Por que foi recusada |
 |---|---|---|---|---|---|
-| 26 cenários, γ = 0,998 | 98,74% ± 0,21 [98,22; 99,25] | −0,75 [−1,38; −0,12] | 33,0 ± 3,1 s | 87,76% ± 1,55 [83,90; 91,62] | pode perder mais de 1 ponto |
-| 26 cenários, γ = 0,9995 | 97,79% ± 2,00 [92,82; 100,00] | −1,70 [−6,72; +3,32] | 32,9 ± 2,6 s | 88,12% ± 1,15 [85,25; 90,98] | pode perder mais de 1 ponto; passa de 30,6 s |
-| O mesmo, sorteando a ação | 99,29% ± 0,33 [98,48; 100,00] | −0,20 [−0,98; +0,58] | 30,8 ± 1,9 s | 88,91% ± 0,83 [86,86; 90,96] | passa de 30,6 s |
+| 26 cenários, γ = 0,998 | 98,74% ± 0,21 [98,22; 99,25] | −0,75 [−1,38; −0,12] | 33,0 ± 3,1 s [25,4; 40,7] | 87,76% ± 1,55 [83,90; 91,62] | pode perder mais de 1 ponto |
+| 26 cenários, γ = 0,9995 | 97,79% ± 2,00 [92,82; 100,00] | −1,70 [−6,72; +3,32] | 32,9 ± 2,6 s [26,4; 39,3] | 88,12% ± 1,15 [85,25; 90,98] | pode perder mais de 1 ponto; passa de 30,6 s |
+| O mesmo, sorteando a ação | 99,29% ± 0,33 [98,48; 100,00] | −0,20 [−0,98; +0,58] | 30,8 ± 1,9 s [26,2; 35,4] | 88,91% ± 0,83 [86,86; 90,96] | passa de 30,6 s |
 
-As três ganham muito nas provas difíceis e nenhuma passou na regra. A saída foi usar duas redes, cada uma onde é boa. A segunda foi escolhida entre 138 redes guardadas ao longo de seis treinos, em duas rodadas de voos de seleção [[D17]](#dados). No teste, ela supera a rede 1 nas três provas (Tabela 4). Fora delas não serve: nos 12 desafios concluiria 93,82% [93,68; 93,96] [[D14]](#dados). Quem escolhe a rede é o jogo, pelo nome da prova, porque nenhuma das 20 variáveis informa isso.
+As três ganham muito nas provas difíceis e nenhuma passou na regra. No tempo, a recusa vem da média: com só três treinos, os intervalos são largos e incluem os 30,6 s. A saída foi usar duas redes, cada uma onde é boa. A segunda foi escolhida entre 138 redes guardadas ao longo de seis treinos, em duas rodadas de voos de seleção [[D17]](#dados). No teste, ela supera a rede 1 nas três provas (Tabela 4). Fora delas não serve: nos 12 desafios concluiria 93,82% [93,68; 93,96] [[D14]](#dados). Quem escolhe a rede é o jogo, pelo nome da prova, porque nenhuma das 20 variáveis informa isso.
 
 ### 4.5 Conferência no simulador aberto
 
-O simulador publicado foi escrito de novo, sem Numba, só com os três graus de liberdade usados. Em 258 voos de referência, espalhados pelas 15 provas, cada voo termina do mesmo jeito e no mesmo passo que no projeto original [S: [test_simulador.py](../simulador/testes/test_simulador.py)]. Em 10.000 voos novos do Motor falhando, com sementes que nenhuma etapa anterior usou, a rede 2 conclui 83,94% [83,21; 84,65] [[D18]](#dados), compatível com os 84,06% [83,33; 84,76] da Tabela 4.
+O simulador publicado foi escrito de novo, sem Numba, só com os três graus de liberdade usados. Em 258 voos de referência, espalhados pelas 15 provas, cada voo termina do mesmo jeito e no mesmo passo que no projeto original [S: [test_simulador.py](../simulador/testes/test_simulador.py)]. Em 10.000 voos novos do Motor falhando, com sementes que nenhuma etapa anterior usou, a rede 2 conclui 83,94% [83,21; 84,65] [[D18]](#dados), compatível com os 84,06% [83,33; 84,76] da Tabela 4. Para repetir: `python testes/medir_ia.py motor 10000 --original`.
+
+**O jogo publicado não é igual ao teste deste artigo.** Depois dessas medidas, ele mudou para ficar melhor de jogar. A opção `--original` desfaz as mudanças:
+
+- a largada é sorteada numa área maior do mapa;
+- os desafios de alvo só terminam depois do pouso;
+- Caos, Missão 3 alvos e Maratona 10 alvos saíram do menu, e a Missão impossível se chama 5 alvos + pousar.
+
+As redes são as mesmas, sem treino novo, mas os números mudam. Em 2.000 voos por desafio com as regras do jogo, a rede 1 conclui 96,5% [95,6; 97,2] no Tanque no fim, e a rede 2, 80,0% [78,2; 81,7] no Motor falhando [[D19]](#dados). Os valores deste artigo valem só para as condições da Tabela 1. O jogo também roda no [navegador](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/), sem instalar nada.
 
 ## 5. Discussão
 
@@ -245,6 +257,7 @@ O simulador publicado foi escrito de novo, sem Numba, só com os três graus de 
 **Validade externa**
 
 - **É um jogo.** A física é simplificada, o voo é no plano e a leitura do estado é perfeita. Nada aqui permite concluir sobre um foguete real.
+- **Não afirmo robustez a erro de leitura.** Fiz um teste com erro nos sensores, e ele foi um dos critérios da regra nas duas últimas tentativas da Tabela 5. A terceira também falhou nele. Os resultados ficaram fora deste artigo, que trata do jogo, onde a leitura é perfeita.
 - **O adversário não é o estado da arte.** Não comparei com orientação por otimização convexa [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4).
 - **Não houve teste com pessoas.** Os níveis de dificuldade do simulador aberto (Fácil a Extremo) foram atribuídos por mim, e não medidos com jogadores.
 - **O treino não é público.** As redes, o simulador e os dados são; o código de treino, não. A seção 3 descreve o que é preciso para refazê-lo, mas uma repetição exata depende do autor.
@@ -257,9 +270,13 @@ Uma rede de 20 mil parâmetros, treinada em menos de uma hora sem placa de víde
 
 ## Disponibilidade de dados e código
 
-- **Dados:** todos os arquivos citados com D estão em [dados/](dados/). O programa [conferir.py](conferir.py) refaz as contas e confere cada percentual desta página.
-- **Simulador e redes:** [código aberto](../simulador/), licença MIT.
+- **Dados:** todos os arquivos citados com D estão em [dados/](dados/). O programa [conferir.py](conferir.py) refaz as contas e confere cada percentual e cada tempo com intervalo desta página.
+- **Simulador e redes:** [código aberto](../simulador/), licença MIT, também [no navegador](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/).
 - **Código de treino:** repositório privado, disponível sob pedido ao autor.
+
+## Como citar
+
+MARCIANO, F. *Uma rede neural pequena pousa foguetes num jogo: aprendizado por reforço multitarefa contra um controle clássico*. Relatório técnico, 2026. <https://github.com/fernandopmarciano/Portfolio/tree/main/rocket-landing-rl/artigo>
 
 ## Declarações
 
@@ -287,9 +304,10 @@ Uma rede de 20 mil parâmetros, treinada em menos de uma hora sem placa de víde
 | D15 | Quanto da freada possível cada piloto usa | [novos_freada.csv](dados/novos_freada.csv) |
 | D16 | As três tentativas de rede única, três treinos cada | [regra_5_7_nova_12.json](dados/regra_5_7_nova_12.json), [regra_5_7_nova_provas.json](dados/regra_5_7_nova_provas.json), [regra_5_8_nova_12.json](dados/regra_5_8_nova_12.json), [regra_5_8_nova_provas.json](dados/regra_5_8_nova_provas.json), [regra_5_9_nova_12.json](dados/regra_5_9_nova_12.json), [regra_5_9_nova_provas.json](dados/regra_5_9_nova_provas.json) |
 | D17 | A escolha da segunda rede entre 138 | [regra_5_10_rodada_1.csv](dados/regra_5_10_rodada_1.csv), [regra_5_10_rodada_2.json](dados/regra_5_10_rodada_2.json) |
-| D18 | A segunda rede no simulador aberto, 10.000 voos novos no Motor falhando | [simulador_aberto.json](dados/simulador_aberto.json) |
+| D18 | A segunda rede no simulador aberto, com as largadas originais, 10.000 voos novos no Motor falhando | [simulador_aberto.json](dados/simulador_aberto.json) |
+| D19 | As duas redes no jogo publicado, com as largadas do jogo, 2.000 voos por desafio | [simulador_jogo.json](dados/simulador_jogo.json) |
 
-Nos arquivos, `n` são os voos, `sucesso` é o percentual concluído, `ic95` é o intervalo de Wilson e `falhas` conta os motivos de falha. A pasta [dados/](dados/) traz a cópia dos arquivos do projeto, sem alteração.
+Nos arquivos, `n` são os voos, `sucesso` é o percentual concluído, `ic95` é o intervalo de Wilson e `falhas` conta os motivos de falha. A pasta [dados/](dados/) traz a cópia dos arquivos do projeto, sem alteração. D18 e D19 vêm do simulador aberto.
 
 ## Referências
 
