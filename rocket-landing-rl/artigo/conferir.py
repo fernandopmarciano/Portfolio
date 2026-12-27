@@ -5,10 +5,12 @@
 Só usa a biblioteca padrão. Um percentual passa se algum voo contado em dados/ o produz: uma prova,
 a soma de várias provas do mesmo piloto, ou a média de três treinos. As diferenças em pontos são
 refeitas pelo método de Newcombe (entre pilotos) ou de Welch (entre três treinos e três). Os tempos são a
-média das provas: com IC 95% dos voos concluídos ou, entre três treinos, com desvio e IC t. Aceita uma
+média das provas: com IC 95% dos voos concluídos ou, entre três treinos, com desvio e IC t. Também
+reprova percentual sem erro. Confere o artigo e as páginas do projeto e do simulador. Aceita uma
 unidade de diferença na última casa, porque os arquivos já guardam valores arredondados.
 """
 
+import csv
 import itertools
 import json
 import math
@@ -16,7 +18,13 @@ import re
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
-T95 = {2: 4.302653, 3: 3.182446, 4: 2.776445}  # t de Student, por graus de liberdade
+T95 = {
+    2: 4.302653,
+    3: 3.182446,
+    4: 2.776445,
+    5: 2.570582,
+    9: 2.262157,
+}  # t de Student, por graus de liberdade
 JULHO = ("classico", "chegada", "rasante", "alvo", "missao3")  # o que os modelos antigos treinaram
 
 
@@ -32,8 +40,7 @@ def texto(v, casas, sinal=""):
     return s if s.strip("+-0.") else s.lstrip("+-")
 
 
-def percentual(acertos, n):
-    casas = 2 if n >= 5000 else 1
+def percentual(acertos, n, casas=2):
     return "{}% [{}; {}]".format(*(texto(v, casas) for v in wilson(acertos, n)))
 
 
@@ -87,19 +94,58 @@ def tempo(piloto):
     return f"{texto(m, 2)} s [{texto(m - raio, 2)}; {texto(m + raio, 2)}]"
 
 
-def tempo_dos_treinos(trio):
+def tempo_dos_treinos(trio, casas=1):
     m, dp = media_dp([sum(r["segundos"] for r in p.values()) / len(p) for p in trio])
     raio = T95[2] * dp / math.sqrt(3)
-    return f"{texto(m, 1)} ± {texto(dp, 1)} s [{texto(m - raio, 1)}; {texto(m + raio, 1)}]"
+    return f"{texto(m, casas)} ± {texto(dp, casas)} s [{texto(m - raio, casas)}; {texto(m + raio, casas)}]"
+
+
+def repeticoes(valores, casas):
+    """Média ± desvio [IC t] de uma medida repetida."""
+    m, dp = media_dp(valores)
+    raio = T95[len(valores) - 1] * dp / math.sqrt(len(valores))
+    return f"{texto(m, casas)} ± {texto(dp, casas)} [{texto(m - raio, casas)}; {texto(m + raio, casas)}]"
+
+
+def resultados(arquivo):
+    return json.loads(arquivo.read_text(encoding="utf-8")).get("resultados", {})
+
+
+def outras():
+    """Minutos de treino, velocidade do simulador e combustível gasto."""
+    with open(AQUI / "dados" / "tempos_treino.csv", encoding="utf-8") as f:
+        grupos = {}
+        for linha in csv.DictReader(f):
+            grupos.setdefault(linha["grupo"], []).append(float(linha["minutos"]))
+    prontos = {repeticoes(v, 1) for v in grupos.values()}
+    medidas = json.loads((AQUI / "dados" / "velocidade.json").read_text(encoding="utf-8"))[
+        "medidas"
+    ]
+    for m in medidas.values():
+        for escala, casas in ((1, 1), (1e3, 2), (1e6, 2)):
+            prontos.add(repeticoes([v / escala for v in m["valores"]], casas))
+    for arquivo in (AQUI / "dados").glob("*.json"):
+        for r in (
+            r for p in resultados(arquivo).values() for r in p.values() if r.get("tanque_pct")
+        ):
+            m, dp = r["tanque_pct"], r["tanque_pct_dp"]
+            raio = 1.96 * dp / math.sqrt(r["n"] * r["sucesso"] / 100)
+            prontos.add(
+                f"{texto(m, 2)}% ± {texto(dp, 2)} [{texto(m - raio, 2)}; {texto(m + raio, 2)}]"
+            )
+    return prontos
 
 
 def tempos():
     prontos = set()
     for arquivo in (AQUI / "dados").glob("*.json"):
-        pilotos = list(json.loads(arquivo.read_text(encoding="utf-8"))["resultados"].values())
+        pilotos = list(resultados(arquivo).values())
         if len(pilotos) == 3 and all(r.get("segundos") for p in pilotos for r in p.values()):
-            prontos.add(tempo_dos_treinos(pilotos))
+            prontos |= {tempo_dos_treinos(pilotos, casas) for casas in (1, 2)}
         prontos |= {tempo(p) for p in pilotos if all(r.get("segundos_dp") for r in p.values())}
+        for r in (r for p in pilotos for r in p.values() if r.get("segundos_ic95")):
+            m, (baixo, alto) = r["segundos"], r["segundos_ic95"]
+            prontos.add(f"{texto(m, 2)} s [{texto(baixo, 2)}; {texto(alto, 2)}]")
     return prontos
 
 
@@ -107,7 +153,7 @@ def ler():
     """{arquivo: [{prova: (acertos, voos)} de cada piloto]}, e as linhas cruas."""
     modelos, crus = {}, []
     for arquivo in sorted((AQUI / "dados").glob("*.json")):
-        pilotos = list(json.loads(arquivo.read_text(encoding="utf-8"))["resultados"].values())
+        pilotos = list(resultados(arquivo).values())
         modelos[arquivo.name] = [
             {k: (round(r["sucesso"] * r["n"] / 100), r["n"]) for k, r in p.items()} for p in pilotos
         ]
@@ -123,18 +169,26 @@ def sustentados():
         for chave in ("derrotas", "empates"):
             if all(chave in r for r in m.values()):
                 linhas.add(soma([(r[chave], r["n"]) for r in m.values()]))
+        for r in m.values():  # os motivos de falha e as largadas que ninguém venceu
+            linhas |= {(k, r["n"]) for k in (r.get("falhas") or {}).values()}
+            linhas.add((r.get("sem_solucao") or 0, r["n"]))
     for prefixo in ("julho_", "tanque_parado_julho_"):  # o melhor modelo antigo em cada prova
         antigos = [ms[0] for nome, ms in modelos.items() if nome.startswith(prefixo)]
         melhor = {k: max((m[k] for m in antigos), key=lambda r: r[0] / r[1]) for k in antigos[0]}
         linhas |= {*melhor.values(), soma(melhor.values())}
         linhas.add(soma([melhor[k] for k in JULHO if k in melhor]))
     linhas |= {soma([m[k] for k in JULHO]) for m in todos if all(k in m for k in JULHO)}
-    prontos = {percentual(*r) for r in linhas}
+    prontos = {percentual(*r, casas) for r in linhas for casas in (1, 2)}
 
     trios = [lista for lista in modelos.values() if len(lista) == 3]
     for trio in trios:
         for provas in [*([k] for k in trio[0]), list(trio[0])]:
             prontos.add(dos_treinos([soma([m[k] for k in provas]) for m in trio]))
+    for arquivo in (AQUI / "dados").glob("duelo_treinos_*.json"):
+        pilotos = list(resultados(arquivo).values())
+        for chave in ("derrotas", "empates"):
+            contas = [soma([(r[chave], r["n"]) for r in p.values()]) for p in pilotos]
+            prontos.add(dos_treinos(contas))
     tres = [[soma(m.values()) for m in trio] for trio in trios]
     prontos |= {welch(a, b) for a, b in itertools.permutations(tres, 2) if a != b}
     for a, b in itertools.permutations(todos, 2):
@@ -145,11 +199,25 @@ def sustentados():
 
 
 N = r"[+-]?\d+\.\d+"
-CITADO = re.compile(rf"{N}%?(?: ± {N})?(?: s)? \[{N}; {N}\]")
+UNIDADE = r"(?: (?:s|minutos|minutes|mil|thousand|milhões|million))?"
+CITADO = re.compile(rf"{N}%?(?: ± {N})?{UNIDADE} \[{N}; {N}\]")
+
+
+# Não são medidas: o nome do intervalo, constantes do jogo e do treino, e uma regra de cálculo
+CONSTANTES = re.compile(
+    r"IC 95%|95% (?:CI|interval|confidence)|(?:intervalos?|confiança) de 95%|Wilson's 95%"
+    r"|40% (?:a|to) 100%|(?:primeiros|first) 30%|(?:empatam em|tie at) 100%"
+)
+
+
+def corrido(pagina):
+    """O texto da página sem marcas que atrapalham a leitura dos números."""
+    t = pagina.read_text(encoding="utf-8").replace("−", "-").replace("\u00a0", " ")
+    return t.replace("**", "").replace("<br>", " ")
 
 
 def citados(pagina):
-    t = pagina.read_text(encoding="utf-8").replace("−", "-")
+    t = corrido(pagina)
     if ".en." in pagina.name:
         t = re.sub(r"(\[[+-]?[\d.]+), ", r"\1; ", t)
     else:
@@ -157,8 +225,15 @@ def citados(pagina):
     return CITADO.findall(t)
 
 
+def sem_erro(pagina):
+    """Percentuais escritos sem intervalo."""
+    t = CONSTANTES.sub("", re.sub(r"\]\([^)]*\)|<http[^>]*>", "]", corrido(pagina)))
+    return re.findall(r".{0,45}\d%(?!(?: ± [\d.,]+)? \[).{0,25}", t)
+
+
 def partes(citado):
     """O formato (sem os algarismos) e os números, em unidades da última casa."""
+    citado = re.sub(rf"(?<=\d){UNIDADE} \[", " [", citado)
     numeros = [round(float(v) * 10 ** len(v.partition(".")[2])) for v in re.findall(N, citado)]
     return re.sub(rf"{N}", lambda v: str(len(v[0].partition(".")[2])), citado), numeros
 
@@ -170,14 +245,18 @@ def tem_dado(citado, prontos):
 
 
 if __name__ == "__main__":
-    prontos = {(forma, tuple(v)) for forma, v in map(partes, sustentados() | tempos())}
+    prontos = {(forma, tuple(v)) for forma, v in map(partes, sustentados() | tempos() | outras())}
     ruins = 0
-    for pagina in (AQUI / "README.md", AQUI / "README.en.md"):
-        achados = citados(pagina)
-        fora = [c for c in achados if not tem_dado(c, prontos)]
-        ruins += len(fora)
-        print(
-            f"{pagina.name}: {len(achados)} números com erro, {len(fora)} sem dado que os sustente"
-        )
-        print(*(f"   {c}" for c in fora), sep="\n", end="\n" if fora else "")
+    for pasta in (AQUI, AQUI.parent, AQUI.parent / "simulador"):
+        for pagina in (pasta / "README.md", pasta / "README.en.md"):
+            achados, nus = citados(pagina), sem_erro(pagina)
+            fora = [c for c in achados if not tem_dado(c, prontos)]
+            ruins += len(fora) + len(nus)
+            nome = pagina.relative_to(AQUI.parent).as_posix()
+            print(
+                f"{nome}: {len(achados)} medidas com erro, {len(fora)} sem dado que as sustente",
+                end="",
+            )
+            print(f", {len(nus)} percentuais sem erro")
+            print(*(f"   {c}" for c in fora + nus), sep="\n", end="\n" if fora + nus else "")
     raise SystemExit(1 if ruins else 0)

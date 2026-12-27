@@ -1,0 +1,777 @@
+{
+ "motor": "rapido",
+ "regras": "atuais",
+ "voos": 10000,
+ "semente": 2000000,
+ "resultados": {
+  "logs/controle_rapido_1.json": {
+   "classico": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 10.05,
+    "segundos_dp": 1.78,
+    "toque_m_s": 2.11,
+    "toque_m_s_dp": 0.12,
+    "lado_m_s": 0.57,
+    "lado_m_s_dp": 0.45,
+    "tanque_pct": 4.83,
+    "tanque_pct_dp": 0.65,
+    "ignicoes": 1.51,
+    "ignicoes_dp": 0.78,
+    "falhas": {},
+    "sem_solucao": 0
+   },
+   "chegada": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 12.26,
+    "segundos_dp": 1.26,
+    "toque_m_s": 2.11,
+    "toque_m_s_dp": 0.07,
+    "lado_m_s": 1.31,
+    "lado_m_s_dp": 0.92,
+    "tanque_pct": 5.45,
+    "tanque_pct_dp": 0.48,
+    "ignicoes": 4.82,
+    "ignicoes_dp": 4.08,
+    "falhas": {},
+    "sem_solucao": 0
+   },
+   "rasante": {
+    "n": 10000,
+    "sucesso": 99.84,
+    "ic95": [
+     99.74,
+     99.9
+    ],
+    "segundos": 10.12,
+    "segundos_dp": 1.38,
+    "toque_m_s": 2.09,
+    "toque_m_s_dp": 0.19,
+    "lado_m_s": 2.73,
+    "lado_m_s_dp": 0.68,
+    "tanque_pct": 4.18,
+    "tanque_pct_dp": 0.55,
+    "ignicoes": 12.23,
+    "ignicoes_dp": 4.77,
+    "falhas": {
+     "crash:hard_impact": 2,
+     "crash:tilted": 13,
+     "crash:spinning": 1
+    },
+    "sem_solucao": 0
+   },
+   "tempestade": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 12.28,
+    "segundos_dp": 1.24,
+    "toque_m_s": 2.11,
+    "toque_m_s_dp": 0.07,
+    "lado_m_s": 1.27,
+    "lado_m_s_dp": 0.88,
+    "tanque_pct": 5.38,
+    "tanque_pct_dp": 0.46,
+    "ignicoes": 5.19,
+    "ignicoes_dp": 4.38,
+    "falhas": {},
+    "sem_solucao": 0
+   },
+   "cambalhota": {
+    "n": 10000,
+    "sucesso": 97.86,
+    "ic95": [
+     97.56,
+     98.13
+    ],
+    "segundos": 16.12,
+    "segundos_dp": 1.8,
+    "toque_m_s": 2.1,
+    "toque_m_s_dp": 0.1,
+    "lado_m_s": 0.86,
+    "lado_m_s_dp": 0.87,
+    "tanque_pct": 7.14,
+    "tanque_pct_dp": 0.76,
+    "ignicoes": 3.01,
+    "ignicoes_dp": 2.96,
+    "falhas": {
+     "crash:water": 96,
+     "crash:danger_zone": 47,
+     "crash:hard_impact": 71
+    },
+    "sem_solucao": null
+   },
+   "deriva": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 12.44,
+    "segundos_dp": 1.66,
+    "toque_m_s": 2.11,
+    "toque_m_s_dp": 0.08,
+    "lado_m_s": 1.41,
+    "lado_m_s_dp": 0.97,
+    "tanque_pct": 5.52,
+    "tanque_pct_dp": 0.68,
+    "ignicoes": 5.01,
+    "ignicoes_dp": 4.01,
+    "falhas": {},
+    "sem_solucao": 0
+   },
+   "tanque": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 9.26,
+    "segundos_dp": 1.01,
+    "toque_m_s": 2.63,
+    "toque_m_s_dp": 1.01,
+    "lado_m_s": 1.05,
+    "lado_m_s_dp": 0.98,
+    "tanque_pct": 9.0,
+    "tanque_pct_dp": 1.18,
+    "ignicoes": 19.01,
+    "ignicoes_dp": 1.76,
+    "falhas": {},
+    "sem_solucao": 0
+   },
+   "alvo": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 7.13,
+    "segundos_dp": 1.98,
+    "toque_m_s": 16.74,
+    "toque_m_s_dp": 7.9,
+    "lado_m_s": 12.37,
+    "lado_m_s_dp": 8.25,
+    "tanque_pct": 3.81,
+    "tanque_pct_dp": 0.99,
+    "ignicoes": 2.71,
+    "ignicoes_dp": 1.64,
+    "falhas": {},
+    "sem_solucao": null
+   },
+   "missao3": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 38.17,
+    "segundos_dp": 5.96,
+    "toque_m_s": 2.09,
+    "toque_m_s_dp": 0.12,
+    "lado_m_s": 1.49,
+    "lado_m_s_dp": 1.07,
+    "tanque_pct": 15.93,
+    "tanque_pct_dp": 2.39,
+    "ignicoes": 11.04,
+    "ignicoes_dp": 6.37,
+    "falhas": {},
+    "sem_solucao": null
+   },
+   "maratona": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 89.46,
+    "segundos_dp": 9.18,
+    "toque_m_s": 2.12,
+    "toque_m_s_dp": 0.29,
+    "lado_m_s": 1.96,
+    "lado_m_s_dp": 0.99,
+    "tanque_pct": 35.37,
+    "tanque_pct_dp": 3.17,
+    "ignicoes": 24.41,
+    "ignicoes_dp": 9.3,
+    "falhas": {},
+    "sem_solucao": null
+   },
+   "impossivel": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 53.26,
+    "segundos_dp": 7.55,
+    "toque_m_s": 2.06,
+    "toque_m_s_dp": 0.18,
+    "lado_m_s": 1.73,
+    "lado_m_s_dp": 1.05,
+    "tanque_pct": 22.0,
+    "tanque_pct_dp": 2.9,
+    "ignicoes": 16.8,
+    "ignicoes_dp": 8.83,
+    "falhas": {},
+    "sem_solucao": null
+   },
+   "caos": {
+    "n": 10000,
+    "sucesso": 98.39,
+    "ic95": [
+     98.12,
+     98.62
+    ],
+    "segundos": 17.29,
+    "segundos_dp": 4.64,
+    "toque_m_s": 2.11,
+    "toque_m_s_dp": 0.22,
+    "lado_m_s": 1.89,
+    "lado_m_s_dp": 1.08,
+    "tanque_pct": 7.86,
+    "tanque_pct_dp": 1.94,
+    "ignicoes": 11.08,
+    "ignicoes_dp": 10.15,
+    "falhas": {
+     "crash:water": 67,
+     "crash:danger_zone": 8,
+     "crash:hard_impact": 19,
+     "out_of_bounds": 67
+    },
+    "sem_solucao": null
+   }
+  },
+  "logs/controle_rapido_2.json": {
+   "classico": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 9.51,
+    "segundos_dp": 1.69,
+    "toque_m_s": 1.76,
+    "toque_m_s_dp": 0.22,
+    "lado_m_s": 0.31,
+    "lado_m_s_dp": 0.46,
+    "tanque_pct": 4.63,
+    "tanque_pct_dp": 0.62,
+    "ignicoes": 2.02,
+    "ignicoes_dp": 1.12,
+    "falhas": {},
+    "sem_solucao": 0
+   },
+   "chegada": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 11.79,
+    "segundos_dp": 1.2,
+    "toque_m_s": 1.74,
+    "toque_m_s_dp": 0.19,
+    "lado_m_s": 1.18,
+    "lado_m_s_dp": 0.94,
+    "tanque_pct": 5.29,
+    "tanque_pct_dp": 0.46,
+    "ignicoes": 4.76,
+    "ignicoes_dp": 3.81,
+    "falhas": {},
+    "sem_solucao": 0
+   },
+   "rasante": {
+    "n": 10000,
+    "sucesso": 99.98,
+    "ic95": [
+     99.93,
+     99.99
+    ],
+    "segundos": 10.25,
+    "segundos_dp": 2.01,
+    "toque_m_s": 1.8,
+    "toque_m_s_dp": 0.29,
+    "lado_m_s": 3.07,
+    "lado_m_s_dp": 0.58,
+    "tanque_pct": 4.23,
+    "tanque_pct_dp": 0.8,
+    "ignicoes": 18.4,
+    "ignicoes_dp": 7.05,
+    "falhas": {
+     "crash:hard_impact": 2
+    },
+    "sem_solucao": 0
+   },
+   "tempestade": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 11.83,
+    "segundos_dp": 1.22,
+    "toque_m_s": 1.74,
+    "toque_m_s_dp": 0.19,
+    "lado_m_s": 1.13,
+    "lado_m_s_dp": 0.9,
+    "tanque_pct": 5.23,
+    "tanque_pct_dp": 0.46,
+    "ignicoes": 5.21,
+    "ignicoes_dp": 4.09,
+    "falhas": {},
+    "sem_solucao": 0
+   },
+   "cambalhota": {
+    "n": 10000,
+    "sucesso": 98.73,
+    "ic95": [
+     98.49,
+     98.93
+    ],
+    "segundos": 15.58,
+    "segundos_dp": 2.26,
+    "toque_m_s": 1.75,
+    "toque_m_s_dp": 0.21,
+    "lado_m_s": 0.68,
+    "lado_m_s_dp": 1.03,
+    "tanque_pct": 6.91,
+    "tanque_pct_dp": 0.94,
+    "ignicoes": 3.88,
+    "ignicoes_dp": 4.2,
+    "falhas": {
+     "crash:water": 84,
+     "crash:danger_zone": 12,
+     "crash:hard_impact": 31
+    },
+    "sem_solucao": null
+   },
+   "deriva": {
+    "n": 10000,
+    "sucesso": 99.98,
+    "ic95": [
+     99.93,
+     99.99
+    ],
+    "segundos": 11.9,
+    "segundos_dp": 1.42,
+    "toque_m_s": 1.74,
+    "toque_m_s_dp": 0.2,
+    "lado_m_s": 1.35,
+    "lado_m_s_dp": 1.02,
+    "tanque_pct": 5.33,
+    "tanque_pct_dp": 0.58,
+    "ignicoes": 4.66,
+    "ignicoes_dp": 3.64,
+    "falhas": {
+     "crash:hard_impact": 2
+    },
+    "sem_solucao": 0
+   },
+   "tanque": {
+    "n": 10000,
+    "sucesso": 99.85,
+    "ic95": [
+     99.75,
+     99.91
+    ],
+    "segundos": 8.72,
+    "segundos_dp": 1.16,
+    "toque_m_s": 2.88,
+    "toque_m_s_dp": 0.87,
+    "lado_m_s": 1.82,
+    "lado_m_s_dp": 1.12,
+    "tanque_pct": 8.43,
+    "tanque_pct_dp": 1.21,
+    "ignicoes": 14.06,
+    "ignicoes_dp": 1.76,
+    "falhas": {
+     "crash:hard_impact": 15
+    },
+    "sem_solucao": 0
+   },
+   "alvo": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 7.06,
+    "segundos_dp": 1.96,
+    "toque_m_s": 14.5,
+    "toque_m_s_dp": 9.42,
+    "lado_m_s": 15.05,
+    "lado_m_s_dp": 9.77,
+    "tanque_pct": 3.68,
+    "tanque_pct_dp": 1.02,
+    "ignicoes": 1.89,
+    "ignicoes_dp": 0.95,
+    "falhas": {},
+    "sem_solucao": null
+   },
+   "missao3": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 38.69,
+    "segundos_dp": 6.39,
+    "toque_m_s": 1.79,
+    "toque_m_s_dp": 0.25,
+    "lado_m_s": 1.76,
+    "lado_m_s_dp": 1.32,
+    "tanque_pct": 16.51,
+    "tanque_pct_dp": 2.64,
+    "ignicoes": 11.55,
+    "ignicoes_dp": 7.72,
+    "falhas": {},
+    "sem_solucao": null
+   },
+   "maratona": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 91.48,
+    "segundos_dp": 9.58,
+    "toque_m_s": 1.92,
+    "toque_m_s_dp": 0.33,
+    "lado_m_s": 2.54,
+    "lado_m_s_dp": 0.98,
+    "tanque_pct": 37.07,
+    "tanque_pct_dp": 3.44,
+    "ignicoes": 24.83,
+    "ignicoes_dp": 11.17,
+    "falhas": {},
+    "sem_solucao": null
+   },
+   "impossivel": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 54.21,
+    "segundos_dp": 8.04,
+    "toque_m_s": 1.86,
+    "toque_m_s_dp": 0.3,
+    "lado_m_s": 2.05,
+    "lado_m_s_dp": 1.19,
+    "tanque_pct": 23.0,
+    "tanque_pct_dp": 3.19,
+    "ignicoes": 18.2,
+    "ignicoes_dp": 11.52,
+    "falhas": {},
+    "sem_solucao": null
+   },
+   "caos": {
+    "n": 10000,
+    "sucesso": 98.81,
+    "ic95": [
+     98.58,
+     99.0
+    ],
+    "segundos": 16.69,
+    "segundos_dp": 4.57,
+    "toque_m_s": 1.84,
+    "toque_m_s_dp": 0.28,
+    "lado_m_s": 2.1,
+    "lado_m_s_dp": 1.3,
+    "tanque_pct": 7.61,
+    "tanque_pct_dp": 1.87,
+    "ignicoes": 13.11,
+    "ignicoes_dp": 12.63,
+    "falhas": {
+     "crash:water": 60,
+     "crash:danger_zone": 5,
+     "crash:hard_impact": 15,
+     "out_of_bounds": 39
+    },
+    "sem_solucao": null
+   }
+  },
+  "logs/controle_rapido_3.json": {
+   "classico": {
+    "n": 10000,
+    "sucesso": 99.99,
+    "ic95": [
+     99.94,
+     100.0
+    ],
+    "segundos": 10.06,
+    "segundos_dp": 1.72,
+    "toque_m_s": 1.74,
+    "toque_m_s_dp": 0.12,
+    "lado_m_s": 0.43,
+    "lado_m_s_dp": 0.38,
+    "tanque_pct": 4.86,
+    "tanque_pct_dp": 0.63,
+    "ignicoes": 1.57,
+    "ignicoes_dp": 0.85,
+    "falhas": {
+     "crash:hard_impact": 1
+    },
+    "sem_solucao": 0
+   },
+   "chegada": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 12.38,
+    "segundos_dp": 1.46,
+    "toque_m_s": 1.74,
+    "toque_m_s_dp": 0.07,
+    "lado_m_s": 1.33,
+    "lado_m_s_dp": 1.05,
+    "tanque_pct": 5.52,
+    "tanque_pct_dp": 0.58,
+    "ignicoes": 4.88,
+    "ignicoes_dp": 3.41,
+    "falhas": {},
+    "sem_solucao": 0
+   },
+   "rasante": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 9.71,
+    "segundos_dp": 1.53,
+    "toque_m_s": 1.72,
+    "toque_m_s_dp": 0.07,
+    "lado_m_s": 2.99,
+    "lado_m_s_dp": 0.45,
+    "tanque_pct": 4.04,
+    "tanque_pct_dp": 0.62,
+    "ignicoes": 11.62,
+    "ignicoes_dp": 4.3,
+    "falhas": {},
+    "sem_solucao": 0
+   },
+   "tempestade": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 12.37,
+    "segundos_dp": 1.42,
+    "toque_m_s": 1.73,
+    "toque_m_s_dp": 0.07,
+    "lado_m_s": 1.28,
+    "lado_m_s_dp": 1.02,
+    "tanque_pct": 5.44,
+    "tanque_pct_dp": 0.55,
+    "ignicoes": 5.08,
+    "ignicoes_dp": 3.52,
+    "falhas": {},
+    "sem_solucao": 0
+   },
+   "cambalhota": {
+    "n": 10000,
+    "sucesso": 98.21,
+    "ic95": [
+     97.93,
+     98.45
+    ],
+    "segundos": 16.0,
+    "segundos_dp": 1.79,
+    "toque_m_s": 1.74,
+    "toque_m_s_dp": 0.09,
+    "lado_m_s": 0.82,
+    "lado_m_s_dp": 0.98,
+    "tanque_pct": 7.19,
+    "tanque_pct_dp": 0.77,
+    "ignicoes": 3.26,
+    "ignicoes_dp": 2.91,
+    "falhas": {
+     "crash:water": 112,
+     "crash:danger_zone": 20,
+     "crash:hard_impact": 47
+    },
+    "sem_solucao": null
+   },
+   "deriva": {
+    "n": 10000,
+    "sucesso": 99.99,
+    "ic95": [
+     99.94,
+     100.0
+    ],
+    "segundos": 12.55,
+    "segundos_dp": 1.85,
+    "toque_m_s": 1.73,
+    "toque_m_s_dp": 0.07,
+    "lado_m_s": 1.38,
+    "lado_m_s_dp": 1.08,
+    "tanque_pct": 5.58,
+    "tanque_pct_dp": 0.76,
+    "ignicoes": 4.96,
+    "ignicoes_dp": 3.7,
+    "falhas": {
+     "crash:hard_impact": 1
+    },
+    "sem_solucao": 0
+   },
+   "tanque": {
+    "n": 10000,
+    "sucesso": 99.93,
+    "ic95": [
+     99.86,
+     99.97
+    ],
+    "segundos": 9.32,
+    "segundos_dp": 0.96,
+    "toque_m_s": 2.76,
+    "toque_m_s_dp": 0.96,
+    "lado_m_s": 0.92,
+    "lado_m_s_dp": 0.94,
+    "tanque_pct": 9.03,
+    "tanque_pct_dp": 1.15,
+    "ignicoes": 20.1,
+    "ignicoes_dp": 1.69,
+    "falhas": {
+     "crash:hard_impact": 7
+    },
+    "sem_solucao": 0
+   },
+   "alvo": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 7.17,
+    "segundos_dp": 1.99,
+    "toque_m_s": 16.39,
+    "toque_m_s_dp": 8.61,
+    "lado_m_s": 10.97,
+    "lado_m_s_dp": 7.94,
+    "tanque_pct": 3.75,
+    "tanque_pct_dp": 0.96,
+    "ignicoes": 3.26,
+    "ignicoes_dp": 2.15,
+    "falhas": {},
+    "sem_solucao": null
+   },
+   "missao3": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 38.02,
+    "segundos_dp": 6.01,
+    "toque_m_s": 1.73,
+    "toque_m_s_dp": 0.08,
+    "lado_m_s": 1.57,
+    "lado_m_s_dp": 1.22,
+    "tanque_pct": 15.71,
+    "tanque_pct_dp": 2.39,
+    "ignicoes": 10.92,
+    "ignicoes_dp": 5.75,
+    "falhas": {},
+    "sem_solucao": null
+   },
+   "maratona": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 90.0,
+    "segundos_dp": 9.22,
+    "toque_m_s": 1.82,
+    "toque_m_s_dp": 0.28,
+    "lado_m_s": 2.35,
+    "lado_m_s_dp": 1.05,
+    "tanque_pct": 35.17,
+    "tanque_pct_dp": 3.15,
+    "ignicoes": 26.4,
+    "ignicoes_dp": 9.55,
+    "falhas": {},
+    "sem_solucao": null
+   },
+   "impossivel": {
+    "n": 10000,
+    "sucesso": 100.0,
+    "ic95": [
+     99.96,
+     100.0
+    ],
+    "segundos": 53.28,
+    "segundos_dp": 7.61,
+    "toque_m_s": 1.73,
+    "toque_m_s_dp": 0.18,
+    "lado_m_s": 1.86,
+    "lado_m_s_dp": 1.16,
+    "tanque_pct": 21.78,
+    "tanque_pct_dp": 2.89,
+    "ignicoes": 17.35,
+    "ignicoes_dp": 8.92,
+    "falhas": {},
+    "sem_solucao": null
+   },
+   "caos": {
+    "n": 10000,
+    "sucesso": 98.67,
+    "ic95": [
+     98.43,
+     98.88
+    ],
+    "segundos": 17.11,
+    "segundos_dp": 4.57,
+    "toque_m_s": 1.78,
+    "toque_m_s_dp": 0.21,
+    "lado_m_s": 2.09,
+    "lado_m_s_dp": 1.23,
+    "tanque_pct": 7.81,
+    "tanque_pct_dp": 1.87,
+    "ignicoes": 11.26,
+    "ignicoes_dp": 10.34,
+    "falhas": {
+     "crash:water": 58,
+     "crash:danger_zone": 14,
+     "crash:hard_impact": 17,
+     "out_of_bounds": 44
+    },
+    "sem_solucao": null
+   }
+  }
+ }
+}
