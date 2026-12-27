@@ -36,7 +36,7 @@ ATLAS has a cylindrical shape, which makes it convenient to use cylindrical coor
 
 ```math
 \eta = -\ln\left[\tan\left(\frac{\theta}{2}\right)\right]
-\tag{3.1}
+\qquad\text{(3.1)}
 ```
 
 <a id="fig-3-2"></a>

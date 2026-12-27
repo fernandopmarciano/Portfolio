@@ -117,7 +117,7 @@ To normalise the input data and prepare them for use in the models described in 
 
 ```math
 r'_i = \frac{r_i}{\sum_{j=1}^{N} r_j} \quad \forall i = 1, 2, \dots, N
-\tag{5.1}
+\qquad\text{(5.1)}
 ```
 
 The input data are then ready to be used in the neural models.
@@ -144,14 +144,14 @@ The approach chosen to explore the data, already normalised and with the 9 dimen
 
 ```math
 n_x n_y = 5\sqrt{n_d}
-\tag{5.2}
+\qquad\text{(5.2)}
 ```
 
 In this equation, $`n_x`$ and $`n_y`$ represent the size (*grid*) of this map in two dimensions, that is, the number of neurons in $`X`$ and $`Y`$, while $`n_d`$ represents the number of input data samples. The proportion between $`n_x`$ and $`n_y`$ is described by the difference between how much the second PCA component explains the variance and how much the first PCA component explains the variance. Since the proportion of these values is 1 to 2, we have the following final equation.
 
 ```math
 \left( \frac{2}{3} n_x , \frac{1}{3} n_y \right) = 5\sqrt{n_d}
-\tag{5.3}
+\qquad\text{(5.3)}
 ```
 
 Since the input data are composed of 189,344 samples, applying this number to equation 5.3 implies:
@@ -161,7 +161,7 @@ Since the input data are composed of 189,344 samples, applying this number to eq
 n_x &= 33 \text{ neurons} \\
 n_y &= 66 \text{ neurons}
 \end{aligned}
-\tag{5.4–5.5}
+\qquad\text{(5.4–5.5)}
 ```
 
 The SOM map was therefore configured with a size of $`(33\times66)`$. The $`\sigma`$, which is a parameter of the SOM map, was varied between 0 and 1 in order to assess its influence on the result of the model. The *learning rate* was also varied for the same assessment. An exponential decay method for this parameter was also assessed, in order to escape local minima and, at the end of the training, to allow a minimum adjustment in the model. [Figure 5.2](#fig-5-2) shows the decay of this parameter over the iterations.
@@ -224,28 +224,28 @@ After the 9 components are extracted, the same weights used in the PCA model for
 
 ```math
 \text{cov}(\text{PC}_i, \text{PC}_j) = 0, \quad \text{for } i \neq j
-\tag{6.1}
+\qquad\text{(6.1)}
 ```
 
 The Pearson correlation between components $`X`$ and $`Y`$ is defined as:
 
 ```math
 \rho(X, Y) = \frac{\text{cov}(X, Y)}{\sigma_X \sigma_Y}
-\tag{6.2}
+\qquad\text{(6.2)}
 ```
 
 Since the covariance between different principal components is zero:
 
 ```math
 \text{cov}(\text{PC}_i, \text{PC}_j) = 0, \quad \text{for } i \neq j
-\tag{6.3}
+\qquad\text{(6.3)}
 ```
 
 It follows that the correlation between the principal components will also be:
 
 ```math
 \rho(\text{PC}_i, \text{PC}_j) = 1, \quad \text{for } i = j
-\tag{6.4}
+\qquad\text{(6.4)}
 ```
 
 [Figure 6.5](#fig-6-5) accordingly shows the heat map of the Pearson Correlation between the eigenvectors of the 9 components.
@@ -394,7 +394,7 @@ To ensure that K-Means is classifying as signal the data with class representati
 
 ```math
 \text{Acc}(P, Q) = \sum_{i} \min(P_i, Q_i)
-\tag{6.5}
+\qquad\text{(6.5)}
 ```
 
 If the accuracy is greater than 50%, the classification is correct; otherwise, the label is inverted.

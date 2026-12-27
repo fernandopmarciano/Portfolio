@@ -83,7 +83,7 @@ The collisions that occur inside the detectors are a rich source of information;
 
 ```math
 p^\mu = \begin{pmatrix} E/c \\ \vec{p} \end{pmatrix},
-\tag{2.1}
+\qquad\text{(2.1)}
 ```
 
 where:

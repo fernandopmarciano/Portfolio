@@ -16,7 +16,7 @@ Dissertação de mestrado, Programa de Engenharia Elétrica (PEE), COPPE/UFRJ. P
 
 ![Figura 6.1: Perfil médio dos 100 anéis dos dados de colisão do ano de 2017, para a região do ensemble em 30≤ ET<40 GeV e 2.37≤ |η| < 2.47](figuras/fig-6-1.png)
 
-**Figura 6.1.** Perfil médio dos 100 anéis dos dados de colisão do ano de 2017, para a região do *ensemble* em $`30\leq E_T \lt 40`$ GeV e $`2{,}37\leq \lvert\eta\rvert \lt 2{,}47`$. Na figura, os dados em azul representam o sinal, enquanto os vermelhos representam o *background*. As regiões sombreadas indicam os valores da raiz quadrada da variância para os dois tipos de dados.
+**Figura 6.1.** Perfil médio dos 100 anéis dos dados de colisão do ano de 2017, para a região do *ensemble* em $`30\leq E_T \lt 40`$ GeV e $`2\text{,}37\leq \lvert\eta\rvert \lt 2\text{,}47`$. Na figura, os dados em azul representam o sinal, enquanto os vermelhos representam o *background*. As regiões sombreadas indicam os valores da raiz quadrada da variância para os dois tipos de dados.
 
 **Origem dos dados.** Colisões próton-próton do LHC registradas pelo ATLAS em 2017 (*Run 2*). Para cada candidato, a energia depositada em cada camada do calorímetro é somada em anéis concêntricos à célula mais energética ([seção 5.2](#sec-5-2)). **Comportamento.** O sinal (elétrons) concentra a energia em poucos anéis da camada EM2. O *background* (jatos) distribui a energia pelos anéis vizinhos e alcança as camadas hadrônicas. As faixas de desvio-padrão das duas classes se sobrepõem. **Redução de dimensão.** Os 100 anéis passam a 84 com a retirada das camadas PS e EM3. A sequência seguinte é **84 → 9 → 2**: 84 anéis, 9 componentes da PCA ([seção 5.4.1](#sec-5-4-1)) e 2 dimensões do mapa SOM ([seção 5.4.2](#sec-5-4-2)).
 
@@ -24,7 +24,7 @@ Dissertação de mestrado, Programa de Engenharia Elétrica (PEE), COPPE/UFRJ. P
 
 O experimento ATLAS, um dos principais detectores do LHC, está localizado no CERN e integra o maior acelerador de partículas do mundo. No LHC, colisões são geradas a cada 25 ns, atingindo uma energia de 13 TeV em 2018. Desde 2017, o experimento ATLAS passou a utilizar o algoritmo *NeuralRinger* na etapa rápida do segundo nível do *trigger* de elétrons. Esse algoritmo condensa as informações do sistema de calorimetria por meio da construção de anéis concêntricos ao redor da célula mais energética do chuveiro, que são então utilizados como entradas para um ensemble de redes neurais especializadas.
 
-Atualmente, o *trigger* de elétrons opera exclusivamente na região central do detector ($`\lvert\eta\rvert \lt 2{,}5`$), sem contemplar a região *forward* ($`\lvert\eta\rvert \gt 2{,}5`$). No entanto, diversos processos físicos de interesse incluem elétrons em seus estados finais que são produzidos em regiões de alta pseudorapidez, ou seja, próximos ao feixe de partículas. Como o ATLAS possui pontos de operação que classificam amostras através de critérios restritivos de vários níveis, onde cada nível possui critérios mais restritivos que outros, um ponto de operação com critérios muito restritivos possui uma pureza maior, enquanto possui poucas amostras; já os critérios pouco restritivos possuem uma pureza menor, mas possuem uma alta quantidade de amostras.
+Atualmente, o *trigger* de elétrons opera exclusivamente na região central do detector ($`\lvert\eta\rvert \lt 2\text{,}5`$), sem contemplar a região *forward* ($`\lvert\eta\rvert \gt 2\text{,}5`$). No entanto, diversos processos físicos de interesse incluem elétrons em seus estados finais que são produzidos em regiões de alta pseudorapidez, ou seja, próximos ao feixe de partículas. Como o ATLAS possui pontos de operação que classificam amostras através de critérios restritivos de vários níveis, onde cada nível possui critérios mais restritivos que outros, um ponto de operação com critérios muito restritivos possui uma pureza maior, enquanto possui poucas amostras; já os critérios pouco restritivos possuem uma pureza menor, mas possuem uma alta quantidade de amostras.
 
 Esse trabalho tem como objetivo estender a aplicação do *NeuralRinger* *offline* para a região *forward* do calorímetro, por meio da emulação das características dessa região, reajustando sua granularidade e da utilização de dados da área mais externa já coberta pelo *trigger*. Para isso, foi utilizado um modelo de clusterização, treinado com dados de colisão a fim de classificar se amostras classificadas em um critério menos restritivo podem ser incorporadas a critérios mais restritivos, aumentando sua estatística e mantendo sua pureza; com isso, cria-se um ponto de operação intermediário nomeado *medium+*, pois serão incrementadas ao *medium* amostras anteriormente rejeitadas, tornando-o mais robusto, mas mantendo sua pureza original.
 
@@ -83,7 +83,7 @@ A etapa de seleção das amostras é através dos dados de colisões obtidas no 
 
 Para o sinal, foram selecionadas amostras que cumpriram os requisitos do T\&P *offline* para o critério *medium*, que foi exigido para obter um equilíbrio entre a quantidade e a qualidade das amostras. Para selecionar os registros de *background* foram selecionadas amostras recusadas pelo requisito do T\&P *offline* para o critério *Very Loose*.
 
-Como a identificação de elétrons de forma *online*, no ATLAS, ocorre apenas na região $`\lvert\eta\rvert \lt 2{,}5`$, este estudo se destina a criar um *trigger* de elétrons para a região do EMEC ($`2{,}5 \lt \lvert\eta\rvert \lt 3{,}16`$), emulando suas condições, utilizando a granularidade e resolução de energia do Barril ($`\lvert\eta\rvert \lt 2{,}5`$). Uma adaptação foi adotada [[2]](#ref-2), foram removidos os anéis referentes às camadas do PS e da EM3, camadas essas que não estão presentes na região do EMEC. Com isso, dos 100 anéis que estão presentes na região do Barril, foram removidos os 8 relacionados ao PS e 8 do EM3, totalizando 84 anéis remanescentes. A seguir, a [Tabela 5.1](#tab-5-1) mostra a configuração inicial da quantidade de anéis no sistema de calorimetria do ATLAS e, em seguida, a [Tabela 5.2](#tab-5-2) apresenta a quantidade de anéis no sistema de calorimetria após a remoção dos 16 anéis.
+Como a identificação de elétrons de forma *online*, no ATLAS, ocorre apenas na região $`\lvert\eta\rvert \lt 2\text{,}5`$, este estudo se destina a criar um *trigger* de elétrons para a região do EMEC ($`2\text{,}5 \lt \lvert\eta\rvert \lt 3\text{,}16`$), emulando suas condições, utilizando a granularidade e resolução de energia do Barril ($`\lvert\eta\rvert \lt 2\text{,}5`$). Uma adaptação foi adotada [[2]](#ref-2), foram removidos os anéis referentes às camadas do PS e da EM3, camadas essas que não estão presentes na região do EMEC. Com isso, dos 100 anéis que estão presentes na região do Barril, foram removidos os 8 relacionados ao PS e 8 do EM3, totalizando 84 anéis remanescentes. A seguir, a [Tabela 5.1](#tab-5-1) mostra a configuração inicial da quantidade de anéis no sistema de calorimetria do ATLAS e, em seguida, a [Tabela 5.2](#tab-5-2) apresenta a quantidade de anéis no sistema de calorimetria após a remoção dos 16 anéis.
 
 <a id="tab-5-1"></a>
 
@@ -103,7 +103,7 @@ Como a identificação de elétrons de forma *online*, no ATLAS, ocorre apenas n
 | **Camada** | EM1 | EM2 | HAD1 | HAD2 | HAD3 |
 | **Anéis** | 64 | 8 | 4 | 4 | 4 |
 
-O *ensemble* de redes neurais no HLT do ATLAS divide o espaço de fase em 25 regiões, sendo 5 em $`\eta`$ e 5 em $`E_T`$. Em $`\eta`$ será escolhida a região com maior pseudorapidez na qual o ATLAS possui uma filtragem *online* em operação, a região $`2{,}37 \lt \lvert\eta\rvert \lt 2{,}47`$. Para $`E_T`$, foi selecionado o espaço de fase intermediário como passo inicial, para que a análise fosse posteriormente aplicada às outras faixas de energia; foi selecionado o espaço de fase de energia $`30\text{ GeV} \lt E_T \lt 40\text{ GeV}`$, totalizando 164.380 eventos de sinal e 24.980 eventos de background.
+O *ensemble* de redes neurais no HLT do ATLAS divide o espaço de fase em 25 regiões, sendo 5 em $`\eta`$ e 5 em $`E_T`$. Em $`\eta`$ será escolhida a região com maior pseudorapidez na qual o ATLAS possui uma filtragem *online* em operação, a região $`2\text{,}37 \lt \lvert\eta\rvert \lt 2\text{,}47`$. Para $`E_T`$, foi selecionado o espaço de fase intermediário como passo inicial, para que a análise fosse posteriormente aplicada às outras faixas de energia; foi selecionado o espaço de fase de energia $`30\text{ GeV} \lt E_T \lt 40\text{ GeV}`$, totalizando 164.380 eventos de sinal e 24.980 eventos de background.
 
 Com essa etiquetagem e seleção de amostras, é possível iniciar o Pré-Processamento, responsável por preparar os dados de entrada para as análises.
 
@@ -117,7 +117,7 @@ Para normalizar os dados de entrada, e prepará-los para serem utilizados nos mo
 
 ```math
 r'_i = \frac{r_i}{\sum_{j=1}^{N} r_j} \quad \forall i = 1, 2, \dots, N
-\tag{5.1}
+\qquad\text{(5.1)}
 ```
 
 Com isso, os dados de entrada estão prontos para serem utilizados nos modelos neurais.
@@ -144,14 +144,14 @@ A abordagem escolhida para explorar os dados, já normalizados e de 9 dimensões
 
 ```math
 n_x n_y = 5\sqrt{n_d}
-\tag{5.2}
+\qquad\text{(5.2)}
 ```
 
 Nesta equação, o $`n_x`$ e $`n_y`$ representam o tamanho (*grid*) desse mapa em duas dimensões, ou seja, o número de neurônios em $`X`$ e $`Y`$, enquanto o $`n_d`$ representa o número de amostras de entrada do dado. A proporção entre $`n_x`$ e $`n_y`$ é descrita pela diferença entre o quanto a segunda componente da PCA explica a variância, sobre o quanto a primeira componente da PCA explica a variância. Como a proporção desses valores é de 1 para 2, temos então a seguinte equação final.
 
 ```math
 \left( \frac{2}{3} n_x , \frac{1}{3} n_y \right) = 5\sqrt{n_d}
-\tag{5.3}
+\qquad\text{(5.3)}
 ```
 
 Como os dados de entrada são compostos por 189.344 amostras, a aplicação desse número na equação 5.3 implica em:
@@ -161,7 +161,7 @@ Como os dados de entrada são compostos por 189.344 amostras, a aplicação dess
 n_x &= 33 \text{ neurônios} \\
 n_y &= 66 \text{ neurônios}
 \end{aligned}
-\tag{5.4–5.5}
+\qquad\text{(5.4–5.5)}
 ```
 
 Com isso, o mapa SOM foi configurado com um tamanho de $`(33\times66)`$. O $`\sigma`$, que é um parâmetro do mapa SOM, foi variado entre 0 e 1, a fim de avaliar sua influência no resultado do modelo. O *learning rate* também foi variado para a mesma avaliação. Também foi avaliado um método de decaimento desse parâmetro de forma exponencial, com a finalidade de escapar de mínimos locais e, ao final do treinamento, possibilitar um ajuste de mínimo no modelo. A [Figura 5.2](#fig-5-2) mostra o decaimento desse parâmetro ao longo das iterações.
@@ -196,13 +196,13 @@ Como todos os *folds* foram classificados em 2 clusters, entende-se que um é re
 
 ## 6. Resultados
 
-Neste capítulo serão apresentados os resultados obtidos através da aplicação do método apresentado no [Capítulo 5](#sec-5). Para a seleção de amostras, foram utilizados os dados de colisão do ano de 2017, na região do *ensemble* referente à energia, $`30\text{ GeV} \lt E_T \lt 40\text{ GeV}`$ e em $`\eta`$, $`2{,}37 \lt \lvert\eta\rvert \lt 2{,}47`$, como mencionados na [seção 5.2](#sec-5-2), utilizando a etiquetagem offline apresentada na [seção 5.1](#sec-5-1), a fim de utilizar o paradigma semi-supervisionado para incorporar dados, inicialmente sem rótulos, ao conjunto da Classe Positiva. A seleção empregada das amostras passou pela redução de granularidade conforme descrito na [seção 5.2](#sec-5-2), com a finalidade de emular as condições da região vizinha a $`\lvert\eta\rvert \gt 2{,}5`$. A [Figura 6.1](#fig-6-1) apresenta o perfil médio dos anéis, após a normalização, considerando a construção dos anéis apresentados na [Tabela 5.1](#tab-5-1), e a [Figura 6.2](#fig-6-2) apresenta o perfil médio dos anéis, após a normalização, considerando a redução de granularidade apresentada na [Tabela 5.2](#tab-5-2).
+Neste capítulo serão apresentados os resultados obtidos através da aplicação do método apresentado no [Capítulo 5](#sec-5). Para a seleção de amostras, foram utilizados os dados de colisão do ano de 2017, na região do *ensemble* referente à energia, $`30\text{ GeV} \lt E_T \lt 40\text{ GeV}`$ e em $`\eta`$, $`2\text{,}37 \lt \lvert\eta\rvert \lt 2\text{,}47`$, como mencionados na [seção 5.2](#sec-5-2), utilizando a etiquetagem offline apresentada na [seção 5.1](#sec-5-1), a fim de utilizar o paradigma semi-supervisionado para incorporar dados, inicialmente sem rótulos, ao conjunto da Classe Positiva. A seleção empregada das amostras passou pela redução de granularidade conforme descrito na [seção 5.2](#sec-5-2), com a finalidade de emular as condições da região vizinha a $`\lvert\eta\rvert \gt 2\text{,}5`$. A [Figura 6.1](#fig-6-1) apresenta o perfil médio dos anéis, após a normalização, considerando a construção dos anéis apresentados na [Tabela 5.1](#tab-5-1), e a [Figura 6.2](#fig-6-2) apresenta o perfil médio dos anéis, após a normalização, considerando a redução de granularidade apresentada na [Tabela 5.2](#tab-5-2).
 
 <a id="fig-6-2"></a>
 
 ![Figura 6.2: Perfil médio dos 84 anéis, após a redução de granularidade apontada na Tabela 5.2, para a região do ensemble em 30≤ ET<40 GeV e 2.37≤ |η| < 2.47](figuras/fig-6-2.png)
 
-**Figura 6.2.** Perfil médio dos 84 anéis, após a redução de granularidade apontada na [Tabela 5.2](#tab-5-2), para a região do *ensemble* em $`30\leq E_T \lt 40`$ GeV e $`2{,}37\leq \lvert\eta\rvert \lt 2{,}47`$. Na figura, os dados em azul representam o sinal, enquanto os vermelhos representam o *background*. As regiões sombreadas indicam os valores da raiz quadrada da variância para os dois tipos de dados.
+**Figura 6.2.** Perfil médio dos 84 anéis, após a redução de granularidade apontada na [Tabela 5.2](#tab-5-2), para a região do *ensemble* em $`30\leq E_T \lt 40`$ GeV e $`2\text{,}37\leq \lvert\eta\rvert \lt 2\text{,}47`$. Na figura, os dados em azul representam o sinal, enquanto os vermelhos representam o *background*. As regiões sombreadas indicam os valores da raiz quadrada da variância para os dois tipos de dados.
 
 Os dados rotulados como *Classe Positiva* e *Classe Negativa* participarão do treinamento do modelo e serão submetidos ao método da Validação Cruzada, enquanto os dados não rotulados não participarão desse método. Ao final do método, serão esses os dados classificados.
 
@@ -224,28 +224,28 @@ Após as 9 componentes serem extraídas, os mesmos pesos utilizados no modelo PC
 
 ```math
 \text{cov}(\text{PC}_i, \text{PC}_j) = 0, \quad \text{para } i \neq j
-\tag{6.1}
+\qquad\text{(6.1)}
 ```
 
 A correlação de Pearson entre as componentes $`X`$ e $`Y`$ é definida como:
 
 ```math
 \rho(X, Y) = \frac{\text{cov}(X, Y)}{\sigma_X \sigma_Y}
-\tag{6.2}
+\qquad\text{(6.2)}
 ```
 
 Como a covariância entre diferentes componentes principais é zero:
 
 ```math
 \text{cov}(\text{PC}_i, \text{PC}_j) = 0, \quad \text{para } i \neq j
-\tag{6.3}
+\qquad\text{(6.3)}
 ```
 
 Segue que a correlação entre as componentes principais também será:
 
 ```math
 \rho(\text{PC}_i, \text{PC}_j) = 1, \quad \text{para } i = j
-\tag{6.4}
+\qquad\text{(6.4)}
 ```
 
 Com isso, a [Figura 6.5](#fig-6-5) mostra o mapa de calor da Correlação de Pearson entre os autovetores das 9 componentes.
@@ -314,19 +314,19 @@ Após aplicar a transformação nos dados de treino, teste e não rotulados, foi
 
 **Figura 6.12.** À esquerda, o mapa de calor de ativação dos neurônios do SOM e o da direita a respectiva U-Matrix, geradas pelo SOM. Configurações do SOM: 1.000.000 de iterações, $`(X \times Y)=(35 \times 70)`$, $`\sigma=1`$, Lr = 1, *seed*=512 e função de vizinhança Gaussiana.
 
-Então, foi avaliado o impacto na variação do $`\sigma`$ e Lr. Obtivemos os mesmos gráficos para $`\sigma =0{,}5`$, como pode ser visto na [Figura 6.13](#fig-6-13). Já na [Figura 6.14](#fig-6-14) temos os respectivos gráficos para 1.000.000 de iterações.
+Então, foi avaliado o impacto na variação do $`\sigma`$ e Lr. Obtivemos os mesmos gráficos para $`\sigma =0\text{,}5`$, como pode ser visto na [Figura 6.13](#fig-6-13). Já na [Figura 6.14](#fig-6-14) temos os respectivos gráficos para 1.000.000 de iterações.
 
 <a id="fig-6-13"></a>
 
 ![Figura 6.13: Nos gráficos de cima, o mapa de calor de ativação dos neurônios do SOM, sendo da esquerda para a direita, 100.000 iterações, 200.000 iterações, 300.000 iterações e 400.000 iterações](figuras/fig-6-13.png)
 
-**Figura 6.13.** Nos gráficos de cima, o mapa de calor de ativação dos neurônios do SOM, sendo da esquerda para a direita, 100.000 iterações, 200.000 iterações, 300.000 iterações e 400.000 iterações. Os gráficos de baixo são as respectivas U-Matrix geradas pelo SOM. Configurações do SOM: $`(X \times Y)=(35 \times 70)`$, $`\sigma=0{,}5`$, Lr = 1, *seed*=512 e função de vizinhança Gaussiana.
+**Figura 6.13.** Nos gráficos de cima, o mapa de calor de ativação dos neurônios do SOM, sendo da esquerda para a direita, 100.000 iterações, 200.000 iterações, 300.000 iterações e 400.000 iterações. Os gráficos de baixo são as respectivas U-Matrix geradas pelo SOM. Configurações do SOM: $`(X \times Y)=(35 \times 70)`$, $`\sigma=0\text{,}5`$, Lr = 1, *seed*=512 e função de vizinhança Gaussiana.
 
 <a id="fig-6-14"></a>
 
 ![Figura 6.14: À esquerda, o mapa de calor de ativação dos neurônios do SOM e à direita a respectiva U-Matrix, gerada pelo SOM](figuras/fig-6-14.png)
 
-**Figura 6.14.** À esquerda, o mapa de calor de ativação dos neurônios do SOM e à direita a respectiva U-Matrix, gerada pelo SOM. Configurações do SOM: 1.000.000 de iterações, $`(X \times Y)=(35 \times 70)`$, $`\sigma=0{,}5`$, Lr = 1, *seed*=512 e a função de vizinhança Gaussiana.
+**Figura 6.14.** À esquerda, o mapa de calor de ativação dos neurônios do SOM e à direita a respectiva U-Matrix, gerada pelo SOM. Configurações do SOM: 1.000.000 de iterações, $`(X \times Y)=(35 \times 70)`$, $`\sigma=0\text{,}5`$, Lr = 1, *seed*=512 e a função de vizinhança Gaussiana.
 
 Como próximo passo, foi repetido o mesmo procedimento com o *learning rate* = 2, mostrado na [Figura 6.15](#fig-6-15).
 
@@ -394,7 +394,7 @@ Para garantir que o K-Means está classificando como sinal os dados com represen
 
 ```math
 \text{Acc}(P, Q) = \sum_{i} \min(P_i, Q_i)
-\tag{6.5}
+\qquad\text{(6.5)}
 ```
 
 Caso a acurácia seja maior que 50% a classificação está correta, caso contrário, o rótulo é invertido.
@@ -449,13 +449,13 @@ As matrizes de confusão apontam uma grande variação do modelo entre os *folds
 
 ## 7. Conclusão
 
-A área de Física de Altas Energias caracteriza-se por um ambiente de elevada taxa de eventos e alta dimensionalidade, resultante da segmentação dos detectores. Além disso, a presença de um denso volume de ruído dificulta a identificação dos fenômenos físicos de interesse. Essas particularidades tornam essa área especialmente adequada para o desenvolvimento e a avaliação de técnicas de Inteligência Computacional. Este trabalho desenvolveu um modelo capaz de simular as condições de um *trigger* de elétrons na região de alta pseudorapidez do ATLAS, como uma possível extensão do *NeuralRinger* para a região de $`\lvert\eta\rvert \gt 2{,}5`$. Após essa simulação, o modelo foi capaz de classificar elétrons, já rotulados pelo modelo *offline*, através de uma abordagem semi-supervisionada por meio de um modelo de clusterização, criando um ponto de operação intermediário, nomeado *medium+*. Para isso, foram utilizados modelos de redução da dimensionalidade das amostras de entrada do modelo, visto que é conhecida a fragilidade de algoritmos de clusterização em dados de alta dimensão. Após isso, foi utilizado o modelo *K-Means* para classificar as amostras de entrada e verificar se devem ou não ser incorporadas ao ponto de operação *medium+*. Os resultados apontam que, apesar da alta variação do modelo, ele consegue classificar como sinal (para o ponto de operação *medium+*) uma pequena porção das amostras de *loose* e *very loose*, para atender às mais diversas demandas impostas pelo ATLAS.
+A área de Física de Altas Energias caracteriza-se por um ambiente de elevada taxa de eventos e alta dimensionalidade, resultante da segmentação dos detectores. Além disso, a presença de um denso volume de ruído dificulta a identificação dos fenômenos físicos de interesse. Essas particularidades tornam essa área especialmente adequada para o desenvolvimento e a avaliação de técnicas de Inteligência Computacional. Este trabalho desenvolveu um modelo capaz de simular as condições de um *trigger* de elétrons na região de alta pseudorapidez do ATLAS, como uma possível extensão do *NeuralRinger* para a região de $`\lvert\eta\rvert \gt 2\text{,}5`$. Após essa simulação, o modelo foi capaz de classificar elétrons, já rotulados pelo modelo *offline*, através de uma abordagem semi-supervisionada por meio de um modelo de clusterização, criando um ponto de operação intermediário, nomeado *medium+*. Para isso, foram utilizados modelos de redução da dimensionalidade das amostras de entrada do modelo, visto que é conhecida a fragilidade de algoritmos de clusterização em dados de alta dimensão. Após isso, foi utilizado o modelo *K-Means* para classificar as amostras de entrada e verificar se devem ou não ser incorporadas ao ponto de operação *medium+*. Os resultados apontam que, apesar da alta variação do modelo, ele consegue classificar como sinal (para o ponto de operação *medium+*) uma pequena porção das amostras de *loose* e *very loose*, para atender às mais diversas demandas impostas pelo ATLAS.
 
 <a id="sec-7-1"></a>
 
 ### 7.1 Trabalhos Futuros
 
-Este é um trabalho em andamento. A ausência de seleção do L1Calo para a região com $`\lvert\eta\rvert \gt 2{,}5`$ é o maior impedimento para a construção dos anéis online e o desenvolvimento do Trigger para a região Forward; entretanto, a emulação desse método para uma região de baixa granularidade consegue incorporar amostras ao conjunto de treino, para que possa atender às mais diversas necessidades impostas no ATLAS, em uma região onde não há este *trigger* em atuação.
+Este é um trabalho em andamento. A ausência de seleção do L1Calo para a região com $`\lvert\eta\rvert \gt 2\text{,}5`$ é o maior impedimento para a construção dos anéis online e o desenvolvimento do Trigger para a região Forward; entretanto, a emulação desse método para uma região de baixa granularidade consegue incorporar amostras ao conjunto de treino, para que possa atender às mais diversas necessidades impostas no ATLAS, em uma região onde não há este *trigger* em atuação.
 
 Uma outra alternativa para simular a granularidade da região *Forward* consiste na remoção das camadas do calorímetro PS e EM3, seguida do agrupamento dos anéis das demais camadas. Essa abordagem permite reproduzir não apenas a ausência de determinadas camadas dos calorímetros nessa região, em contraste com a região do barril, mas também a granularidade mais grosseira que caracteriza essa região de alta pseudorapidez.
 

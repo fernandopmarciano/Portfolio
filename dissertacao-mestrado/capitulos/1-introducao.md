@@ -38,7 +38,7 @@ Como no ATLAS é impossível uma rotulagem manual, devido ao grande volume de da
 
 O *NeuralRinger* [[25]](../README.md#ref-25), inicialmente proposto na década de 90, é um algoritmo desenvolvido na COPPE/UFRJ e solucionou o problema de empilhamento de dados criado com o aumento da taxa de colisões no detector. É utilizado tanto para o cálculo e construção de anéis concêntricos de energia no L1 quanto para criar um filtro online no HLT, utilizando a informação anelada, oriunda da calorimetria e do L1, para reduzir ainda mais os eventos a serem processados para análise posterior.
 
-No Detector do ATLAS, o *NeuralRinger* atualmente está em funcionamento apenas na região do Barril em $`\lvert\eta\rvert \lt 2{,}5`$, por isso, há aqui uma boa oportunidade para estender essa implementação para a região vizinha, onde o *NeuralRinger* não é aplicado atualmente. Existem outros estudos [[4]](../README.md#ref-4), [[2]](../README.md#ref-2) aplicados a essa região no ATLAS, que devem ser considerados para este trabalho.
+No Detector do ATLAS, o *NeuralRinger* atualmente está em funcionamento apenas na região do Barril em $`\lvert\eta\rvert \lt 2\text{,}5`$, por isso, há aqui uma boa oportunidade para estender essa implementação para a região vizinha, onde o *NeuralRinger* não é aplicado atualmente. Existem outros estudos [[4]](../README.md#ref-4), [[2]](../README.md#ref-2) aplicados a essa região no ATLAS, que devem ser considerados para este trabalho.
 
 <a id="sec-1-2"></a>
 

@@ -36,7 +36,7 @@ O ATLAS dispõe de um formato cilíndrico, o que torna conveniente a utilizaçã
 
 ```math
 \eta = -\ln\left[\tan\left(\frac{\theta}{2}\right)\right]
-\tag{3.1}
+\qquad\text{(3.1)}
 ```
 
 <a id="fig-3-2"></a>
@@ -67,7 +67,7 @@ O Detector Interno (ID) [[50]](../README.md#ref-50), [[51]](../README.md#ref-51)
 
 #### 3.2.2.1 Detector de Traços
 
-O Detector de Traços [[52]](../README.md#ref-52) varre a região compreendida em $`\lvert\eta\rvert \lt 2{,}5`$, possui a maior granularidade do detector para ser capaz de receber o enorme número de partículas provenientes das colisões, contando com cerca de 140 milhões de canais. Formado por pequenos sensores de silício que medem 50 × 400 µm cada. Esse sistema tem algumas responsabilidades, como obter a maior resolução possível e informações sobre as partículas, como seus vértices, além da identificação de jatos provenientes de partículas que decaem muito rapidamente. Esse detector é composto por três barris que estão a uma distância radial média de 5 cm, 10 cm e 13 cm, respectivamente, além de suas tampas. Pode ser observado na região *Tracking* na [Figura 2.3](2-fisica-de-particulas.md#fig-2-3).
+O Detector de Traços [[52]](../README.md#ref-52) varre a região compreendida em $`\lvert\eta\rvert \lt 2\text{,}5`$, possui a maior granularidade do detector para ser capaz de receber o enorme número de partículas provenientes das colisões, contando com cerca de 140 milhões de canais. Formado por pequenos sensores de silício que medem 50 × 400 µm cada. Esse sistema tem algumas responsabilidades, como obter a maior resolução possível e informações sobre as partículas, como seus vértices, além da identificação de jatos provenientes de partículas que decaem muito rapidamente. Esse detector é composto por três barris que estão a uma distância radial média de 5 cm, 10 cm e 13 cm, respectivamente, além de suas tampas. Pode ser observado na região *Tracking* na [Figura 2.3](2-fisica-de-particulas.md#fig-2-3).
 
 <a id="sec-3-2-2-2"></a>
 
@@ -87,7 +87,7 @@ O TRT [[54]](../README.md#ref-54) é formado por fibras em formato de tubos cil�
 
 O Sistema de Calorimetria do ATLAS [[55]](../README.md#ref-55), [[23]](../README.md#ref-23), [[24]](../README.md#ref-24) é composto pelo Pré-Amostrador(PS), o Calorímetro Eletromagnético (ECAL), o Calorímetro Hadrônico (HCAL) e o Calorímetro Dianteiro (FCAL), e possui o objetivo de reconstruir o evento absorvido em seus detectores de forma concêntrica, para a utilização de um sistema de coordenadas mútuo para todas as camadas, e hermético, para que nenhuma partícula deixe de ser observada no experimento.
 
-O Pré-Amostrador (PS) varre uma região de $`\lvert\eta\rvert \lt 1{,}52`$ para a região do Barril enquanto suas tampas estão localizadas em $`1{,}5 \lt \lvert\eta\rvert \lt 1{,}8`$, e possui uma granularidade de $`(\Delta\eta\times\Delta\phi)\approx0{,}025\times0{,}01`$ para ambas as regiões, que contam com mais de 9000 canais de leitura. É composto por uma fina camada de Argônio Líquido e não possui meio passivo como os demais calorímetros do ATLAS. Tem como objetivo absorver partículas que são provenientes de chuveiros que tenham sido formados em regiões anteriores a seus principais detectores. Para o *Run 3*, essa granularidade foi modificada para $`(\Delta\eta\times\Delta\phi)\approx0{,}1\times0{,}1`$, usando o conceito de Super Células (*Super-Cell*) [[56]](../README.md#ref-56), que subdividiu os componentes do EM em 10 Super Células.
+O Pré-Amostrador (PS) varre uma região de $`\lvert\eta\rvert \lt 1\text{,}52`$ para a região do Barril enquanto suas tampas estão localizadas em $`1\text{,}5 \lt \lvert\eta\rvert \lt 1\text{,}8`$, e possui uma granularidade de $`(\Delta\eta\times\Delta\phi)\approx0\text{,}025\times0\text{,}01`$ para ambas as regiões, que contam com mais de 9000 canais de leitura. É composto por uma fina camada de Argônio Líquido e não possui meio passivo como os demais calorímetros do ATLAS. Tem como objetivo absorver partículas que são provenientes de chuveiros que tenham sido formados em regiões anteriores a seus principais detectores. Para o *Run 3*, essa granularidade foi modificada para $`(\Delta\eta\times\Delta\phi)\approx0\text{,}1\times0\text{,}1`$, usando o conceito de Super Células (*Super-Cell*) [[56]](../README.md#ref-56), que subdividiu os componentes do EM em 10 Super Células.
 
 <a id="fig-3-5"></a>
 
@@ -104,39 +104,39 @@ O Calorímetro Eletromagnético (ECAL) é o detector posicionado na região exte
 | Subsistema | Barril | Tampa, extensão ou dianteiro | Região em $`\lvert\eta\rvert`$ |
 |---|---|---|---|
 | **Pré-amostrador (PS)** | **Barril** | **Tampa** |  |
-| Cobertura | $`\lvert\eta\rvert \lt 1{,}52`$ | $`1{,}5 \lt \lvert\eta\rvert \lt 1{,}8`$ |  |
+| Cobertura | $`\lvert\eta\rvert \lt 1\text{,}52`$ | $`1\text{,}5 \lt \lvert\eta\rvert \lt 1\text{,}8`$ |  |
 | Segmentação longitudinal | 1 camada | 1 camada |  |
 | Granularidade ($`\Delta\eta\times\Delta\phi`$) | 0,025 × 0,1 | 0,025 × 0,1 |  |
 | Canais de leitura | 7808 | 1536 (ambos os lados) |  |
 | **Cal. Eletromagnéticos** | **Barril** | **Tampa (EMEC)** |  |
-| Cobertura | $`\lvert\eta\rvert \lt 1{,}475`$ | $`1{,}375 \lt \lvert\eta\rvert \lt 3{,}2`$ |  |
-| Segmentação longitudinal | 3 camadas | 3 camadas | $`1{,}5 \lt \lvert\eta\rvert \lt 2{,}5`$ |
-|  |  | 2 camadas | $`1{,}375 \lt \lvert\eta\rvert \lt 1{,}5`$ |
-|  |  | 2 camadas | $`2{,}5 \lt \lvert\eta\rvert \lt 3{,}2`$ |
-| Granularidade, camada 1 | 0,003 × 0,1 | 0,025 × 0,1 | $`1{,}375 \lt \lvert\eta\rvert \lt 1{,}5`$ |
-|  |  | 0,003 × 0,1 | $`1{,}5 \lt \lvert\eta\rvert \lt 1{,}8`$ |
-|  |  | 0,004 × 0,1 | $`1{,}8 \lt \lvert\eta\rvert \lt 2{,}0`$ |
-|  |  | 0,006 × 0,1 | $`2{,}0 \lt \lvert\eta\rvert \lt 2{,}5`$ |
-|  |  | 0,1 × 0,1 | $`2{,}5 \lt \lvert\eta\rvert \lt 3{,}2`$ |
-| Granularidade, camada 2 | 0,025 × 0,025 | 0,025 × 0,025 | $`1{,}375 \lt \lvert\eta\rvert \lt 1{,}425`$ |
-|  |  | 0,025 × 0,025 | $`1{,}5 \lt \lvert\eta\rvert \lt 1{,}8`$ |
-|  |  | 0,025 × 0,025 | $`2{,}0 \lt \lvert\eta\rvert \lt 2{,}5`$ |
-| Granularidade, camada 3 | 0,050 × 0,025 | 0,050 × 0,025 | $`1{,}5 \lt \lvert\eta\rvert \lt 2{,}5`$ |
+| Cobertura | $`\lvert\eta\rvert \lt 1\text{,}475`$ | $`1\text{,}375 \lt \lvert\eta\rvert \lt 3\text{,}2`$ |  |
+| Segmentação longitudinal | 3 camadas | 3 camadas | $`1\text{,}5 \lt \lvert\eta\rvert \lt 2\text{,}5`$ |
+|  |  | 2 camadas | $`1\text{,}375 \lt \lvert\eta\rvert \lt 1\text{,}5`$ |
+|  |  | 2 camadas | $`2\text{,}5 \lt \lvert\eta\rvert \lt 3\text{,}2`$ |
+| Granularidade, camada 1 | 0,003 × 0,1 | 0,025 × 0,1 | $`1\text{,}375 \lt \lvert\eta\rvert \lt 1\text{,}5`$ |
+|  |  | 0,003 × 0,1 | $`1\text{,}5 \lt \lvert\eta\rvert \lt 1\text{,}8`$ |
+|  |  | 0,004 × 0,1 | $`1\text{,}8 \lt \lvert\eta\rvert \lt 2\text{,}0`$ |
+|  |  | 0,006 × 0,1 | $`2\text{,}0 \lt \lvert\eta\rvert \lt 2\text{,}5`$ |
+|  |  | 0,1 × 0,1 | $`2\text{,}5 \lt \lvert\eta\rvert \lt 3\text{,}2`$ |
+| Granularidade, camada 2 | 0,025 × 0,025 | 0,025 × 0,025 | $`1\text{,}375 \lt \lvert\eta\rvert \lt 1\text{,}425`$ |
+|  |  | 0,025 × 0,025 | $`1\text{,}5 \lt \lvert\eta\rvert \lt 1\text{,}8`$ |
+|  |  | 0,025 × 0,025 | $`2\text{,}0 \lt \lvert\eta\rvert \lt 2\text{,}5`$ |
+| Granularidade, camada 3 | 0,050 × 0,025 | 0,050 × 0,025 | $`1\text{,}5 \lt \lvert\eta\rvert \lt 2\text{,}5`$ |
 | Canais de leitura | 101760 | 62008 (ambos os lados) |  |
 | **Tile-Cal** | **Barril** | **Barril estendido** |  |
-| Cobertura | $`\lvert\eta\rvert \lt 1{,}0`$ | $`0{,}8 \lt \lvert\eta\rvert \lt 1{,}7`$ |  |
+| Cobertura | $`\lvert\eta\rvert \lt 1\text{,}0`$ | $`0\text{,}8 \lt \lvert\eta\rvert \lt 1\text{,}7`$ |  |
 | Segmentação longitudinal | 3 camadas | 3 camadas |  |
 | Granularidade, camadas 1 e 2 | 0,1 × 0,1 | 0,1 × 0,1 |  |
 | Granularidade, camada 3 | 0,2 × 0,1 | 0,2 × 0,1 |  |
 | Canais de leitura | 5760 | 4092 (ambos os lados) |  |
 | **HEC** |  | **Tampa** |  |
-| Cobertura |  | $`1{,}5 \lt \lvert\eta\rvert \lt 3{,}2`$ |  |
+| Cobertura |  | $`1\text{,}5 \lt \lvert\eta\rvert \lt 3\text{,}2`$ |  |
 | Segmentação longitudinal |  | 4 camadas |  |
-| Granularidade ($`\Delta\eta\times\Delta\phi`$) |  | 0,1 × 0,1 | $`1{,}5 \lt \lvert\eta\rvert \lt 2{,}5`$ |
-|  |  | 0,2 × 0,2 | $`2{,}5 \lt \lvert\eta\rvert \lt 3{,}2`$ |
+| Granularidade ($`\Delta\eta\times\Delta\phi`$) |  | 0,1 × 0,1 | $`1\text{,}5 \lt \lvert\eta\rvert \lt 2\text{,}5`$ |
+|  |  | 0,2 × 0,2 | $`2\text{,}5 \lt \lvert\eta\rvert \lt 3\text{,}2`$ |
 | Canais de leitura |  | 5632 (ambos os lados) |  |
 | **FCal** |  | **Dianteiro** |  |
-| Cobertura |  | $`3{,}1 \lt \lvert\eta\rvert \lt 4{,}9`$ |  |
+| Cobertura |  | $`3\text{,}1 \lt \lvert\eta\rvert \lt 4\text{,}9`$ |  |
 | Segmentação longitudinal |  | 3 camadas |  |
 | Granularidade ($`\Delta\eta\times\Delta\phi`$) |  | ~ 0,2 × 0,2 |  |
 | Canais de leitura |  | 1762 (ambos os lados) |  |
@@ -145,7 +145,7 @@ O Calorímetro Eletromagnético (ECAL) é o detector posicionado na região exte
 
 #### 3.2.3.1 Calorímetro Eletromagnético (ECAL)
 
-O ECAL [[23]](../README.md#ref-23), [[24]](../README.md#ref-24) é formado pela região central, nomeada Barril (EMB) que fica localizada na região $`\lvert\eta\rvert \lt 1{,}475`$, e pelas Tampas (EMEC) que estão localizadas na região $`1{,}375 \lt \lvert\eta\rvert \lt 3{,}2`$. Possui como material ativo o Argônio Líquido, como meio passivo são utilizadas placas de chumbo e como material absorvedor são utilizados eletrodos de cobre. O ECAL é subdividido em duas regiões, Barril e Tampa, além de três camadas: EM1, EM2 e EM3. A primeira camada (EM1), também nomeada como camada de tiras, tem esse nome pois é formada por finas tiras com alta granularidade em $`\eta`$, mas ao longo que o $`\eta`$ aumenta, a granularidade diminui devido a uma limitação física nessa camada. Isso permite uma precisão maior na medição da posição das partículas, além da alta precisão na identificação de fótons, por ser a primeira camada do detector onde os fótons interagem com a matéria. A segunda camada (EM2), segmentada com uma camada com granularidade $`(\Delta\eta\times\Delta\phi)\approx0{,}025\times0{,}025`$, tanto na região do Barril quanto na Tampa, além de uma camada adicional no EMEC com uma granularidade $`(\Delta\eta\times\Delta\phi)\approx0{,}1\times0{,}1`$, permite uma boa contenção do perfil do chuveiro eletromagnético para a medição de energia, por isso, é depositada nele a maior porção de energia absorvida pelo ECAL. A terceira camada (EM3) é formada pela região do Barril e Tampas (EMEC) que possuem a mesma granularidade de $`(\Delta\eta\times\Delta\phi)\approx0{,}050\times0{,}025`$ e tem como objetivo realizar a separação de chuveiros de altas energias, assim como de elétron/jato e $`\gamma`$/jato.
+O ECAL [[23]](../README.md#ref-23), [[24]](../README.md#ref-24) é formado pela região central, nomeada Barril (EMB) que fica localizada na região $`\lvert\eta\rvert \lt 1\text{,}475`$, e pelas Tampas (EMEC) que estão localizadas na região $`1\text{,}375 \lt \lvert\eta\rvert \lt 3\text{,}2`$. Possui como material ativo o Argônio Líquido, como meio passivo são utilizadas placas de chumbo e como material absorvedor são utilizados eletrodos de cobre. O ECAL é subdividido em duas regiões, Barril e Tampa, além de três camadas: EM1, EM2 e EM3. A primeira camada (EM1), também nomeada como camada de tiras, tem esse nome pois é formada por finas tiras com alta granularidade em $`\eta`$, mas ao longo que o $`\eta`$ aumenta, a granularidade diminui devido a uma limitação física nessa camada. Isso permite uma precisão maior na medição da posição das partículas, além da alta precisão na identificação de fótons, por ser a primeira camada do detector onde os fótons interagem com a matéria. A segunda camada (EM2), segmentada com uma camada com granularidade $`(\Delta\eta\times\Delta\phi)\approx0\text{,}025\times0\text{,}025`$, tanto na região do Barril quanto na Tampa, além de uma camada adicional no EMEC com uma granularidade $`(\Delta\eta\times\Delta\phi)\approx0\text{,}1\times0\text{,}1`$, permite uma boa contenção do perfil do chuveiro eletromagnético para a medição de energia, por isso, é depositada nele a maior porção de energia absorvida pelo ECAL. A terceira camada (EM3) é formada pela região do Barril e Tampas (EMEC) que possuem a mesma granularidade de $`(\Delta\eta\times\Delta\phi)\approx0\text{,}050\times0\text{,}025`$ e tem como objetivo realizar a separação de chuveiros de altas energias, assim como de elétron/jato e $`\gamma`$/jato.
 
 <a id="fig-3-6"></a>
 
@@ -159,17 +159,17 @@ O ECAL [[23]](../README.md#ref-23), [[24]](../README.md#ref-24) é formado pela 
 
 Na região exterior ao ECAL, no ATLAS, está localizado o Calorímetro Hadrônico (HCAL), que é segmentado em duas partes, o Barril, que possui duas regiões principais, sendo a primeira nomeada Calorímetro Hadrônico de Telhas (*TileCal*) e a segunda de Calorímetro Intermediário de Telhas Cintilantes (ITC) [[57]](../README.md#ref-57), além das Tampas do Calorímetro Hadrônico (HEC) [[58]](../README.md#ref-58).
 
-O *TileCal* [[59]](../README.md#ref-59), [[60]](../README.md#ref-60), localizado na região $`\lvert\eta\rvert \lt 1{,}7`$ e com mais de 5700 canais de leitura, possui uma segmentação longitudinal em três camadas: H0, H1 e H2. Possui esse nome devido às telhas de cintiladores de plástico que são utilizadas como material ativo e possui como material passivo o aço. O H0 e H1 possuem uma granularidade de $`(\Delta\eta\times\Delta\phi)\approx0{,}1\times0{,}1`$, enquanto o H2 possui uma granularidade de $`(\Delta\eta\times\Delta\phi)\approx0{,}2\times0{,}1`$; com isso, dá-se a possibilidade de conseguir uma melhor resolução de energia com a calibração realizada pelo depósito de energia em cada uma das camadas.
+O *TileCal* [[59]](../README.md#ref-59), [[60]](../README.md#ref-60), localizado na região $`\lvert\eta\rvert \lt 1\text{,}7`$ e com mais de 5700 canais de leitura, possui uma segmentação longitudinal em três camadas: H0, H1 e H2. Possui esse nome devido às telhas de cintiladores de plástico que são utilizadas como material ativo e possui como material passivo o aço. O H0 e H1 possuem uma granularidade de $`(\Delta\eta\times\Delta\phi)\approx0\text{,}1\times0\text{,}1`$, enquanto o H2 possui uma granularidade de $`(\Delta\eta\times\Delta\phi)\approx0\text{,}2\times0\text{,}1`$; com isso, dá-se a possibilidade de conseguir uma melhor resolução de energia com a calibração realizada pelo depósito de energia em cada uma das camadas.
 
-O ITC [[57]](../README.md#ref-57), localizado na região $`0{,}8 \lt \lvert\eta\rvert \lt 1{,}7`$, possui mais de 4000 canais de leitura e atua como uma extensão do Barril. O ITC também possui 3 segmentações longitudinais que seguem a granularidade das respectivas camadas do *TileCal*. O ITC é composto por uma barra cintiladora de 4 células que não possui material passivo e duas células adicionais que possuem material passivo. Essa estrutura tem como objetivo garantir a hermeticidade no detector, além de permitir a melhoria na calibração de fótons, elétrons e jatos hadrônicos.
+O ITC [[57]](../README.md#ref-57), localizado na região $`0\text{,}8 \lt \lvert\eta\rvert \lt 1\text{,}7`$, possui mais de 4000 canais de leitura e atua como uma extensão do Barril. O ITC também possui 3 segmentações longitudinais que seguem a granularidade das respectivas camadas do *TileCal*. O ITC é composto por uma barra cintiladora de 4 células que não possui material passivo e duas células adicionais que possuem material passivo. Essa estrutura tem como objetivo garantir a hermeticidade no detector, além de permitir a melhoria na calibração de fótons, elétrons e jatos hadrônicos.
 
-As Tampas do Calorímetro Hadrônico (HEC) [[58]](../README.md#ref-58) possuem 4 camadas e 2 segmentações longitudinais, onde estão localizadas nas regiões $`1{,}5 \lt \lvert\eta\rvert \lt 2{,}5`$ e $`2{,}5 \lt \lvert\eta\rvert \lt 3{,}2`$, respectivamente, além de suas relativas granularidades de $`(\Delta\eta\times\Delta\phi)\approx0{,}1\times0{,}1`$ e $`0{,}2\times0{,}2`$, contando com mais de 5600 canais de leitura, utiliza como material ativo o LAr e como material passivo é utilizado o cobre para suportar a enorme quantidade de radiação emitida nessa região. O HEC conta com 2 tampas de cada lado, onde cada tampa é composta por 32 módulos idênticos, onde cada módulo consiste em 24 chapas de cobre para a primeira tampa e 16 dessas chapas para a segunda tampa, separados por uma fissura de 8,5 mm contendo LAr e 3 eletrodos. Projetado para ser eficiente e menos custoso, o HEC consegue garantir a hermeticidade do detector e ainda deve atender aos requisitos de resolução de energia e linearidade do *TileCal*.
+As Tampas do Calorímetro Hadrônico (HEC) [[58]](../README.md#ref-58) possuem 4 camadas e 2 segmentações longitudinais, onde estão localizadas nas regiões $`1\text{,}5 \lt \lvert\eta\rvert \lt 2\text{,}5`$ e $`2\text{,}5 \lt \lvert\eta\rvert \lt 3\text{,}2`$, respectivamente, além de suas relativas granularidades de $`(\Delta\eta\times\Delta\phi)\approx0\text{,}1\times0\text{,}1`$ e $`0\text{,}2\times0\text{,}2`$, contando com mais de 5600 canais de leitura, utiliza como material ativo o LAr e como material passivo é utilizado o cobre para suportar a enorme quantidade de radiação emitida nessa região. O HEC conta com 2 tampas de cada lado, onde cada tampa é composta por 32 módulos idênticos, onde cada módulo consiste em 24 chapas de cobre para a primeira tampa e 16 dessas chapas para a segunda tampa, separados por uma fissura de 8,5 mm contendo LAr e 3 eletrodos. Projetado para ser eficiente e menos custoso, o HEC consegue garantir a hermeticidade do detector e ainda deve atender aos requisitos de resolução de energia e linearidade do *TileCal*.
 
 <a id="sec-3-2-3-3"></a>
 
 #### 3.2.3.3 Calorímetro Dianteiro (FCAL)
 
-O Calorímetro Dianteiro (FCAL - *Forward Calorimeter*) [[61]](../README.md#ref-61), [[62]](../README.md#ref-62) está posicionado na região $`3{,}1 \lt \lvert\eta\rvert \lt 4{,}9`$, que é a região mais próxima ao feixe de partículas, no Experimento ATLAS. Projetado para suportar altos níveis de radiação, devido à sua posição, tem como objetivo garantir hermeticidade para capturar partículas provenientes das colisões que tenham alto momento transverso, além de auxiliar na reconstrução de jatos. O FCAL utiliza como material ativo o LAr e possui uma segmentação longitudinal de 3 camadas: FCal1, FCal2 e FCal3.
+O Calorímetro Dianteiro (FCAL - *Forward Calorimeter*) [[61]](../README.md#ref-61), [[62]](../README.md#ref-62) está posicionado na região $`3\text{,}1 \lt \lvert\eta\rvert \lt 4\text{,}9`$, que é a região mais próxima ao feixe de partículas, no Experimento ATLAS. Projetado para suportar altos níveis de radiação, devido à sua posição, tem como objetivo garantir hermeticidade para capturar partículas provenientes das colisões que tenham alto momento transverso, além de auxiliar na reconstrução de jatos. O FCAL utiliza como material ativo o LAr e possui uma segmentação longitudinal de 3 camadas: FCal1, FCal2 e FCal3.
 
 <a id="fig-3-7"></a>
 
