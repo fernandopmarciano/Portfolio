@@ -48,25 +48,16 @@ Para cumprir as demandas de latência, o algoritmo recebe uma RoI aprovada pelo 
 
 - $`E_{\text{ratio}}`$: Variável definida pela razão entre a diferença de energia, entre o maior depósito de energia e o segundo maior, e a soma de suas energias na EM1.
 
-   ```math
-   E_{\text{ratio}} = \frac{E^{\text{S1}}_{\text{max,1}} - E^{\text{S1}}_{\text{max,2}}}{E^{\text{S1}}_{\text{max,1}} + E^{\text{S1}}_{\text{max,2}}}
-   \qquad\text{(4.1)}
-   ```
+   $`\displaystyle E_{\text{ratio}} = \frac{E^{\text{S1}}_{\text{max,1}} - E^{\text{S1}}_{\text{max,2}}}{E^{\text{S1}}_{\text{max,1}} + E^{\text{S1}}_{\text{max,2}}} \qquad\text{(4.1)}`$
 
 - Vazamento em $`\eta`$ ($`R_\eta`$): Variável que utiliza a energia depositada na EM2 em uma região de $`m\times n`$ células em $`\eta`$ e $`\phi`$ ao redor da célula mais energética.
 
-   ```math
-   R_{\eta} = \frac{E_{3 \times 7}}{E_{7 \times 7}}
-   \qquad\text{(4.2)}
-   ```
+   $`\displaystyle R_{\eta} = \frac{E_{3 \times 7}}{E_{7 \times 7}} \qquad\text{(4.2)}`$
 
 - Energia Transversa Eletromagnética ($`R_{T,\text{EM}}`$): Variável definida como a soma da energia transversa depositada ao longo de cada camada do EM, em uma região de $`\eta\times\phi = 3\times 7`$ células, centrada na célula mais energética da EM2.
 - Vazamento Hadrônico ($`R_{\text{had}}`$): Variável definida pela razão entre a energia transversa em HAD1 e a energia transversa eletromagnética.
 
-   ```math
-   E_{\text{had}} = \frac{E^{\text{had}}_{\text{T}}}{E^{\text{EM}}_{\text{T}}}
-   \qquad\text{(4.3)}
-   ```
+   $`\displaystyle E_{\text{had}} = \frac{E^{\text{had}}_{\text{T}}}{E^{\text{EM}}_{\text{T}}} \qquad\text{(4.3)}`$
 
 - Anéis de Energia (*Rings*): Anéis construídos a partir do primeiro anel que é a célula com maior energia depositada na posição $`\eta\times\phi`$ do EM2. O próximo anel é montado a partir da soma da energia das células adjacentes ao anel anterior, e esse método se repete até que a condição de quantidade de anéis por camada do detector seja satisfeita.
 
