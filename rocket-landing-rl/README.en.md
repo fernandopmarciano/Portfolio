@@ -189,7 +189,7 @@ Table 2 defines the identifier of each model, used throughout the text, tables, 
 
 **Figure 2.** Success rate by challenge: PPO-MT23-s1, CC-P and the best baseline model. Bars: 95% CI. Data: [[D1]](#dados), [[D5]](#dados), [[D7]](#dados).
 
-PPO-MT23-s1 reached 99.72% ± 0.03% on average [[D1]](#dados). The difference from CC-P is not significant on seven challenges and favors CC-P on the other five; the largest is on Chaos, −1.10 ± 0.28 pp (Figure 2a).
+PPO-MT23-s1 reached 99.72% ± 0.03% on average [[D1]](#dados). The difference from CC-P is not significant on seven challenges and favors CC-P on the other five; the largest is on Chaos, −1.10 ± 0.28 pp (Figure 3a).
 
 ![Success rate difference between PPO and classical control](figuras/diferenca_en.png)
 

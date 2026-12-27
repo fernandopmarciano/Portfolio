@@ -189,7 +189,7 @@ A Tabela 2 define o identificador de cada modelo, usado em todo o texto, nas tab
 
 **Figura 2.** Taxa de sucesso por desafio: PPO-MT23-s1, CC-P e o melhor modelo de referência. Barras: IC 95%. Dados: [[D1]](#dados), [[D5]](#dados), [[D7]](#dados).
 
-O PPO-MT23-s1 obteve 99,72% ± 0,03% na média [[D1]](#dados). A diferença para o CC-P não é significativa em sete desafios e favorece o CC-P nos outros cinco; a maior ocorre no Caos, −1,10 ± 0,28 p.p. (Figura 2a).
+O PPO-MT23-s1 obteve 99,72% ± 0,03% na média [[D1]](#dados). A diferença para o CC-P não é significativa em sete desafios e favorece o CC-P nos outros cinco; a maior ocorre no Caos, −1,10 ± 0,28 p.p. (Figura 3a).
 
 ![Diferença de taxa de sucesso entre PPO e controle clássico](figuras/diferenca_pt.png)
 
