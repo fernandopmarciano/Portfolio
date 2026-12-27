@@ -2,6 +2,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.9+-blue?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c?logo=pytorch&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-FF6F00?logo=tensorflow&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.0+-f7931e?logo=scikit-learn&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-16-000?logo=next.js&logoColor=white)
@@ -38,18 +39,22 @@
 
 ---
 
-## Competencias Tecnicas
+## Competências Técnicas
 
 | Categoria | Tecnologias |
 |-----------|-------------|
-| **ML e Deep Learning** | PyTorch, scikit-learn, XGBoost, Hugging Face, FAISS |
-| **NLP** | TF-IDF, Word2Vec, BERT, FinBERT, analise de sentimento |
-| **Visao Computacional** | Redes Siamesas, EfficientNetV2, metric learning, contrastive loss |
-| **IA Generativa** | Llama 3.3 70B (Groq), Google Gemini, TTS, streaming SSE |
-| **Validacao** | Walk-Forward, Stratified K-Fold, PR-AUC, t-test |
-| **Full-Stack** | Next.js, React, TypeScript, Node.js, Tailwind, Supabase, Docker |
-| **Seguranca** | LGPD, rate limiting, sanitizacao de input, CSP, OWASP |
-| **Infraestrutura** | Docker, Railway, Vercel, Google Cloud, GitHub Actions |
+| **ML e Deep Learning** | PyTorch, TensorFlow/Keras, scikit-learn, XGBoost, LightGBM, CatBoost, Hugging Face, FAISS |
+| **Aprendizado por Reforço** | PPO, Gymnasium, Stable-Baselines3, algoritmos genéticos |
+| **Séries Temporais** | ARIMA (statsmodels, pmdarima), Prophet |
+| **NLP** | TF-IDF, Word2Vec, BERT, FinBERT, NLTK, Gensim, análise de sentimento |
+| **Visão Computacional** | Redes Siamesas, EfficientNetV2, torchvision, timm, metric learning, contrastive loss |
+| **IA Generativa** | Llama 3.3 70B (Groq), Google Gemini, llama.cpp, fine-tuning com LoRA/QLoRA (PEFT, TRL, Unsloth), Diffusers, Whisper (STT), Piper (TTS), streaming SSE |
+| **Validação e Otimização** | Walk-Forward, Stratified K-Fold, PR-AUC, t-test, IC 95%, Optuna |
+| **Interpretabilidade** | SHAP, LIME |
+| **Dados e Computação Científica** | Python, NumPy, pandas, SciPy, Numba, Matplotlib, Seaborn |
+| **Full-Stack** | Next.js, React, TypeScript, Node.js, Express, FastAPI, Tailwind, Supabase, Docker |
+| **Segurança** | LGPD, rate limiting, sanitização de input, CSP, OWASP |
+| **Testes e Infraestrutura** | pytest, Vitest, Docker, Railway, Vercel, Google Cloud, GitHub Actions |
 
 ---
 
