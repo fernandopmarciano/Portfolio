@@ -14,6 +14,10 @@
 
 **Palavras-chave:** aprendizado por reforço; PPO; multitarefa; pouso de foguete; controle clássico; avaliação estatística.
 
+![Método: treinamento, seleção e avaliação](figuras/metodo_pt.png)
+
+**Figura 1.** Método. (a) Treinamento: a política recebe 20 variáveis do simulador e escolhe a ação; a recompensa alimenta o PPO, que atualiza os pesos (seções 3.1 a 3.5). O peso de cada cenário depende da sua taxa de sucesso recente, p. (b) Seleção e avaliação do PPO-MT23-s1 e do CC-P, com as mesmas faixas de sementes nos dois métodos (seções 3.6 e 3.7). O PPO-MT26b-sel e o CC-X seguem fluxo semelhante, nos três desafios com perturbação.
+
 ## 1. Introdução
 
 O pouso de um foguete com o próprio motor é um problema de controle com combustível escasso, empuxo limitado e uma única tentativa [[1]](#ref-1). A solução de referência é a orientação por otimização convexa, que calcula a trajetória a partir de um modelo do veículo [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4). No aprendizado por reforço profundo [[30]](#ref-30), a política é obtida por tentativa em simulação, abordagem já aplicada ao pouso planetário com seis graus de liberdade [[5]](#ref-5).
@@ -183,19 +187,19 @@ A Tabela 2 define o identificador de cada modelo, usado em todo o texto, nas tab
 
 ![Taxa de sucesso por desafio](figuras/sucesso_pt.png)
 
-**Figura 1.** Taxa de sucesso por desafio: PPO-MT23-s1, CC-P e o melhor modelo de referência. Barras: IC 95%. Dados: [[D1]](#dados), [[D5]](#dados), [[D7]](#dados).
+**Figura 2.** Taxa de sucesso por desafio: PPO-MT23-s1, CC-P e o melhor modelo de referência. Barras: IC 95%. Dados: [[D1]](#dados), [[D5]](#dados), [[D7]](#dados).
 
 O PPO-MT23-s1 obteve 99,72% ± 0,03% na média [[D1]](#dados). A diferença para o CC-P não é significativa em sete desafios e favorece o CC-P nos outros cinco; a maior ocorre no Caos, −1,10 ± 0,28 p.p. (Figura 2a).
 
 ![Diferença de taxa de sucesso entre PPO e controle clássico](figuras/diferenca_pt.png)
 
-**Figura 2.** Diferença de taxa de sucesso: (a) PPO-MT23-s1 − CC-P nos 12 desafios; (b) PPO-MT26b-sel − CC-X nos desafios com perturbação. Valores negativos favorecem o controle clássico. Barras: IC 95%. Dados: [[D1]](#dados), [[D5]](#dados), [[D10]](#dados), [[D11]](#dados).
+**Figura 3.** Diferença de taxa de sucesso: (a) PPO-MT23-s1 − CC-P nos 12 desafios; (b) PPO-MT26b-sel − CC-X nos desafios com perturbação. Valores negativos favorecem o controle clássico. Barras: IC 95%. Dados: [[D1]](#dados), [[D5]](#dados), [[D10]](#dados), [[D11]](#dados).
 
 **Variação entre treinos.** A média dos três treinos foi de 99,49% ± 0,68% [[D2]](#dados). A maior variação ocorreu na Maratona 10 alvos, em que o treino de menor desempenho obteve 96,54% ± 0,38%.
 
 ![Taxa de sucesso durante o treinamento do PPO-MT23](figuras/treinamento_pt.png)
 
-**Figura 3.** Taxa de sucesso durante o treinamento do PPO-MT23, em 14 cenários de avaliação com 200 voos cada. Faixa: IC 95% da média de três treinos. Dados: [[D4]](#dados).
+**Figura 4.** Taxa de sucesso durante o treinamento do PPO-MT23, em 14 cenários de avaliação com 200 voos cada. Faixa: IC 95% da média de três treinos. Dados: [[D4]](#dados).
 
 **Combinações ausentes do treino.** Nos três desafios marcados com \*, a média dos três treinos foi de 100,00% ± 0,01% (Tempestade), 98,67% ± 4,62% (Maratona 10 alvos) e 99,25% ± 1,68% (Missão impossível) [[D2]](#dados). São combinações novas de condições já treinadas, no mesmo simulador.
 
@@ -370,7 +374,7 @@ O PPO-MT23-s1, treinado em cerca de uma hora sem placa de vídeo, obteve 99,72% 
 
 ## Disponibilidade de dados e código
 
-- **Dados:** todos os arquivos citados com D estão em [dados/](dados/). O programa [conferir.py](conferir.py) recalcula e confere cada medida desta página e da do simulador, e rejeita percentuais sem margem de erro. O programa [figuras.py](figuras.py) gera as Figuras 1 a 3.
+- **Dados:** todos os arquivos citados com D estão em [dados/](dados/). O programa [conferir.py](conferir.py) recalcula e confere cada medida desta página e da do simulador, e rejeita percentuais sem margem de erro. O programa [figuras.py](figuras.py) gera as Figuras 1 a 4.
 - **Simulador e redes:** [código aberto](simulador/), licença MIT, também [no navegador](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/).
 - **Código de treino:** repositório privado, disponível sob pedido ao autor.
 
