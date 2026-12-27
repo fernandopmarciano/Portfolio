@@ -9,7 +9,7 @@
 
 **Formacao:** Mestre em Engenharia Eletrica (Inteligencia Computacional e Machine Learning) [COPPE-UFRJ] | Graduado em Fisica Bacharelado [UERJ]
 
-**Pesquisa:** colaboracao com o experimento ATLAS, no CERN, durante o mestrado — [ver a dissertacao](dissertacao-mestrado/)
+**Pesquisa:** colaboração com o experimento ATLAS, no CERN, durante o mestrado — [dissertação](dissertacao-mestrado/)
 
 ---
 
@@ -27,12 +27,12 @@
 
 | Projeto | Area | Resultado Principal |
 |---------|------|---------------------|
-| [Dissertacao de mestrado, em colaboracao com o ATLAS/CERN](dissertacao-mestrado/) | Aprendizado Semi-Supervisionado / Fisica de Particulas | 189.360 candidatos a eletron de colisoes reais do LHC; reducao de 84 → 9 → 2 dimensoes com PCA e mapa de Kohonen de 2.178 neuronios, e K-Means, com 10 folds. 2 grupos em todos os folds e um novo ponto de operacao, o medium+, com alta variacao entre os folds |
+| [Dissertação de mestrado, em colaboração com o ATLAS/CERN](dissertacao-mestrado/) | Aprendizado Semi-Supervisionado / Física de Partículas | Filtragem *offline* de elétrons com PCA (84 → 9 componentes, 95% da variância), mapa auto-organizável (9 → 2 dimensões) e K-Means, em 10 *folds*. Dois *clusters* em todos os *folds*. No critério *medium*, conjunto de teste: VP 13,42% ± 1,97%, VN 36,51% ± 27,23%, FP 13,40% ± 2,01%, FN 36,68% ± 27,28% (IC 95% aproximado) |
 | [Market Forecast](market-forecast/) | Series Temporais / Finanças | Acerta a direcao do IBOVESPA em 59,5% ± 2,1% dos dias, +7,6 ± 2,9 pp sobre chutar sempre alta; com filtro de operacoes, Sharpe 2,45 ± 0,66 (backtest 2017-2024, IC 95%) |
 | [Logo Forgery Detection](logo-forgery-detection/) | Visao Computacional | Reconhece a marca de um logo: AUC-ROC 0,957 ± 0,020 em fotos que o treino nao viu, e a busca por similaridade acerta 94,4% ± 1,4% das consultas (IC 95%). Ainda aceita a maioria das copias adulteradas |
 | [NLP Sentiment](nlp-sentiment/) | Processamento de Linguagem Natural | FinBERT ajustado acerta 93,8% ± 1,8% das sentencas financeiras, +10,7 ± 2,9 pp sobre o SVM com TF-IDF (83,1% ± 3,0%); responder sempre neutro acerta 62,1% ± 3,7% (IC 95%) |
 | [Fraud Detection](fraud-detection/) | Classificação Binaria / Financas | PR-AUC 0,9987 ± 0,0037 em 1,27M de transacoes de teste; recall de 99,82% ± 0,36% com 64 ± 16 alertas falsos (IC 95%) |
-| [Rocket Landing RL](rocket-landing-rl/) | Aprendizado por Reforco Profundo (PPO multitarefa) | Redes de 20 mil parametros, treinadas do zero em CPU: PPO-MT23-s1, com 99,72% ± 0,03% de sucesso na media de 12 desafios (± IC 95%, 10.000 voos por desafio), e PPO-MT26b-sel, com 91,42% ± 0,32% em tres desafios com perturbacao. [Jogue contra a IA no navegador](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/) |
+| [Rocket Landing RL](rocket-landing-rl/) | Aprendizado por Reforço Profundo (PPO multitarefa) | Taxa de sucesso em 12 desafios: 99,72% ± 0,03% (rede PPO-MT23-s1, 20.490 parâmetros) e 99,93% ± 0,02% (controlador clássico CC-P); entre três treinos, diferença média de −0,40 ± 0,69 p.p., não significativa. Em três desafios com perturbação: 91,42% ± 0,32% (PPO-MT26b-sel) e 98,19% ± 0,16% (CC-X). IC 95%. [Jogo no navegador](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/) |
 | [Pokemon TCG Agent](pokemon-tcg-agent/) | Agentes / Metodologia de Medicao | Pokemon TCG AI Battle Challenge (Strategy), encerrado em 13/09/2026: 37 pp de vitoria atribuidos ao agente pertenciam as cartas; lista sozinha vence 89,2% ± 1,2% |
 | [Iris Classifier](iris-classifier/) | Classificacao Multiclasse | 7 algoritmos comparados: LDA e SVM com 97,5% ± 2,9% no 10-fold; o LDA acerta 30 de 30 flores no teste, 100% ± 11,4% (IC 95%) |
 
