@@ -143,8 +143,8 @@ Analise de Erros + Interpretabilidade (LIME)
 
 ## Autor
 
-**Fernando Marciano** — [LinkedIn](https://www.linkedin.com/in/fernandopmarciano/)
+**Fernando Marciano** — [LinkedIn](https://www.linkedin.com/in/fernandomarciano/)
 
 ---
 
-> Interessado no codigo-fonte ou em uma demonstracao? Entre em contato pelo [LinkedIn](https://www.linkedin.com/in/fernandopmarciano/).
+> Interessado no codigo-fonte ou em uma demonstracao? Entre em contato pelo [LinkedIn](https://www.linkedin.com/in/fernandomarciano/).

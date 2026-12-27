@@ -2,7 +2,7 @@
 
 🇧🇷 [Português](README.md)  ·  🇬🇧 **English**
 
-**Fernando Marciano** · [LinkedIn](https://www.linkedin.com/in/fernandopmarciano/) · December 26, 2026 · project version 0.18.0
+**Fernando Marciano** · [LinkedIn](https://www.linkedin.com/in/fernandomarciano/) · December 26, 2026 · project version 0.18.0
 
 **[Browser game](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/)** · **[Open simulator](simulador/README.en.md)** · **[Data](#dados)**
 
