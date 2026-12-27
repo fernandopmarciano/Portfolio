@@ -39,9 +39,9 @@ def abrir_janela(tamanho=TAMANHO):
 
 
 def intervalo(valor, ic95, unidade):
-    """O valor e o erro dele: 13,17 s [13,08; 13,26] (IC 95%)."""
-    a, b = ic95
-    return f"{numero(valor, 2)}{unidade} [{numero(a, 2)}; {numero(b, 2)}]"
+    """O valor e a margem do IC 95%: 98,75% ± 0,59% ou 13,17 ± 0,06 s."""
+    margem = numero(max(valor - ic95[0], ic95[1] - valor), 2)
+    return f"{numero(valor, 2)}{'%' if unidade == '%' else ''} ± {margem}{unidade}"
 
 
 def sortear_semente():

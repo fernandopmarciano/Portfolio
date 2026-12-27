@@ -6,7 +6,7 @@ Pilote um foguete e pouse na barca, sozinho ou contra a IA do projeto [Rocket La
 
 ![A escolha do desafio e um duelo: o foguete marcado P1 é o do jogador, e o transparente, marcado IA, é o da rede](../assets/simulador.gif)
 
-> Duelo no Motor falhando, em velocidade real. Neste vídeo, quem aperta as teclas do P1 é um piloto automático de teste. Escolhi um duelo que ele vence.
+**Vídeo 1.** Duelo no Motor falhando, em velocidade real. O jogador (P1) é um piloto automático de teste; duelo escolhido entre os vencidos por ele.
 
 ## Como jogar
 
@@ -51,28 +51,37 @@ Nos dois modos você escolhe a dificuldade e o desafio. A tela fica parada e mos
 
 ## Os desafios
 
-| Dificuldade | Desafio | O que acontece | A IA completa [IC 95%] | Tempo médio da IA [IC 95%] |
+**Tabela 1.** Taxa de sucesso e tempo médio da IA por desafio, em 2.000 voos cada. Valores em estimativa ± margem do IC 95%.
+
+| Dificuldade | Desafio | O que acontece | Taxa de sucesso da IA | Tempo médio da IA |
 |---|---|---|---|---|
-| Fácil | Pouso clássico | Caia do céu e pouse de pé na barca. | 100,00% [99,81; 100,00] | 13,17 s [13,10; 13,23] |
-| Fácil | Caça ao alvo | Acerte o alvo e pouse na barca. | 100,00% [99,81; 100,00] | 21,61 s [21,47; 21,76] |
-| Fácil | Chegada veloz | Venha de longe, freie e pouse. | 100,00% [99,81; 100,00] | 13,52 s [13,46; 13,58] |
-| Médio | Voo rasante | Baixo e longe: não toque na água. | 99,30% [98,83; 99,58] | 10,52 s [10,40; 10,64] |
-| Médio | Barca à deriva | A barca anda: pouse nela em movimento. | 100,00% [99,81; 100,00] | 13,53 s [13,47; 13,59] |
-| Médio | Tempestade | Pouse com vento forte e rajadas. | 100,00% [99,81; 100,00] | 13,61 s [13,55; 13,67] |
-| Difícil | De cabeça para baixo | Desvire o foguete antes do mar. | 98,75% [98,16; 99,15] | 17,55 s [17,46; 17,65] |
-| Difícil | Tanque no fim | Leve demais para pairar: freie em pulsos. | 96,50% [95,60; 97,22] | 9,89 s [9,85; 9,93] |
-| Extremo | 5 alvos + pousar | Decole, acerte 5 alvos na tempestade e pouse. | 99,95% [99,72; 99,99] | 53,81 s [53,48; 54,14] |
-| Extremo | Mar agitado | O convés sobe e desce: acerte a hora do toque. | 99,60% [99,21; 99,80] | 22,85 s [22,63; 23,08] |
-| Extremo | Alvo em movimento | Ele voa em círculos: acerte e depois pouse. | 88,55% [87,08; 89,87] | 40,94 s [40,22; 41,65] |
-| Extremo | Motor falhando | O motor apaga por um instante, sem avisar. | 80,00% [78,19; 81,69] | 16,74 s [16,62; 16,86] |
+| Fácil | Pouso clássico | Caia do céu e pouse de pé na barca. | 100,00% ± 0,19% | 13,17 ± 0,07 s |
+| Fácil | Caça ao alvo | Acerte o alvo e pouse na barca. | 100,00% ± 0,19% | 21,61 ± 0,15 s |
+| Fácil | Chegada veloz | Venha de longe, freie e pouse. | 100,00% ± 0,19% | 13,52 ± 0,06 s |
+| Médio | Voo rasante | Baixo e longe: não toque na água. | 99,30% ± 0,47% | 10,52 ± 0,12 s |
+| Médio | Barca à deriva | A barca anda: pouse nela em movimento. | 100,00% ± 0,19% | 13,53 ± 0,06 s |
+| Médio | Tempestade | Pouse com vento forte e rajadas. | 100,00% ± 0,19% | 13,61 ± 0,06 s |
+| Difícil | De cabeça para baixo | Desvire o foguete antes do mar. | 98,75% ± 0,59% | 17,55 ± 0,10 s |
+| Difícil | Tanque no fim | Leve demais para pairar: freie em pulsos. | 96,50% ± 0,90% | 9,89 ± 0,04 s |
+| Extremo | 5 alvos + pousar | Decole, acerte 5 alvos na tempestade e pouse. | 99,95% ± 0,23% | 53,81 ± 0,33 s |
+| Extremo | Mar agitado | O convés sobe e desce: acerte a hora do toque. | 99,60% ± 0,39% | 22,85 ± 0,23 s |
+| Extremo | Alvo em movimento | Ele voa em círculos: acerte e depois pouse. | 88,55% ± 1,47% | 40,94 ± 0,72 s |
+| Extremo | Motor falhando | O motor apaga por um instante, sem avisar. | 80,00% ± 1,81% | 16,74 ± 0,12 s |
 
 **A largada muda a cada voo.** No ar, o foguete aparece num lugar sorteado do mapa. Quando se decola da barca, quem muda de lugar é ela, sem ir para os cantos. No duelo, você e a IA saem juntos do mesmo ponto.
 
-Cada linha vem de 2.000 voos da IA neste simulador, com essas largadas, e o tempo é a média dos voos completos. Os dois têm intervalo de confiança de 95%, também na tela do jogo. As redes não foram treinadas de novo. No projeto original o foguete larga em faixas mais estreitas, e os desafios de alvo acabam no alvo, sem pouso. Por isso os números do [artigo](../artigo/README.md) são outros. A divisão em dificuldades foi feita à mão, pensando em quem joga. Ela não foi medida com jogadores.
+O tempo é a média dos voos completos. A tela do jogo mostra os mesmos valores, com a mesma notação. As redes não foram treinadas de novo. No projeto original o foguete larga em faixas mais estreitas, e os desafios de alvo acabam no alvo, sem pouso. Por isso os números do [artigo](../README.md) são outros. A divisão em dificuldades foi feita à mão, pensando em quem joga. Ela não foi medida com jogadores.
 
 ## A IA
 
-São as duas redes do projeto, sem treino novo. Cada uma tem 20.490 parâmetros e roda só com NumPy, 10 decisões por segundo. O jogo usa [ia_dificeis.json](foguete/ia_dificeis.json) no Mar agitado, no Alvo em movimento e no Motor falhando, e [ia.json](foguete/ia.json) nos outros. No Alvo em movimento as duas se revezam: a primeira persegue o alvo e, depois do acerto, a outra pousa. O [artigo](../artigo/README.md) conta como elas foram treinadas e medidas.
+O jogo usa dois modelos do projeto, sem treino adicional. Cada um tem 20.490 parâmetros e roda só com NumPy, a 10 decisões por segundo.
+
+| Modelo | Arquivo | Desafios |
+|---|---|---|
+| **PPO-MT23-s1** | [ia.json](foguete/ia.json) | Todos, exceto os três da linha seguinte |
+| **PPO-MT26b-sel** | [ia_dificeis.json](foguete/ia_dificeis.json) | Mar agitado, Alvo em movimento e Motor falhando |
+
+No Alvo em movimento, o PPO-MT26b-sel persegue o alvo e, depois do acerto, o PPO-MT23-s1 pousa. O treinamento e a avaliação estão descritos no [artigo](../README.md).
 
 ## O código
 
@@ -93,7 +102,7 @@ pip install pytest
 python -m pytest testes
 ```
 
-Para medir a IA você mesmo, `python testes/medir_ia.py motor 1000` voa mil vezes e mostra o resultado com a estimativa de erro. O primeiro nome é o do desafio em `desafios.py`. Com `--original`, as largadas e o fim do voo são os do projeto original, como no artigo.
+Para medir a IA você mesmo, `python testes/medir_ia.py motor 1000` voa mil vezes e mostra o resultado com a margem do IC 95%. O primeiro nome é o do desafio em `desafios.py`. Com `--original`, as largadas e o fim do voo são os do projeto original, como no artigo.
 
 ## No navegador
 

@@ -6,7 +6,7 @@ Fly a rocket and land it on the barge, alone or against the AI of the [Rocket La
 
 ![Choosing a challenge and a duel: the rocket marked P1 is the player's, and the transparent one, marked IA, is the network's](../assets/simulador.gif)
 
-> A Failing-engine duel at real speed. In this video, a test autopilot presses P1's keys. I chose a duel it wins.
+**Video 1.** Failing engine duel, at real speed. The player (P1) is a test autopilot; the duel was chosen among those it won.
 
 ## How to play
 
@@ -51,28 +51,37 @@ Both modes let you pick the difficulty and the challenge. The view stays still a
 
 ## The challenges
 
-| Difficulty | Challenge | What happens | AI success [95% CI] | AI mean time [95% CI] |
+**Table 1.** Success rate and mean time of the AI by challenge, over 2,000 flights each. Values as estimate ± margin of the 95% CI.
+
+| Difficulty | Challenge | What happens | AI success rate | AI mean time |
 |---|---|---|---|---|
-| Easy | Classic landing | Fall from the sky and land upright on the barge. | 100.00% [99.81, 100.00] | 13.17 s [13.10, 13.23] |
-| Easy | Target hunt | Hit the target and land on the barge. | 100.00% [99.81, 100.00] | 21.61 s [21.47, 21.76] |
-| Easy | Fast approach | Come from afar, brake and land. | 100.00% [99.81, 100.00] | 13.52 s [13.46, 13.58] |
-| Medium | Low and far | Low and far: stay off the water. | 99.30% [98.83, 99.58] | 10.52 s [10.40, 10.64] |
-| Medium | Drifting barge | The barge moves: land on it. | 100.00% [99.81, 100.00] | 13.53 s [13.47, 13.59] |
-| Medium | Storm | Land in strong wind and gusts. | 100.00% [99.81, 100.00] | 13.61 s [13.55, 13.67] |
-| Hard | Upside down | Flip the rocket before the sea. | 98.75% [98.16, 99.15] | 17.55 s [17.46, 17.65] |
-| Hard | Almost out of fuel | Too light to hover: brake in pulses. | 96.50% [95.60, 97.22] | 9.89 s [9.85, 9.93] |
-| Extreme | 5 targets + landing | Take off, hit 5 targets in a storm and land. | 99.95% [99.72, 99.99] | 53.81 s [53.48, 54.14] |
-| Extreme | Rough sea | The deck rises and falls: time the touch. | 99.60% [99.21, 99.80] | 22.85 s [22.63, 23.08] |
-| Extreme | Moving target | It flies in circles: hit it, then land. | 88.55% [87.08, 89.87] | 40.94 s [40.22, 41.65] |
-| Extreme | Failing engine | The engine cuts out for a moment, unannounced. | 80.00% [78.19, 81.69] | 16.74 s [16.62, 16.86] |
+| Easy | Classic landing | Fall from the sky and land upright on the barge. | 100.00% ± 0.19% | 13.17 ± 0.07 s |
+| Easy | Target hunt | Hit the target and land on the barge. | 100.00% ± 0.19% | 21.61 ± 0.15 s |
+| Easy | Fast approach | Come from afar, brake and land. | 100.00% ± 0.19% | 13.52 ± 0.06 s |
+| Medium | Low and far | Low and far: stay off the water. | 99.30% ± 0.47% | 10.52 ± 0.12 s |
+| Medium | Drifting barge | The barge moves: land on it. | 100.00% ± 0.19% | 13.53 ± 0.06 s |
+| Medium | Storm | Land in strong wind and gusts. | 100.00% ± 0.19% | 13.61 ± 0.06 s |
+| Hard | Upside down | Flip the rocket before the sea. | 98.75% ± 0.59% | 17.55 ± 0.10 s |
+| Hard | Almost out of fuel | Too light to hover: brake in pulses. | 96.50% ± 0.90% | 9.89 ± 0.04 s |
+| Extreme | 5 targets + landing | Take off, hit 5 targets in a storm and land. | 99.95% ± 0.23% | 53.81 ± 0.33 s |
+| Extreme | Rough sea | The deck rises and falls: time the touch. | 99.60% ± 0.39% | 22.85 ± 0.23 s |
+| Extreme | Moving target | It flies in circles: hit it, then land. | 88.55% ± 1.47% | 40.94 ± 0.72 s |
+| Extreme | Failing engine | The engine cuts out for a moment, unannounced. | 80.00% ± 1.81% | 16.74 ± 0.12 s |
 
 **The start changes on every flight.** In the air, the rocket appears at a random place on the map. When you take off from the barge, it is the barge that changes place, staying away from the corners. In the duel, you and the AI leave together from the same point.
 
-Each row comes from 2,000 AI flights in this simulator, with these starts, and the time is the mean of the completed flights. Both have 95% confidence intervals, on the game's screen too. The networks were not retrained. In the original project the rocket starts within narrower ranges, and the target challenges end at the target, with no landing, so the numbers in the [paper](../artigo/README.en.md) are different. The difficulty levels were set by hand with a player in mind. They were not measured with players.
+The time is the mean of the completed flights. The game's screen shows the same values, in the same notation. The networks were not retrained. In the original project the rocket starts within narrower ranges, and the target challenges end at the target, with no landing, so the numbers in the [paper](../README.en.md) are different. The difficulty levels were set by hand with a player in mind. They were not measured with players.
 
 ## The AI
 
-These are the project's two networks, with no new training. Each has 20,490 parameters and runs on NumPy alone, 10 decisions per second. The game uses [ia_dificeis.json](foguete/ia_dificeis.json) on Rough sea, Moving target and Failing engine, and [ia.json](foguete/ia.json) on the others. On Moving target the two take turns: the first chases the target and, after the hit, the other lands. The [paper](../artigo/README.en.md) tells how they were trained and measured.
+The game uses two models of the project, with no additional training. Each has 20,490 parameters and runs on NumPy alone, at 10 decisions per second.
+
+| Model | File | Challenges |
+|---|---|---|
+| **PPO-MT23-s1** | [ia.json](foguete/ia.json) | All except the three in the next row |
+| **PPO-MT26b-sel** | [ia_dificeis.json](foguete/ia_dificeis.json) | Rough sea, Moving target and Failing engine |
+
+On Moving target, PPO-MT26b-sel chases the target and, after the hit, PPO-MT23-s1 lands. Training and evaluation are described in the [paper](../README.en.md).
 
 ## The code
 
@@ -93,7 +102,7 @@ pip install pytest
 python -m pytest testes
 ```
 
-To measure the AI yourself, `python testes/medir_ia.py motor 1000` flies a thousand times and shows the result with its error estimate. The first name is the challenge's in `desafios.py`. With `--original`, the starts and the end of the flight are the original project's, as in the article.
+To measure the AI yourself, `python testes/medir_ia.py motor 1000` flies a thousand times and shows the result with the margin of its 95% CI. The first name is the challenge's in `desafios.py`. With `--original`, the starts and the end of the flight are the original project's, as in the article.
 
 ## In the browser
 

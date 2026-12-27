@@ -17,7 +17,7 @@ const TECLAS = {
   Escape: "volta", KeyT: "nivela", KeyV: "velocidade", KeyR: "repete", KeyF: "cheia",
 };
 const VOAR = ["sobe", "esquerda", "direita"];
-const intervalo = (v, [a, b], unidade) => `${numero(v, 2)}${unidade} [${numero(a, 2)}; ${numero(b, 2)}]`;
+const intervalo = (v, [a, b], unidade) => `${numero(v, 2)}${unidade === "%" ? "%" : ""} ± ${numero(Math.max(v - a, b - v), 2)}${unidade}`;
 const sortear = () => Math.floor(Math.random() * 1e9);
 const dentro = ([x, y, w, h], [px, py]) => px >= x && px < x + w && py >= y && py < y + h;
 
