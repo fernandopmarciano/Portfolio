@@ -23,17 +23,17 @@ Analise completa dos dados: histogramas, BoxPlot e Violin Plot por especie, Pair
 
 ### Comparacao de Modelos
 
-Acuracia. Entre colchetes, o intervalo de confianca de 95%.
+Acuracia. O ± e a margem do intervalo de confianca de 95%; quando o intervalo e assimetrico, vale o lado maior. Nenhuma acuracia passa de 100%.
 
-| Modelo | 10-fold, 120 flores (media ± desvio) | Teste, 30 flores |
-|--------|--------------------------------------|------------------|
-| **Linear Discriminant Analysis** | **97,5% ± 4,0%** [94,6; 100] | **30 de 30: 100%** [88,6; 100] |
-| **SVM** | **97,5% ± 4,0%** [94,6; 100] | 29 de 30: 96,7% [83,3; 99,4] |
-| KNN (k=5) | 96,7% ± 4,3% [93,6; 99,7] | 30 de 30: 100% [88,6; 100] |
-| Logistic Regression | 95,8% ± 4,4% [92,7; 99,0] | 29 de 30: 96,7% [83,3; 99,4] |
-| Naive Bayes | 95,8% ± 4,4% [92,7; 99,0] | 29 de 30: 96,7% [83,3; 99,4] |
-| Decision Tree | 95,0% ± 4,3% [91,9; 98,1] | 28 de 30: 93,3% [78,7; 98,2] |
-| K-Means (k=3) | 89,2% ± 5,6% [85,1; 93,2] | 27 de 30: 90,0% [74,4; 96,5] |
+| Modelo | 10-fold, 120 flores | Teste, 30 flores |
+|--------|---------------------|------------------|
+| **Linear Discriminant Analysis** | **97,5% ± 2,9%** | **30 de 30: 100% ± 11,4%** |
+| **SVM** | **97,5% ± 2,9%** | 29 de 30: 96,7% ± 13,4% |
+| KNN (k=5) | 96,7% ± 3,1% | 30 de 30: 100% ± 11,4% |
+| Logistic Regression | 95,8% ± 3,2% | 29 de 30: 96,7% ± 13,4% |
+| Naive Bayes | 95,8% ± 3,2% | 29 de 30: 96,7% ± 13,4% |
+| Decision Tree | 95,0% ± 3,1% | 28 de 30: 93,3% ± 14,6% |
+| K-Means (k=3) | 89,2% ± 4,1% | 27 de 30: 90,0% ± 15,6% |
 
 Os seis modelos supervisionados empatam dentro do erro: acertar 30 de 30 so garante que a acuracia esta entre 88,6% e 100%.
 
@@ -43,15 +43,15 @@ Cada uma das 120 flores foi prevista por um modelo que nao a viu no treino. O pe
 
 | | Previu Setosa | Previu Versicolor | Previu Virginica |
 |---|---|---|---|
-| **Setosa** (40) | **40 [36; 40] (33,3% [30,4; 33,3])** | 0 [0; 4] (0% [0; 2,9]) | 0 [0; 4] (0% [0; 2,9]) |
-| **Versicolor** (40) | 0 [0; 4] (0% [0; 2,9]) | **38 [33; 39] (31,7% [27,8; 32,9])** | 2 [1; 7] (1,7% [0,5; 5,5]) |
-| **Virginica** (40) | 0 [0; 4] (0% [0; 2,9]) | 1 [0; 5] (0,8% [0,1; 4,3]) | **39 [35; 40] (32,5% [29,0; 33,2])** |
+| **Setosa** (40) | **40 ± 4 (33,3% ± 2,9%)** | 0 ± 4 (0% ± 2,9%) | 0 ± 4 (0% ± 2,9%) |
+| **Versicolor** (40) | 0 ± 4 (0% ± 2,9%) | **38 ± 5 (31,7% ± 3,9%)** | 2 ± 5 (1,7% ± 3,8%) |
+| **Virginica** (40) | 0 ± 4 (0% ± 2,9%) | 1 ± 4 (0,8% ± 3,5%) | **39 ± 4 (32,5% ± 3,5%)** |
 
-Com tao poucos casos o erro nao e simetrico, e a celula traz [minimo; maximo] no lugar do ±. Os 3 erros sao todos entre Versicolor e Virginica.
+Com tao poucos casos o intervalo e assimetrico e nunca desce abaixo de zero, mesmo onde a margem e maior que o valor. Os 3 erros sao todos entre Versicolor e Virginica.
 
 ### Observacao sobre K-Means
 
-K-Means agrupa as flores sem usar os rotulos; so depois cada grupo recebe a especie mais comum nele. Fica em 89,2% ± 5,6%, abaixo do LDA e do SVM, com intervalos que nao se cruzam: usar os rotulos no treino faz diferenca.
+K-Means agrupa as flores sem usar os rotulos; so depois cada grupo recebe a especie mais comum nele. Fica em 89,2% ± 4,1%, abaixo do LDA e do SVM, com intervalos que nao se cruzam: usar os rotulos no treino faz diferenca.
 
 ---
 

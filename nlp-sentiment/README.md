@@ -2,7 +2,7 @@
 
 > Analise de sentimento financeiro multi-abordagem: do TF-IDF classico ao FinBERT, com comparacao sistematica de 4 niveis de complexidade e exportacao de features para integracao cross-project.
 >
-> **O FinBERT ajustado acerta 93,8% ± 0,1% [92,0; 95,4] das sentencas de teste, contra 83,1% [80,1; 85,7] do SVM com TF-IDF.**
+> **O FinBERT ajustado acerta 93,8% ± 1,8% das sentencas de teste, contra 83,1% ± 3,0% do SVM com TF-IDF.**
 
 ![Python](https://img.shields.io/badge/Python-3.9+-blue?logo=python&logoColor=white)
 ![HuggingFace](https://img.shields.io/badge/HuggingFace-Transformers-yellow?logo=huggingface&logoColor=white)
@@ -35,23 +35,23 @@ Inclui modulo de exportacao de sentimento diario (`src/export/`) para integracao
 
 ## Resultados
 
-Teste com 691 sentencas que os modelos nao viram no treino (2.762 sentencas). Entre colchetes, o intervalo de confianca de 95%.
+Teste com 691 sentencas que os modelos nao viram no treino (2.762 sentencas). O ± e a margem do intervalo de confianca de 95%; quando o intervalo e assimetrico, vale o lado maior.
 
 | Modelo | Acuracia no teste | F1-macro no teste | Diferenca para o SVM | Acuracia no 5-fold |
 |--------|-------------------|-------------------|----------------------|--------------------|
-| **FinBERT fine-tuned** | 93,8% ± 0,1% [92,0; 95,4] | 0,923 ± 0,001 [0,899; 0,944] | +10,7 pp [7,9; 13,6] | 92,9% ± 0,9% [91,8; 94,0] |
-| BERT fine-tuned | 93,4% ± 0,2% [91,6; 95,1] | 0,921 ± 0,0004 [0,897; 0,942] | +10,3 pp [7,3; 13,3] | 92,7% ± 1,0% [91,4; 93,9] |
-| SVM linear + TF-IDF | 83,1% [80,1; 85,7] | 0,753 [0,707; 0,794] | referencia | 82,2% ± 1,1% [80,9; 83,6] |
-| Logistic Regression + TF-IDF | 82,1% [79,0; 84,7] | 0,730 [0,684; 0,774] | −1,0 pp [−2,9; 0,9] | 77,9% ± 0,9% [76,9; 79,0] |
-| Naive Bayes + TF-IDF | 76,3% [73,0; 79,3] | 0,579 [0,530; 0,627] | −6,8 pp [−9,6; −3,9] | 73,6% ± 1,4% [71,8; 75,4] |
-| Random Forest + Word2Vec | 74,8% ± 0,7% [71,5; 78,0] | 0,593 ± 0,008 [0,547; 0,638] | −8,3 pp [−11,3; −5,3] | 71,3% ± 2,8% [67,8; 74,7] |
-| XGBoost + Word2Vec | 73,3% ± 0,8% [70,1; 76,5] | 0,581 ± 0,019 [0,534; 0,625] | −9,7 pp [−12,8; −6,8] | 71,2% ± 2,0% [68,8; 73,7] |
-| *Responder sempre "neutro"* | 62,1% [58,4; 65,6] | 0,255 [0,246; 0,264] | −21,0 pp [−24,6; −17,2] | — |
+| **FinBERT fine-tuned** | 93,8% ± 1,8% (DP 0,1%) | 0,923 ± 0,024 (DP 0,001) | +10,7 ± 2,9 pp | 92,9% ± 1,1% |
+| BERT fine-tuned | 93,4% ± 1,8% (DP 0,2%) | 0,921 ± 0,024 (DP 0,0004) | +10,3 ± 3,0 pp | 92,7% ± 1,3% |
+| SVM linear + TF-IDF | 83,1% ± 3,0% | 0,753 ± 0,046 | referencia | 82,2% ± 1,4% |
+| Logistic Regression + TF-IDF | 82,1% ± 3,1% | 0,730 ± 0,046 | −1,0 ± 1,9 pp | 77,9% ± 1,1% |
+| Naive Bayes + TF-IDF | 76,3% ± 3,3% | 0,579 ± 0,049 | −6,8 ± 2,9 pp | 73,6% ± 1,8% |
+| Random Forest + Word2Vec | 74,8% ± 3,3% (DP 0,7%) | 0,593 ± 0,046 (DP 0,008) | −8,3 ± 3,0 pp | 71,3% ± 3,5% |
+| XGBoost + Word2Vec | 73,3% ± 3,2% (DP 0,8%) | 0,581 ± 0,047 (DP 0,019) | −9,7 ± 3,1 pp | 71,2% ± 2,5% |
+| *Responder sempre "neutro"* | 62,1% ± 3,7% | 0,255 ± 0,009 | −21,0 ± 3,8 pp | — |
 
-No teste, o ± e o desvio entre 3 sementes de treino; os modelos com TF-IDF foram medidos uma vez. No 5-fold, feito so com as sentencas de treino, e o desvio entre os folds.
+No teste, DP e o desvio-padrao entre 3 sementes de treino; os modelos com TF-IDF foram medidos uma vez. O 5-fold foi feito so com as sentencas de treino.
 
 - **BERT e FinBERT acertam cerca de 10 pontos a mais que o SVM** nas mesmas sentencas (McNemar, p < 0,001 nas tres sementes).
-- **BERT e FinBERT empatam:** a diferenca entre eles e de +0,4 pp [−1,0; 1,8]. O pre-treino em textos financeiros nao trouxe ganho mensuravel aqui.
+- **BERT e FinBERT empatam:** a diferenca entre eles e de +0,4 ± 1,4 pp. O pre-treino em textos financeiros nao trouxe ganho mensuravel aqui.
 - **Word2Vec fica abaixo do TF-IDF**, provavelmente porque os vetores sao treinados so com estas 2.762 sentencas.
 
 ### Matriz de confusao (FinBERT)
@@ -60,18 +60,18 @@ Semente de acuracia mediana. O percentual e sobre as 691 sentencas do teste, ent
 
 | | Previu negativo | Previu neutro | Previu positivo |
 |---|---|---|---|
-| **Negativo** (84) | **76 [69; 80] (11,0% [10,0; 11,6])** | 5 [2; 11] (0,7% [0,3; 1,6]) | 3 [1; 8] (0,4% [0,1; 1,2]) |
-| **Neutro** (429) | 2 [1; 7] (0,3% [0,1; 1,0]) | **414 ± 7 (59,9% ± 1,1%)** | 13 ± 7 (1,9% ± 1,0%) |
-| **Positivo** (178) | 5 [2; 11] (0,7% [0,3; 1,7]) | 15 ± 7 (2,2% ± 1,1%) | **158 ± 8 (22,9% ± 1,2%)** |
+| **Negativo** (84) | **76 ± 7 (11,0% ± 1,0%)** | 5 ± 6 (0,7% ± 0,9%) | 3 ± 5 (0,4% ± 0,8%) |
+| **Neutro** (429) | 2 ± 5 (0,3% ± 0,7%) | **414 ± 7 (59,9% ± 1,1%)** | 13 ± 7 (1,9% ± 1,0%) |
+| **Positivo** (178) | 5 ± 6 (0,7% ± 1,0%) | 15 ± 7 (2,2% ± 1,1%) | **158 ± 8 (22,9% ± 1,2%)** |
 
-Perto de zero ou do total da classe o erro nao e simetrico, e a celula traz [minimo; maximo] no lugar do ±.
+Perto de zero ou do total da classe o intervalo e assimetrico e nunca desce abaixo de zero, mesmo onde a margem e maior que o valor.
 
-O ganho esta nas classes menores: o FinBERT reconhece 90,5% [82,3; 95,1] das sentencas negativas e 88,8% [83,3; 92,6] das positivas; o SVM, 51,2% [40,7; 61,6] e 70,8% [63,7; 77,0]. 28 dos 43 erros do FinBERT sao entre neutro e positivo.
+O ganho esta nas classes menores: o FinBERT reconhece 90,5% ± 8,2% das sentencas negativas e 88,8% ± 5,5% das positivas; o SVM, 51,2% ± 10,5% e 70,8% ± 7,1%. 28 dos 43 erros do FinBERT sao entre neutro e positivo.
 
 ### Cuidados com estes numeros
 
-- **O FinBERT mais baixado fica fora da tabela.** O `ProsusAI/finbert` acerta 95,5% [93,7; 96,8] sem nenhum ajuste, mas foi treinado neste mesmo dataset e ja viu as respostas. O FinBERT medido aqui parte do `yiyanghkust/finbert-pretrain`, que so leu textos financeiros sem rotulo.
-- **Sentencas repetidas.** 15 das 691 sentencas de teste repetem uma do treino, mudando so numeros ou pontuacao. Sem elas, o FinBERT acerta 93,6% ± 0,1% [91,8; 95,3] e o SVM 82,8% [79,8; 85,5]: a comparacao nao muda.
+- **O FinBERT mais baixado fica fora da tabela.** O `ProsusAI/finbert` acerta 95,5% ± 1,8% sem nenhum ajuste, mas foi treinado neste mesmo dataset e ja viu as respostas. O FinBERT medido aqui parte do `yiyanghkust/finbert-pretrain`, que so leu textos financeiros sem rotulo.
+- **Sentencas repetidas.** 15 das 691 sentencas de teste repetem uma do treino, mudando so numeros ou pontuacao. Sem elas, o FinBERT acerta 93,6% ± 1,8% e o SVM 82,8% ± 3,0%: a comparacao nao muda.
 
 ---
 
@@ -79,13 +79,13 @@ O ganho esta nas classes menores: o FinBERT reconhece 90,5% [82,3; 95,1] das se
 
 | Modelo | Representacao | Vantagem | Limitacao | Acuracia no teste |
 |--------|--------------|----------|-----------|-------------------|
-| **FinBERT fine-tuned** | Domain-specific | Maior acuracia medida, empatado com o BERT | Requer GPU, ~440 MB | 93,8% ± 0,1% [92,0; 95,4] |
-| **BERT fine-tuned** | Contextual | Le a frase inteira | Requer GPU, ~440 MB | 93,4% ± 0,2% [91,6; 95,1] |
-| SVM linear | TF-IDF | Rapido, o melhor sem GPU | Ignora ordem das palavras | 83,1% [80,1; 85,7] |
-| Logistic Regression | TF-IDF | Rapido, interpretavel | Ignora ordem das palavras | 82,1% [79,0; 84,7] |
-| Naive Bayes | TF-IDF | O mais simples | Erra mais nas classes menores | 76,3% [73,0; 79,3] |
-| Random Forest | Word2Vec medio | Captura semantica | Perde contexto da frase | 74,8% ± 0,7% [71,5; 78,0] |
-| XGBoost | Word2Vec medio | Captura semantica | Perde contexto da frase | 73,3% ± 0,8% [70,1; 76,5] |
+| **FinBERT fine-tuned** | Domain-specific | Maior acuracia medida, empatado com o BERT | Requer GPU, ~440 MB | 93,8% ± 1,8% |
+| **BERT fine-tuned** | Contextual | Le a frase inteira | Requer GPU, ~440 MB | 93,4% ± 1,8% |
+| SVM linear | TF-IDF | Rapido, o melhor sem GPU | Ignora ordem das palavras | 83,1% ± 3,0% |
+| Logistic Regression | TF-IDF | Rapido, interpretavel | Ignora ordem das palavras | 82,1% ± 3,1% |
+| Naive Bayes | TF-IDF | O mais simples | Erra mais nas classes menores | 76,3% ± 3,3% |
+| Random Forest | Word2Vec medio | Captura semantica | Perde contexto da frase | 74,8% ± 3,3% |
+| XGBoost | Word2Vec medio | Captura semantica | Perde contexto da frase | 73,3% ± 3,2% |
 
 ---
 

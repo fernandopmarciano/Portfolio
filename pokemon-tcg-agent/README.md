@@ -72,25 +72,24 @@ Sobrevive mal. Toda medida abaixo vem com intervalo de confiança de 95%.
 
 | Configuração | Taxa de vitória |
 |---|---|
-| Política própria, lista própria | **51,7%** [50,5; 52,9] |
-| Política própria, lista dos organizadores | **35,8%** [34,0; 37,6] |
+| Política própria, lista própria | **51,7% ± 1,2%** |
+| Política própria, lista dos organizadores | **35,8% ± 1,8%** |
 
 A política não mudou. A lista sim.
 
 ### Quanto vale a política, isolada
 
-A mesma política vale **7,5 pontos percentuais** [6,1; 8,9] sobre a linha de base nula
+A mesma política vale **7,5 ± 1,4 pontos percentuais** sobre a linha de base nula
 quando conduz uma lista que joga a carta em torno da qual sua função de
 avaliação foi desenhada — e **0,7 ponto** numa lista que não joga.
 
 ### O controle que fecha o argumento
 
-Sem política nenhuma dos dois lados, a lista sozinha ainda vence **89,2%**
-[88,0; 90,2] do confronto em que a política parecia mais valiosa.
+Sem política nenhuma dos dois lados, a lista sozinha ainda vence **89,2% ± 1,2%** do confronto em que a política parecia mais valiosa.
 
-Dos 94,6% [93,8; 95,4] vencidos com política de um lado, **89,2 pontos pertencem
-à lista e 5,5 [4,1; 6,8] à política**. O espelho — lista contra ela mesma — volta
-a 48,4% [46,6; 50,2].
+Dos 94,6% ± 0,8% vencidos com política de um lado, **89,2 ± 1,2 pontos pertencem
+à lista e 5,5 ± 1,4 à política**. O espelho — lista contra ela mesma — volta
+a 48,4% ± 1,8%.
 
 A maior parte do desfecho é decidida antes de qualquer agente jogar uma carta.
 
@@ -98,8 +97,9 @@ A maior parte do desfecho é decidida antes de qualquer agente jogar uma carta.
 
 ### O ruído foi medido antes das conclusões
 
-O mesmo binário, executado em momentos diferentes, produziu **51,93% ± 0,67** e
-**52,09% ± 0,80** (média ± desvio de 10 rodadas de 4.400 partidas). Conhecer essa dispersão é o que permite distinguir efeito real
+O mesmo binário, executado em momentos diferentes, produziu **51,93% ± 0,48%** e
+**52,09% ± 0,57%** (média de 10 rodadas de 4.400 partidas; desvio-padrão entre
+as rodadas de 0,67 e 0,80 ponto). Conhecer essa dispersão é o que permite distinguir efeito real
 de flutuação — sem ela, qualquer diferença de dois ou três pontos seria
 indistinguível de sorte.
 
@@ -116,12 +116,11 @@ indistinguível de sorte.
   intervalo de confiança em toda taxa reportada; nenhuma porcentagem publicada
   sem N e incerteza.
 - **Auditoria do modelo aprendido.** Concordância entre o modelo e jogadores
-  humanos medida por arquétipo — 34,7% [34,2; 35,3] no conjunto completo e 59,2%
-  [57,5; 60,8] restrito ao arquétipo próprio. A regra de uma linha "sempre a
-  primeira opção" faz 34,7% [34,1; 35,3] e 61,8% [60,1; 63,4]: o modelo não aprendeu
+  humanos medida por arquétipo — 34,7% ± 0,6% no conjunto completo e 59,2% ± 1,7% restrito ao arquétipo próprio. A regra de uma linha "sempre a
+  primeira opção" faz 34,7% ± 0,6% e 61,8% ± 1,7%: o modelo não aprendeu
   mais do que ela, e só a comparação com esse controle mostrou isso.
 - **Correção de função de avaliação por evidência.** Peso de energia no banco
-  zerado depois de medir que o agente começava 23,7% [21,6; 25,9] dos turnos com o Pokémon
+  zerado depois de medir que o agente começava 23,7% ± 2,2% dos turnos com o Pokémon
   errado.
 - **Números retratados quando a remedição não sustentou.** Uma rodada de
   auditoria derrubou o maior ganho que o projeto havia reivindicado; o número

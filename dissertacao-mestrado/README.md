@@ -68,7 +68,7 @@
 
 > Da esquerda para a direita: distância entre neurônios vizinhos, silhueta de 2 a 10 grupos e a divisão do K-Means. É um *fold* só, por isso sem barra de erro.
 
-**3. Uma pequena porção entra no *medium+*.** Apesar da alta variação, o modelo consegue classificar como sinal uma pequena porção das amostras que o *Medium* tinha recusado: cerca de 2 dos 9.277 candidatos sem rótulo, na média dos *folds* (1,00 ± 1,05 de cada classe, ± desvio-padrão).
+**3. Uma pequena porção entra no *medium+*.** Apesar da alta variação, o modelo consegue classificar como sinal uma pequena porção das amostras que o *Medium* tinha recusado: cerca de 2 dos 9.277 candidatos sem rótulo, na média dos *folds* (1,00 ± 0,75 de cada classe).
 
 **4. O modelo é restritivo.** As matrizes de confusão variam muito entre os *folds*. Na média, o modelo indica que a maioria das amostras não deve ser classificada como *Medium*, no treino, no teste e nos dados sem rótulo.
 
@@ -77,12 +77,12 @@
 
 | Critério do rótulo | Fundo, visto como fundo | Fundo, visto como sinal | Sinal, visto como fundo | Sinal, visto como sinal |
 |---|---|---|---|---|
-| **Tight** | 6.244 ± 6.512<br>(32,97% ± 34,39%)<br>[8,37; 57,57] | 3.206 ± 1.227<br>(16,93% ± 6,48%)<br>[12,29; 21,57] | 6.265 ± 6.517<br>(33,09% ± 34,42%)<br>[8,47; 57,71] | 3.220 ± 1.222<br>(17,01% ± 6,46%)<br>[12,39; 21,63] |
-| **Medium** | 6.913 ± 7.209<br>(36,51% ± 38,07%)<br>[9,28; 63,74] | 2.537 ± 531<br>(13,40% ± 2,81%)<br>[11,39; 15,41] | 6.944 ± 7.222<br>(36,68% ± 38,14%)<br>[9,40; 63,96] | 2.541 ± 520<br>(13,42% ± 2,75%)<br>[11,45; 15,39] |
-| **Loose** | 7.304 ± 7.617<br>(38,57% ± 40,23%)<br>[9,79; 67,35] | 2.146 ± 129<br>(11,33% ± 0,68%)<br>[10,84; 11,82] | 7.339 ± 7.632<br>(38,76% ± 40,31%)<br>[9,93; 67,59] | 2.146 ± 121<br>(11,33% ± 0,64%)<br>[10,87; 11,79] |
-| **Very Loose** | 8.202 ± 8.556<br>(43,32% ± 45,19%)<br>[11,00; 75,64] | 1.247 ± 819<br>(6,59% ± 4,33%)<br>[3,49; 9,69] | 8.234 ± 8.562<br>(43,49% ± 45,22%)<br>[11,14; 75,84] | 1.251 ± 826<br>(6,61% ± 4,36%)<br>[3,49; 9,73] |
+| **Tight** | 6.244 ± 4.658<br>(32,97% ± 24,60%) | 3.206 ± 878<br>(16,93% ± 4,64%) | 6.265 ± 4.662<br>(33,09% ± 24,62%) | 3.220 ± 874<br>(17,01% ± 4,62%) |
+| **Medium** | 6.913 ± 5.157<br>(36,51% ± 27,23%) | 2.537 ± 380<br>(13,40% ± 2,01%) | 6.944 ± 5.166<br>(36,68% ± 27,28%) | 2.541 ± 372<br>(13,42% ± 1,97%) |
+| **Loose** | 7.304 ± 5.449<br>(38,57% ± 28,78%) | 2.146 ± 92<br>(11,33% ± 0,49%) | 7.339 ± 5.460<br>(38,76% ± 28,83%) | 2.146 ± 87<br>(11,33% ± 0,46%) |
+| **Very Loose** | 8.202 ± 6.121<br>(43,32% ± 32,32%) | 1.247 ± 586<br>(6,59% ± 3,10%) | 8.234 ± 6.125<br>(43,49% ± 32,35%) | 1.251 ± 591<br>(6,61% ± 3,12%) |
 
-Média ± desvio-padrão entre os 10 *folds*, como na dissertação. O percentual é sobre todas as amostras de teste do *fold*. Entre colchetes, o IC 95% da média, que calculei para esta página a partir do desvio (t de Student, 9 graus de liberdade, cortado em 0). É aproximado: os *folds* dividem dados de treino, e os desvios são grandes.
+Média dos 10 *folds* ± margem do IC 95%. O percentual é sobre todas as amostras de teste do *fold*. A dissertação traz o desvio-padrão; a margem foi calculada para esta página a partir dele (t de Student, 9 graus de liberdade: 0,715 × desvio). É aproximada: os *folds* dividem dados de treino, e os desvios são grandes.
 
 </details>
 
