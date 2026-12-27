@@ -31,10 +31,7 @@ O PCA pode ser executado conforme os seguintes passos:
 1. Centralização: subtrair a média de cada atributo dos dados.
 2. Cálculo da matriz de covariância:
 
-   ```math
-   C = \frac{1}{n-1} X^T X.
-   \qquad\text{(A.3)}
-   ```
+   $`\displaystyle C = \frac{1}{n-1} X^T X. \qquad\text{(A.3)}`$
 
 3. Decomposição espectral: obter os autovalores e autovetores de $`C`$.
 4. Seleção das componentes principais: escolher os $`p`$ autovetores correspondentes aos maiores autovalores.
@@ -58,17 +55,11 @@ O treinamento do SOM segue os seguintes passos iterativos:
 2. Seleção do vetor de entrada: escolher aleatoriamente um $`x \in \mathbb{R}^d`$.
 3. Identificação do Best Matching Unit (BMU): encontrar o neurônio cujo vetor de pesos mais se aproxima de $`x`$:
 
-   ```math
-   i^* = \arg\min_i \| x - w_i \|
-   \qquad\text{(B.1)}
-   ```
+   $`\displaystyle i^* = \arg\min_i \| x - w_i \| \qquad\text{(B.1)}`$
 
 4. Atualização dos pesos: atualizar os pesos do BMU e de seus vizinhos:
 
-   ```math
-   w_i(t+1) = w_i(t) + \eta(t)\, h_{i,i^*}(t)\, \big(x - w_i(t)\big)
-   \qquad\text{(B.2)}
-   ```
+   $`\displaystyle w_i(t+1) = w_i(t) + \eta(t)\, h_{i,i^*}(t)\, \big(x - w_i(t)\big) \qquad\text{(B.2)}`$
 
    onde $`\eta(t)`$ é a taxa de aprendizagem e $`h_{i,i^*}(t)`$ é a função vizinhança que decresce com o tempo e a distância topológica entre os nós.
 
@@ -105,17 +96,11 @@ O algoritmo pode ser descrito pelas seguintes etapas:
 1. **Inicialização:** selecionar $`k`$ centróides iniciais (aleatórios ou através de métodos específicos).
 2. **Atribuição:** cada ponto $`\mathbf{x}_j`$ é atribuído ao cluster com o centróide mais próximo:
 
-   ```math
-   S_i = \{ \mathbf{x}_j : \| \mathbf{x}_j - \boldsymbol{\mu}_i \|^2 \leq \| \mathbf{x}_j - \boldsymbol{\mu}_l \|^2, \forall l \}.
-   \qquad\text{(C.3)}
-   ```
+   $`\displaystyle S_i = \{ \mathbf{x}_j : \| \mathbf{x}_j - \boldsymbol{\mu}_i \|^2 \leq \| \mathbf{x}_j - \boldsymbol{\mu}_l \|^2, \forall l \}. \qquad\text{(C.3)}`$
 
 3. **Atualização:** recalcular os centróides com base na nova partição:
 
-   ```math
-   \boldsymbol{\mu}_i = \frac{1}{|S_i|} \sum_{\mathbf{x}_j \in S_i} \mathbf{x}_j.
-   \qquad\text{(C.4)}
-   ```
+   $`\displaystyle \boldsymbol{\mu}_i = \frac{1}{|S_i|} \sum_{\mathbf{x}_j \in S_i} \mathbf{x}_j. \qquad\text{(C.4)}`$
 
 4. **Repetição:** repetir as etapas 2 e 3 até convergência (quando os centróides não mudarem significativamente).
 

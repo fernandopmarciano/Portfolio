@@ -48,25 +48,16 @@ To meet the latency demands, the algorithm receives an RoI approved by L1 and pe
 
 - $`E_{\text{ratio}}`$: Variable defined by the ratio between the energy difference, between the largest and the second largest energy deposits, and the sum of their energies in EM1.
 
-   ```math
-   E_{\text{ratio}} = \frac{E^{\text{S1}}_{\text{max,1}} - E^{\text{S1}}_{\text{max,2}}}{E^{\text{S1}}_{\text{max,1}} + E^{\text{S1}}_{\text{max,2}}}
-   \qquad\text{(4.1)}
-   ```
+   $`\displaystyle E_{\text{ratio}} = \frac{E^{\text{S1}}_{\text{max,1}} - E^{\text{S1}}_{\text{max,2}}}{E^{\text{S1}}_{\text{max,1}} + E^{\text{S1}}_{\text{max,2}}} \qquad\text{(4.1)}`$
 
 - Leakage in $`\eta`$ ($`R_\eta`$): Variable that uses the energy deposited in EM2 in a region of $`m\times n`$ cells in $`\eta`$ and $`\phi`$ around the most energetic cell.
 
-   ```math
-   R_{\eta} = \frac{E_{3 \times 7}}{E_{7 \times 7}}
-   \qquad\text{(4.2)}
-   ```
+   $`\displaystyle R_{\eta} = \frac{E_{3 \times 7}}{E_{7 \times 7}} \qquad\text{(4.2)}`$
 
 - Electromagnetic Transverse Energy ($`R_{T,\text{EM}}`$): Variable defined as the sum of the transverse energy deposited along each EM layer, in a region of $`\eta\times\phi = 3\times 7`$ cells, centred on the most energetic cell of EM2.
 - Hadronic Leakage ($`R_{\text{had}}`$): Variable defined by the ratio between the transverse energy in HAD1 and the electromagnetic transverse energy.
 
-   ```math
-   E_{\text{had}} = \frac{E^{\text{had}}_{\text{T}}}{E^{\text{EM}}_{\text{T}}}
-   \qquad\text{(4.3)}
-   ```
+   $`\displaystyle E_{\text{had}} = \frac{E^{\text{had}}_{\text{T}}}{E^{\text{EM}}_{\text{T}}} \qquad\text{(4.3)}`$
 
 - Energy Rings (*Rings*): Rings built starting from the first ring, which is the cell with the highest energy deposited at the $`\eta\times\phi`$ position of EM2. The next ring is built from the sum of the energy of the cells adjacent to the previous ring, and this method is repeated until the condition on the number of rings per detector layer is satisfied.
 

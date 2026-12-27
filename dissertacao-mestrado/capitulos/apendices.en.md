@@ -31,10 +31,7 @@ PCA can be carried out in the following steps:
 1. Centring: subtract the mean of each attribute from the data.
 2. Calculation of the covariance matrix:
 
-   ```math
-   C = \frac{1}{n-1} X^T X.
-   \qquad\text{(A.3)}
-   ```
+   $`\displaystyle C = \frac{1}{n-1} X^T X. \qquad\text{(A.3)}`$
 
 3. Spectral decomposition: obtain the eigenvalues and eigenvectors of $`C`$.
 4. Selection of the principal components: choose the $`p`$ eigenvectors corresponding to the largest eigenvalues.
@@ -58,17 +55,11 @@ The training of the SOM follows these iterative steps:
 2. Selection of the input vector: randomly choose an $`x \in \mathbb{R}^d`$.
 3. Identification of the Best Matching Unit (BMU): find the neuron whose weight vector is closest to $`x`$:
 
-   ```math
-   i^* = \arg\min_i \| x - w_i \|
-   \qquad\text{(B.1)}
-   ```
+   $`\displaystyle i^* = \arg\min_i \| x - w_i \| \qquad\text{(B.1)}`$
 
 4. Weight update: update the weights of the BMU and of its neighbours:
 
-   ```math
-   w_i(t+1) = w_i(t) + \eta(t)\, h_{i,i^*}(t)\, \big(x - w_i(t)\big)
-   \qquad\text{(B.2)}
-   ```
+   $`\displaystyle w_i(t+1) = w_i(t) + \eta(t)\, h_{i,i^*}(t)\, \big(x - w_i(t)\big) \qquad\text{(B.2)}`$
 
    where $`\eta(t)`$ is the learning rate and $`h_{i,i^*}(t)`$ is the neighbourhood function, which decreases with time and with the topological distance between the nodes.
 
@@ -105,17 +96,11 @@ The algorithm can be described by the following steps:
 1. **Initialisation:** select $`k`$ initial centroids (random or through specific methods).
 2. **Assignment:** each point $`\mathbf{x}_j`$ is assigned to the cluster with the nearest centroid:
 
-   ```math
-   S_i = \{ \mathbf{x}_j : \| \mathbf{x}_j - \boldsymbol{\mu}_i \|^2 \leq \| \mathbf{x}_j - \boldsymbol{\mu}_l \|^2, \forall l \}.
-   \qquad\text{(C.3)}
-   ```
+   $`\displaystyle S_i = \{ \mathbf{x}_j : \| \mathbf{x}_j - \boldsymbol{\mu}_i \|^2 \leq \| \mathbf{x}_j - \boldsymbol{\mu}_l \|^2, \forall l \}. \qquad\text{(C.3)}`$
 
 3. **Update:** recompute the centroids based on the new partition:
 
-   ```math
-   \boldsymbol{\mu}_i = \frac{1}{|S_i|} \sum_{\mathbf{x}_j \in S_i} \mathbf{x}_j.
-   \qquad\text{(C.4)}
-   ```
+   $`\displaystyle \boldsymbol{\mu}_i = \frac{1}{|S_i|} \sum_{\mathbf{x}_j \in S_i} \mathbf{x}_j. \qquad\text{(C.4)}`$
 
 4. **Repetition:** repeat steps 2 and 3 until convergence (when the centroids do not change significantly).
 
