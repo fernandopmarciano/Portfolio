@@ -20,6 +20,10 @@
 
 **Keywords:** reinforcement learning; PPO; multitask; rocket landing; classical control; statistical evaluation.
 
+![Method: training, selection and evaluation](figuras/metodo_en.png)
+
+**Figure 1.** Method. (a) Training: the policy receives 20 variables from the simulator and chooses the action; the reward feeds PPO, which updates the weights (sections 3.1 to 3.5). The weight of each scenario depends on its recent success rate, p. (b) Selection and evaluation of PPO-MT23-s1 and CC-P, with the same seed ranges for both methods (sections 3.6 and 3.7). PPO-MT26b-sel and CC-X follow a similar flow, on the three disturbance challenges.
+
 ## 1. Introduction
 
 Landing a rocket on its own engine is a control problem with scarce fuel, bounded thrust and a single attempt [[1]](#ref-1). The reference solution is guidance by convex optimization, which computes the trajectory from a model of the vehicle [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4). In deep reinforcement learning [[30]](#ref-30), the policy is obtained by trial in simulation, an approach already applied to planetary landing with six degrees of freedom [[5]](#ref-5).
@@ -189,19 +193,19 @@ Table 2 defines the identifier of each model, used throughout the text, tables, 
 
 ![Success rate by challenge](figuras/sucesso_en.png)
 
-**Figure 1.** Success rate by challenge: PPO-MT23-s1, CC-P and the best baseline model. Bars: 95% CI. Data: [[D1]](#dados), [[D5]](#dados), [[D7]](#dados).
+**Figure 2.** Success rate by challenge: PPO-MT23-s1, CC-P and the best baseline model. Bars: 95% CI. Data: [[D1]](#dados), [[D5]](#dados), [[D7]](#dados).
 
-PPO-MT23-s1 reached 99.72% ± 0.03% on average [[D1]](#dados). The difference from CC-P is not significant on seven challenges and favors CC-P on the other five; the largest is on Chaos, −1.10 ± 0.28 pp (Figure 2a).
+PPO-MT23-s1 reached 99.72% ± 0.03% on average [[D1]](#dados). The difference from CC-P is not significant on seven challenges and favors CC-P on the other five; the largest is on Chaos, −1.10 ± 0.28 pp (Figure 3a).
 
 ![Success rate difference between PPO and classical control](figuras/diferenca_en.png)
 
-**Figure 2.** Success rate difference: (a) PPO-MT23-s1 − CC-P on the 12 challenges; (b) PPO-MT26b-sel − CC-X on the disturbance challenges. Negative values favor classical control. Bars: 95% CI. Data: [[D1]](#dados), [[D5]](#dados), [[D10]](#dados), [[D11]](#dados).
+**Figure 3.** Success rate difference: (a) PPO-MT23-s1 − CC-P on the 12 challenges; (b) PPO-MT26b-sel − CC-X on the disturbance challenges. Negative values favor classical control. Bars: 95% CI. Data: [[D1]](#dados), [[D5]](#dados), [[D10]](#dados), [[D11]](#dados).
 
 **Variation across trainings.** The mean of the three trainings was 99.49% ± 0.68% [[D2]](#dados). The largest variation was on the 10-target marathon, where the weakest training reached 96.54% ± 0.38%.
 
 ![Success rate during PPO-MT23 training](figuras/treinamento_en.png)
 
-**Figure 3.** Success rate during PPO-MT23 training, on 14 evaluation scenarios with 200 flights each. Band: 95% CI of the mean of three trainings. Data: [[D4]](#dados).
+**Figure 4.** Success rate during PPO-MT23 training, on 14 evaluation scenarios with 200 flights each. Band: 95% CI of the mean of three trainings. Data: [[D4]](#dados).
 
 **Combinations absent from training.** On the three challenges marked \*, the mean of the three trainings was 100.00% ± 0.01% (Storm), 98.67% ± 4.62% (10-target marathon) and 99.25% ± 1.68% (Mission impossible) [[D2]](#dados). These are new combinations of trained conditions, in the same simulator.
 
@@ -376,7 +380,7 @@ PPO-MT23-s1, trained in about an hour without a graphics card, reached a success
 
 ## Data and code availability
 
-- **Data:** every file cited with a D code is in [dados/](dados/). The program [conferir.py](conferir.py) recomputes and checks every measurement on this page and on the simulator's, and rejects percentages without a margin of error. The program [figuras.py](figuras.py) generates Figures 1 to 3.
+- **Data:** every file cited with a D code is in [dados/](dados/). The program [conferir.py](conferir.py) recomputes and checks every measurement on this page and on the simulator's, and rejects percentages without a margin of error. The program [figuras.py](figuras.py) generates Figures 1 to 4.
 - **Simulator and networks:** [open source](simulador/README.en.md), MIT license, also [in the browser](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/).
 - **Training code:** private repository, available from the author on request.
 
