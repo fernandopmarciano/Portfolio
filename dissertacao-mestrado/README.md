@@ -89,19 +89,69 @@ Como a identificação de elétrons de forma *online*, no ATLAS, ocorre apenas n
 
 **Tabela 5.1.** Quantidade de anéis em cada camada do sistema de calorimetria do ATLAS.
 
-| Seção | Eletromagnética |  |  |  | Hadrônica |  |  |
-|---|---|---|---|---|---|---|---|
-| **Camada** | PS | EM1 | EM2 | EM3 | HAD1 | HAD2 | HAD3 |
-| **Anéis** | 8 | 64 | 8 | 8 | 4 | 4 | 4 |
+<table>
+  <thead>
+    <tr>
+      <th>Seção</th>
+      <th colspan="4" align="center">Eletromagnética</th>
+      <th colspan="3" align="center">Hadrônica</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th align="left">Camada</th>
+      <td align="center">PS</td>
+      <td align="center">EM1</td>
+      <td align="center">EM2</td>
+      <td align="center">EM3</td>
+      <td align="center">HAD1</td>
+      <td align="center">HAD2</td>
+      <td align="center">HAD3</td>
+    </tr>
+    <tr>
+      <th align="left">Anéis</th>
+      <td align="center">8</td>
+      <td align="center">64</td>
+      <td align="center">8</td>
+      <td align="center">8</td>
+      <td align="center">4</td>
+      <td align="center">4</td>
+      <td align="center">4</td>
+    </tr>
+  </tbody>
+</table>
 
 <a id="tab-5-2"></a>
 
 **Tabela 5.2.** Quantidade de anéis em cada camada do sistema de calorimetria do ATLAS após a remoção dos 16 anéis.
 
-| Seção | Eletromagnética |  | Hadrônica |  |  |
-|---|---|---|---|---|---|
-| **Camada** | EM1 | EM2 | HAD1 | HAD2 | HAD3 |
-| **Anéis** | 64 | 8 | 4 | 4 | 4 |
+<table>
+  <thead>
+    <tr>
+      <th>Seção</th>
+      <th colspan="2" align="center">Eletromagnética</th>
+      <th colspan="3" align="center">Hadrônica</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th align="left">Camada</th>
+      <td align="center">EM1</td>
+      <td align="center">EM2</td>
+      <td align="center">HAD1</td>
+      <td align="center">HAD2</td>
+      <td align="center">HAD3</td>
+    </tr>
+    <tr>
+      <th align="left">Anéis</th>
+      <td align="center">64</td>
+      <td align="center">8</td>
+      <td align="center">4</td>
+      <td align="center">4</td>
+      <td align="center">4</td>
+    </tr>
+  </tbody>
+</table>
 
 O *ensemble* de redes neurais no HLT do ATLAS divide o espaço de fase em 25 regiões, sendo 5 em $`\eta`$ e 5 em $`E_T`$. Em $`\eta`$ será escolhida a região com maior pseudorapidez na qual o ATLAS possui uma filtragem *online* em operação, a região $`2\text{,}37 \lt \lvert\eta\rvert \lt 2\text{,}47`$. Para $`E_T`$, foi selecionado o espaço de fase intermediário como passo inicial, para que a análise fosse posteriormente aplicada às outras faixas de energia; foi selecionado o espaço de fase de energia $`30\text{ GeV} \lt E_T \lt 40\text{ GeV}`$, totalizando 164.380 eventos de sinal e 24.980 eventos de background.
 

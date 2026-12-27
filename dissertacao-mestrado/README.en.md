@@ -89,19 +89,69 @@ Since *online* electron identification at ATLAS takes place only in the region $
 
 **Table 5.1.** Number of rings in each layer of the ATLAS calorimetry system.
 
-| Section | Electromagnetic |  |  |  | Hadronic |  |  |
-|---|---|---|---|---|---|---|---|
-| **Layer** | PS | EM1 | EM2 | EM3 | HAD1 | HAD2 | HAD3 |
-| **Rings** | 8 | 64 | 8 | 8 | 4 | 4 | 4 |
+<table>
+  <thead>
+    <tr>
+      <th>Section</th>
+      <th colspan="4" align="center">Electromagnetic</th>
+      <th colspan="3" align="center">Hadronic</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th align="left">Layer</th>
+      <td align="center">PS</td>
+      <td align="center">EM1</td>
+      <td align="center">EM2</td>
+      <td align="center">EM3</td>
+      <td align="center">HAD1</td>
+      <td align="center">HAD2</td>
+      <td align="center">HAD3</td>
+    </tr>
+    <tr>
+      <th align="left">Rings</th>
+      <td align="center">8</td>
+      <td align="center">64</td>
+      <td align="center">8</td>
+      <td align="center">8</td>
+      <td align="center">4</td>
+      <td align="center">4</td>
+      <td align="center">4</td>
+    </tr>
+  </tbody>
+</table>
 
 <a id="tab-5-2"></a>
 
 **Table 5.2.** Number of rings in each layer of the ATLAS calorimetry system after the removal of the 16 rings.
 
-| Section | Electromagnetic |  | Hadronic |  |  |
-|---|---|---|---|---|---|
-| **Layer** | EM1 | EM2 | HAD1 | HAD2 | HAD3 |
-| **Rings** | 64 | 8 | 4 | 4 | 4 |
+<table>
+  <thead>
+    <tr>
+      <th>Section</th>
+      <th colspan="2" align="center">Electromagnetic</th>
+      <th colspan="3" align="center">Hadronic</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th align="left">Layer</th>
+      <td align="center">EM1</td>
+      <td align="center">EM2</td>
+      <td align="center">HAD1</td>
+      <td align="center">HAD2</td>
+      <td align="center">HAD3</td>
+    </tr>
+    <tr>
+      <th align="left">Rings</th>
+      <td align="center">64</td>
+      <td align="center">8</td>
+      <td align="center">4</td>
+      <td align="center">4</td>
+      <td align="center">4</td>
+    </tr>
+  </tbody>
+</table>
 
 The *ensemble* of neural networks in the ATLAS HLT divides the phase space into 25 regions, 5 in $`\eta`$ and 5 in $`E_T`$. In $`\eta`$, the region with the highest pseudorapidity in which ATLAS has *online* filtering in operation was chosen, the region $`2.37 \lt \lvert\eta\rvert \lt 2.47`$. For $`E_T`$, the intermediate phase space was selected as an initial step, so that the analysis could later be applied to the other energy ranges; the energy phase space $`30\text{ GeV} \lt E_T \lt 40\text{ GeV}`$ was selected, totalling 164,380 signal events and 24,980 background events.
 
