@@ -51,10 +51,10 @@ if __name__ == "__main__":
         voos = [v for parte in partes for v in parte]
     for fim, k in Counter(fim for fim, _ in voos).most_common():
         p, a, b = wilson(k, n)
-        texto = f"{p:.2f}% [{a:.2f}; {b:.2f}]".replace(".", ",")
+        texto = f"{p:.2f}% ± {max(p - a, b - p):.2f}%".replace(".", ",")
         print(f"{FIM[fim]:32} {k:6} de {n}   {texto}")
     tempos = [t for fim, t in voos if fim in SUCESSO]
     if len(tempos) > 1:
         media, erro = mean(tempos), 1.959964 * stdev(tempos) / math.sqrt(len(tempos))
-        texto = f"{media:.2f} s [{media - erro:.2f}; {media + erro:.2f}]".replace(".", ",")
+        texto = f"{media:.2f} ± {erro:.2f} s".replace(".", ",")
         print(f"Tempo médio dos voos completos, com IC 95%: {texto}")

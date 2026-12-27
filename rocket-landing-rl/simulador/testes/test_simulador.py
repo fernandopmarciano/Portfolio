@@ -269,7 +269,8 @@ def test_acerto_e_tempo_da_ia_tem_erro(chave):
     m = IA(POR_CHAVE[chave]).medida
     assert m["ic95"][0] <= m["sucesso"] <= m["ic95"][1] and m["ic95"][0] < m["ic95"][1]
     assert m["segundos_ic95"][0] < m["segundos"] < m["segundos_ic95"][1]
-    assert jogo.intervalo(1.5, (1.25, 1.75), " s") == "1,50 s [1,25; 1,75]"
+    assert jogo.intervalo(1.5, (1.25, 1.75), " s") == "1,50 ± 0,25 s"
+    assert jogo.intervalo(98.0, (97.0, 98.5), "%") == "98,00% ± 1,00%"
 
 
 def test_quem_vence():

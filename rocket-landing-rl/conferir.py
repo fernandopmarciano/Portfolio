@@ -4,10 +4,11 @@
 
 Só usa a biblioteca padrão. Um percentual passa se algum voo contado em dados/ o produz: uma prova,
 a soma de várias provas do mesmo piloto, ou a média de três treinos. As diferenças em pontos são
-refeitas pelo método de Newcombe (entre pilotos) ou de Welch (entre três treinos e três). Os tempos são a
-média das provas: com IC 95% dos voos concluídos ou, entre três treinos, com desvio e IC t. Também
-reprova percentual sem erro. Confere o artigo e as páginas do projeto e do simulador. Aceita uma
-unidade de diferença na última casa, porque os arquivos já guardam valores arredondados.
+refeitas pelo método de Newcombe (entre modelos) ou de Welch (entre três treinos e três). Em toda
+medida, o valor depois de ± é a margem do IC 95%: a maior distância entre a estimativa e os limites
+do intervalo. Também reprova percentual sem erro e a notação com os dois limites. Confere o artigo
+e a página do simulador. Aceita uma unidade de diferença na última casa, porque os arquivos já
+guardam valores arredondados.
 """
 
 import csv
@@ -25,7 +26,13 @@ T95 = {
     5: 2.570582,
     9: 2.262157,
 }  # t de Student, por graus de liberdade
-JULHO = ("classico", "chegada", "rasante", "alvo", "missao3")  # o que os modelos antigos treinaram
+COMUNS = (
+    "classico",
+    "chegada",
+    "rasante",
+    "alvo",
+    "missao3",
+)  # desafios que os modelos de referência treinaram
 
 
 def wilson(acertos, n, z=1.96):
@@ -40,8 +47,14 @@ def texto(v, casas, sinal=""):
     return s if s.strip("+-0.") else s.lstrip("+-")
 
 
+def margem(v, baixo, alto):
+    """O lado maior do intervalo."""
+    return max(v - baixo, alto - v)
+
+
 def percentual(acertos, n, casas=2):
-    return "{}% [{}; {}]".format(*(texto(v, casas) for v in wilson(acertos, n)))
+    v = wilson(acertos, n)
+    return f"{texto(v[0], casas)}% ± {texto(margem(*v), casas)}%"
 
 
 def soma(linhas):
@@ -56,14 +69,13 @@ def media_dp(v):
 def dos_treinos(linhas):
     m, dp = media_dp([100 * a / n for a, n in linhas])
     raio = T95[len(linhas) - 1] * dp / math.sqrt(len(linhas))
-    baixo, alto = max(0, m - raio), min(100, m + raio)
     if dp == 0:
-        _, baixo, alto = wilson(*soma(linhas))
-    return f"{texto(m, 2)}% ± {texto(dp, 2)} [{texto(baixo, 2)}; {texto(alto, 2)}]"
+        raio = margem(*wilson(*soma(linhas)))
+    return f"{texto(m, 2)}% ± {texto(raio, 2)}%"
 
 
 def pontos(d, baixo, alto):
-    return f"{texto(d, 2, '+')} [{texto(baixo, 2, '+')}; {texto(alto, 2, '+')}]"
+    return f"{texto(d, 2, '+')} ± {texto(margem(d, baixo, alto), 2)}"
 
 
 def newcombe(a, b):
@@ -91,20 +103,20 @@ def tempo(piloto):
         sum(r["segundos_dp"] ** 2 / (r["n"] * r["sucesso"] / 100) for r in provas)
     )
     raio /= len(provas)
-    return f"{texto(m, 2)} s [{texto(m - raio, 2)}; {texto(m + raio, 2)}]"
+    return f"{texto(m, 2)} ± {texto(raio, 2)} s"
 
 
 def tempo_dos_treinos(trio, casas=1):
     m, dp = media_dp([sum(r["segundos"] for r in p.values()) / len(p) for p in trio])
     raio = T95[2] * dp / math.sqrt(3)
-    return f"{texto(m, casas)} ± {texto(dp, casas)} s [{texto(m - raio, casas)}; {texto(m + raio, casas)}]"
+    return f"{texto(m, casas)} ± {texto(raio, casas)} s"
 
 
 def repeticoes(valores, casas):
-    """Média ± desvio [IC t] de uma medida repetida."""
+    """Média ± margem do IC 95% (t de Student) de uma medida repetida."""
     m, dp = media_dp(valores)
     raio = T95[len(valores) - 1] * dp / math.sqrt(len(valores))
-    return f"{texto(m, casas)} ± {texto(dp, casas)} [{texto(m - raio, casas)}; {texto(m + raio, casas)}]"
+    return f"{texto(m, casas)} ± {texto(raio, casas)}"
 
 
 def resultados(arquivo):
@@ -112,7 +124,7 @@ def resultados(arquivo):
 
 
 def outras():
-    """Minutos de treino, velocidade do simulador e combustível gasto."""
+    """Minutos de treino, velocidade do simulador, freada usada e combustível gasto."""
     with open(AQUI / "dados" / "tempos_treino.csv", encoding="utf-8") as f:
         grupos = {}
         for linha in csv.DictReader(f):
@@ -122,17 +134,19 @@ def outras():
         "medidas"
     ]
     for m in medidas.values():
-        for escala, casas in ((1, 1), (1e3, 2), (1e6, 2)):
+        for escala, casas in ((1, 0), (1e6, 2)):
             prontos.add(repeticoes([v / escala for v in m["valores"]], casas))
+    with open(AQUI / "dados" / "novos_freada.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            raio = 1.96 * float(r["freada_desvio"]) / math.sqrt(int(r["pousos"]))
+            prontos.add(f"{texto(float(r['freada_media']), 3)} ± {texto(raio, 3)}")
     for arquivo in (AQUI / "dados").glob("*.json"):
         for r in (
             r for p in resultados(arquivo).values() for r in p.values() if r.get("tanque_pct")
         ):
             m, dp = r["tanque_pct"], r["tanque_pct_dp"]
             raio = 1.96 * dp / math.sqrt(r["n"] * r["sucesso"] / 100)
-            prontos.add(
-                f"{texto(m, 2)}% ± {texto(dp, 2)} [{texto(m - raio, 2)}; {texto(m + raio, 2)}]"
-            )
+            prontos.add(f"{texto(m, 2)}% ± {texto(raio, 2)}%")
     return prontos
 
 
@@ -145,7 +159,7 @@ def tempos():
         prontos |= {tempo(p) for p in pilotos if all(r.get("segundos_dp") for r in p.values())}
         for r in (r for p in pilotos for r in p.values() if r.get("segundos_ic95")):
             m, (baixo, alto) = r["segundos"], r["segundos_ic95"]
-            prontos.add(f"{texto(m, 2)} s [{texto(baixo, 2)}; {texto(alto, 2)}]")
+            prontos.add(f"{texto(m, 2)} ± {texto(margem(m, baixo, alto), 2)} s")
     return prontos
 
 
@@ -172,12 +186,12 @@ def sustentados():
         for r in m.values():  # os motivos de falha e as largadas que ninguém venceu
             linhas |= {(k, r["n"]) for k in (r.get("falhas") or {}).values()}
             linhas.add((r.get("sem_solucao") or 0, r["n"]))
-    for prefixo in ("julho_", "tanque_parado_julho_"):  # o melhor modelo antigo em cada prova
+    for prefixo in ("ref_", "tanque_parado_ref_"):  # o melhor modelo de referência em cada prova
         antigos = [ms[0] for nome, ms in modelos.items() if nome.startswith(prefixo)]
         melhor = {k: max((m[k] for m in antigos), key=lambda r: r[0] / r[1]) for k in antigos[0]}
         linhas |= {*melhor.values(), soma(melhor.values())}
-        linhas.add(soma([melhor[k] for k in JULHO if k in melhor]))
-    linhas |= {soma([m[k] for k in JULHO]) for m in todos if all(k in m for k in JULHO)}
+        linhas.add(soma([melhor[k] for k in COMUNS if k in melhor]))
+    linhas |= {soma([m[k] for k in COMUNS]) for m in todos if all(k in m for k in COMUNS)}
     prontos = {percentual(*r, casas) for r in linhas for casas in (1, 2)}
 
     trios = [lista for lista in modelos.values() if len(lista) == 3]
@@ -198,9 +212,9 @@ def sustentados():
     return prontos
 
 
-N = r"[+-]?\d+\.\d+"
-UNIDADE = r"(?: (?:s|minutos|minutes|mil|thousand|milhões|million))?"
-CITADO = re.compile(rf"{N}%?(?: ± {N})?{UNIDADE} \[{N}; {N}\]")
+N = r"[+-]?\d+(?:\.\d+)?"
+CITADO = re.compile(rf"{N}%? ± {N}(?:%| s\b)?")
+LIMITES = re.compile(rf"\[{N}%?[;,] {N}%?\]")  # a notação com os dois limites, que não se usa mais
 
 
 # Não são medidas: o nome do intervalo, constantes do jogo e do treino, e uma regra de cálculo
@@ -218,9 +232,7 @@ def corrido(pagina):
 
 def citados(pagina):
     t = corrido(pagina)
-    if ".en." in pagina.name:
-        t = re.sub(r"(\[[+-]?[\d.]+), ", r"\1; ", t)
-    else:
+    if ".en." not in pagina.name:
         t = re.sub(r"(?<=\d),(?=\d)", ".", t)
     return CITADO.findall(t)
 
@@ -228,12 +240,12 @@ def citados(pagina):
 def sem_erro(pagina):
     """Percentuais escritos sem intervalo."""
     t = CONSTANTES.sub("", re.sub(r"\]\([^)]*\)|<http[^>]*>", "]", corrido(pagina)))
-    return re.findall(r".{0,45}\d%(?!(?: ± [\d.,]+)? \[).{0,25}", t)
+    t = re.sub(r"[\d.,]+% ± [\d.,]+%", "", t)
+    return re.findall(r".{0,45}\d%.{0,25}", t) + LIMITES.findall(t.replace(",", "."))
 
 
 def partes(citado):
     """O formato (sem os algarismos) e os números, em unidades da última casa."""
-    citado = re.sub(rf"(?<=\d){UNIDADE} \[", " [", citado)
     numeros = [round(float(v) * 10 ** len(v.partition(".")[2])) for v in re.findall(N, citado)]
     return re.sub(rf"{N}", lambda v: str(len(v[0].partition(".")[2])), citado), numeros
 
@@ -247,12 +259,12 @@ def tem_dado(citado, prontos):
 if __name__ == "__main__":
     prontos = {(forma, tuple(v)) for forma, v in map(partes, sustentados() | tempos() | outras())}
     ruins = 0
-    for pasta in (AQUI, AQUI.parent, AQUI.parent / "simulador"):
+    for pasta in (AQUI, AQUI / "simulador"):
         for pagina in (pasta / "README.md", pasta / "README.en.md"):
             achados, nus = citados(pagina), sem_erro(pagina)
             fora = [c for c in achados if not tem_dado(c, prontos)]
             ruins += len(fora) + len(nus)
-            nome = pagina.relative_to(AQUI.parent).as_posix()
+            nome = pagina.relative_to(AQUI).as_posix()
             print(
                 f"{nome}: {len(achados)} medidas com erro, {len(fora)} sem dado que as sustente",
                 end="",
