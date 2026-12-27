@@ -11,8 +11,11 @@
 ## Abstract
 
 **Background.** Powered rocket landing is usually solved by optimization with a model of the vehicle. 
-**Objective.** To evaluate a small neural network, trained without a graphics card in a simulator with simplified physics, against a classical controller tuned for the same tasks. 
+
+**Objective.** To evaluate a small neural network, trained without a graphics card in a simulator with simplified physics, against a classical controller tuned for the same tasks.
+
 **Method.** A 20,490-parameter policy was trained with PPO on 23 simultaneous scenarios (PPO-MT23), in three independent trainings, and evaluated on 12 challenges with 10,000 flights each, on seeds used neither for training nor for selection. 
+
 **Results.** The selected model, PPO-MT23-s1, reached a success rate of 99.72% ± 0.03%, and the CC-P controller, 99.93% ± 0.02%. Across three trainings and three controller tunings, the mean difference was −0.40 ± 0.69 pp, not significant. On three disturbance challenges, absent from training, PPO-MT23-s1 reached 34.55% ± 0.54%; PPO-MT26b-sel, trained with them, 91.42% ± 0.32%; and the CC-X controller, 98.19% ± 0.16%. **Conclusion.** The learned policy performs close to the classical controller under training conditions, but does not exceed its success rate and degrades under untrained disturbances.
 
 **Keywords:** reinforcement learning; PPO; multitask; rocket landing; classical control; statistical evaluation.
