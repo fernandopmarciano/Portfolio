@@ -483,15 +483,64 @@ After this method is trained on the training set and applied separately to the t
 
 <a id="tab-6-1"></a>
 
-**Table 6.1.** Confusion matrices between the *offline* label and the *K-Means* classification, on the test set and on the unlabelled samples. Mean of the 10 *folds* ± margin of the 95% CI; percentages over all the samples of each matrix. Values from Figures 6.20 to 6.24, which show the standard deviation. The margin was computed for this page (Student's t, 9 degrees of freedom: 0.715 × deviation) and is approximate, because the *folds* share training data.
+**Table 6.1.** Confusion matrices between the *offline* label and the *K-Means* classification, on the test set and on the unlabelled samples. Mean of the 10 *folds* ± margin of the 95% CI; percentages over all the samples of each matrix. Values from Figures 6.20 to 6.24, which show the standard deviation. The margin was computed for this page (Student's t, 9 degrees of freedom: 0.715 × deviation) and is approximate, because the *folds* share training data. TN: true negative; FP: false positive; FN: false negative; TP: true positive; the signal is the positive class.
 
-| Label criterion | Background, seen as background | Background, seen as signal | Signal, seen as background | Signal, seen as signal |
-|---|---|---|---|---|
-| **Tight** | 6,244 ± 4,658<br>(32.97% ± 24.60%) | 3,206 ± 878<br>(16.93% ± 4.64%) | 6,265 ± 4,662<br>(33.09% ± 24.62%) | 3,220 ± 874<br>(17.01% ± 4.62%) |
-| **Medium** | 6,913 ± 5,157<br>(36.51% ± 27.23%) | 2,537 ± 380<br>(13.40% ± 2.01%) | 6,944 ± 5,166<br>(36.68% ± 27.28%) | 2,541 ± 372<br>(13.42% ± 1.97%) |
-| **Loose** | 7,304 ± 5,449<br>(38.57% ± 28.78%) | 2,146 ± 92<br>(11.33% ± 0.49%) | 7,339 ± 5,460<br>(38.76% ± 28.83%) | 2,146 ± 87<br>(11.33% ± 0.46%) |
-| **Very Loose** | 8,202 ± 6,121<br>(43.32% ± 32.32%) | 1,247 ± 586<br>(6.59% ± 3.10%) | 8,234 ± 6,125<br>(43.49% ± 32.35%) | 1,251 ± 591<br>(6.61% ± 3.12%) |
-| **Unlabelled** | 4,592 ± 3,380<br>(49.50% ± 36.44%) | 1.00 ± 0.75<br>(0.01% ± 0.01%) | 4,683 ± 3,380<br>(50.48% ± 36.44%) | 1.00 ± 0.75<br>(0.01% ± 0.01%) |
+<table>
+  <thead>
+    <tr>
+      <th rowspan="3">Criterion</th>
+      <th colspan="2" align="center"><em>Offline</em> label: <em>background</em></th>
+      <th colspan="2" align="center"><em>Offline</em> label: signal</th>
+    </tr>
+    <tr>
+      <th colspan="2" align="center"><em>K-Means</em> classification</th>
+      <th colspan="2" align="center"><em>K-Means</em> classification</th>
+    </tr>
+    <tr>
+      <th align="center"><em>Background</em> (TN)</th>
+      <th align="center">Signal (FP)</th>
+      <th align="center"><em>Background</em> (FN)</th>
+      <th align="center">Signal (TP)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th align="left">Tight</th>
+      <td align="center">6,244 ± 4,658<br>(32.97% ± 24.60%)</td>
+      <td align="center">3,206 ± 878<br>(16.93% ± 4.64%)</td>
+      <td align="center">6,265 ± 4,662<br>(33.09% ± 24.62%)</td>
+      <td align="center">3,220 ± 874<br>(17.01% ± 4.62%)</td>
+    </tr>
+    <tr>
+      <th align="left">Medium</th>
+      <td align="center">6,913 ± 5,157<br>(36.51% ± 27.23%)</td>
+      <td align="center">2,537 ± 380<br>(13.40% ± 2.01%)</td>
+      <td align="center">6,944 ± 5,166<br>(36.68% ± 27.28%)</td>
+      <td align="center">2,541 ± 372<br>(13.42% ± 1.97%)</td>
+    </tr>
+    <tr>
+      <th align="left">Loose</th>
+      <td align="center">7,304 ± 5,449<br>(38.57% ± 28.78%)</td>
+      <td align="center">2,146 ± 92<br>(11.33% ± 0.49%)</td>
+      <td align="center">7,339 ± 5,460<br>(38.76% ± 28.83%)</td>
+      <td align="center">2,146 ± 87<br>(11.33% ± 0.46%)</td>
+    </tr>
+    <tr>
+      <th align="left">Very Loose</th>
+      <td align="center">8,202 ± 6,121<br>(43.32% ± 32.32%)</td>
+      <td align="center">1,247 ± 586<br>(6.59% ± 3.10%)</td>
+      <td align="center">8,234 ± 6,125<br>(43.49% ± 32.35%)</td>
+      <td align="center">1,251 ± 591<br>(6.61% ± 3.12%)</td>
+    </tr>
+    <tr>
+      <th align="left">Unlabelled</th>
+      <td align="center">4,592 ± 3,380<br>(49.50% ± 36.44%)</td>
+      <td align="center">1.00 ± 0.75<br>(0.01% ± 0.01%)</td>
+      <td align="center">4,683 ± 3,380<br>(50.48% ± 36.44%)</td>
+      <td align="center">1.00 ± 0.75<br>(0.01% ± 0.01%)</td>
+    </tr>
+  </tbody>
+</table>
 
 The confusion matrices point to a large variation of the model between the *folds*, but on average the model indicates that most of the samples should not be classified as *medium*, for the training samples as well as for the test and unlabelled ones.
 

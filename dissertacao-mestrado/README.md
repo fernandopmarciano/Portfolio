@@ -483,15 +483,64 @@ Após esse método ser treinado no conjunto de treino e aplicado separadamente a
 
 <a id="tab-6-1"></a>
 
-**Tabela 6.1.** Matrizes de confusão entre o rótulo *offline* e a classificação do *K-Means*, no conjunto de teste e nas amostras não rotuladas. Média dos 10 *folds* ± margem do IC 95%; percentual sobre todas as amostras de cada matriz. Valores das Figuras 6.20 a 6.24, que trazem o desvio-padrão. A margem foi calculada para esta página (t de Student, 9 graus de liberdade: 0,715 × desvio) e é aproximada, porque os *folds* compartilham dados de treino.
+**Tabela 6.1.** Matrizes de confusão entre o rótulo *offline* e a classificação do *K-Means*, no conjunto de teste e nas amostras não rotuladas. Média dos 10 *folds* ± margem do IC 95%; percentual sobre todas as amostras de cada matriz. Valores das Figuras 6.20 a 6.24, que trazem o desvio-padrão. A margem foi calculada para esta página (t de Student, 9 graus de liberdade: 0,715 × desvio) e é aproximada, porque os *folds* compartilham dados de treino. VN: verdadeiro negativo; FP: falso positivo; FN: falso negativo; VP: verdadeiro positivo; o sinal é a classe positiva.
 
-| Critério do rótulo | Fundo, visto como fundo | Fundo, visto como sinal | Sinal, visto como fundo | Sinal, visto como sinal |
-|---|---|---|---|---|
-| **Tight** | 6.244 ± 4.658<br>(32,97% ± 24,60%) | 3.206 ± 878<br>(16,93% ± 4,64%) | 6.265 ± 4.662<br>(33,09% ± 24,62%) | 3.220 ± 874<br>(17,01% ± 4,62%) |
-| **Medium** | 6.913 ± 5.157<br>(36,51% ± 27,23%) | 2.537 ± 380<br>(13,40% ± 2,01%) | 6.944 ± 5.166<br>(36,68% ± 27,28%) | 2.541 ± 372<br>(13,42% ± 1,97%) |
-| **Loose** | 7.304 ± 5.449<br>(38,57% ± 28,78%) | 2.146 ± 92<br>(11,33% ± 0,49%) | 7.339 ± 5.460<br>(38,76% ± 28,83%) | 2.146 ± 87<br>(11,33% ± 0,46%) |
-| **Very Loose** | 8.202 ± 6.121<br>(43,32% ± 32,32%) | 1.247 ± 586<br>(6,59% ± 3,10%) | 8.234 ± 6.125<br>(43,49% ± 32,35%) | 1.251 ± 591<br>(6,61% ± 3,12%) |
-| **Sem rótulo** | 4.592 ± 3.380<br>(49,50% ± 36,44%) | 1,00 ± 0,75<br>(0,01% ± 0,01%) | 4.683 ± 3.380<br>(50,48% ± 36,44%) | 1,00 ± 0,75<br>(0,01% ± 0,01%) |
+<table>
+  <thead>
+    <tr>
+      <th rowspan="3">Critério</th>
+      <th colspan="2" align="center">Rótulo <em>offline</em>: <em>background</em></th>
+      <th colspan="2" align="center">Rótulo <em>offline</em>: sinal</th>
+    </tr>
+    <tr>
+      <th colspan="2" align="center">Classificação do <em>K-Means</em></th>
+      <th colspan="2" align="center">Classificação do <em>K-Means</em></th>
+    </tr>
+    <tr>
+      <th align="center"><em>Background</em> (VN)</th>
+      <th align="center">Sinal (FP)</th>
+      <th align="center"><em>Background</em> (FN)</th>
+      <th align="center">Sinal (VP)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th align="left">Tight</th>
+      <td align="center">6.244 ± 4.658<br>(32,97% ± 24,60%)</td>
+      <td align="center">3.206 ± 878<br>(16,93% ± 4,64%)</td>
+      <td align="center">6.265 ± 4.662<br>(33,09% ± 24,62%)</td>
+      <td align="center">3.220 ± 874<br>(17,01% ± 4,62%)</td>
+    </tr>
+    <tr>
+      <th align="left">Medium</th>
+      <td align="center">6.913 ± 5.157<br>(36,51% ± 27,23%)</td>
+      <td align="center">2.537 ± 380<br>(13,40% ± 2,01%)</td>
+      <td align="center">6.944 ± 5.166<br>(36,68% ± 27,28%)</td>
+      <td align="center">2.541 ± 372<br>(13,42% ± 1,97%)</td>
+    </tr>
+    <tr>
+      <th align="left">Loose</th>
+      <td align="center">7.304 ± 5.449<br>(38,57% ± 28,78%)</td>
+      <td align="center">2.146 ± 92<br>(11,33% ± 0,49%)</td>
+      <td align="center">7.339 ± 5.460<br>(38,76% ± 28,83%)</td>
+      <td align="center">2.146 ± 87<br>(11,33% ± 0,46%)</td>
+    </tr>
+    <tr>
+      <th align="left">Very Loose</th>
+      <td align="center">8.202 ± 6.121<br>(43,32% ± 32,32%)</td>
+      <td align="center">1.247 ± 586<br>(6,59% ± 3,10%)</td>
+      <td align="center">8.234 ± 6.125<br>(43,49% ± 32,35%)</td>
+      <td align="center">1.251 ± 591<br>(6,61% ± 3,12%)</td>
+    </tr>
+    <tr>
+      <th align="left">Sem rótulo</th>
+      <td align="center">4.592 ± 3.380<br>(49,50% ± 36,44%)</td>
+      <td align="center">1,00 ± 0,75<br>(0,01% ± 0,01%)</td>
+      <td align="center">4.683 ± 3.380<br>(50,48% ± 36,44%)</td>
+      <td align="center">1,00 ± 0,75<br>(0,01% ± 0,01%)</td>
+    </tr>
+  </tbody>
+</table>
 
 As matrizes de confusão apontam uma grande variação do modelo entre os *folds*, mas na média, o modelo indica que a maioria das amostras não devem ser classificadas como *medium*, tanto para as amostras de treino, como para as de teste e as não rotuladas.
 
