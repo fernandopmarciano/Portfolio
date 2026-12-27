@@ -50,14 +50,14 @@ To meet the latency demands, the algorithm receives an RoI approved by L1 and pe
 
    ```math
    E_{\text{ratio}} = \frac{E^{\text{S1}}_{\text{max,1}} - E^{\text{S1}}_{\text{max,2}}}{E^{\text{S1}}_{\text{max,1}} + E^{\text{S1}}_{\text{max,2}}}
-   \tag{4.1}
+   \qquad\text{(4.1)}
    ```
 
 - Leakage in $`\eta`$ ($`R_\eta`$): Variable that uses the energy deposited in EM2 in a region of $`m\times n`$ cells in $`\eta`$ and $`\phi`$ around the most energetic cell.
 
    ```math
    R_{\eta} = \frac{E_{3 \times 7}}{E_{7 \times 7}}
-   \tag{4.2}
+   \qquad\text{(4.2)}
    ```
 
 - Electromagnetic Transverse Energy ($`R_{T,\text{EM}}`$): Variable defined as the sum of the transverse energy deposited along each EM layer, in a region of $`\eta\times\phi = 3\times 7`$ cells, centred on the most energetic cell of EM2.
@@ -65,7 +65,7 @@ To meet the latency demands, the algorithm receives an RoI approved by L1 and pe
 
    ```math
    E_{\text{had}} = \frac{E^{\text{had}}_{\text{T}}}{E^{\text{EM}}_{\text{T}}}
-   \tag{4.3}
+   \qquad\text{(4.3)}
    ```
 
 - Energy Rings (*Rings*): Rings built starting from the first ring, which is the cell with the highest energy deposited at the $`\eta\times\phi`$ position of EM2. The next ring is built from the sum of the energy of the cells adjacent to the previous ring, and this method is repeated until the condition on the number of rings per detector layer is satisfied.
@@ -74,7 +74,7 @@ After the reconstruction of the physical quantities described, the HLT starts it
 
 ```math
 E_T =\sqrt{m^2 + p_T^2}
-\tag{4.4}
+\qquad\text{(4.4)}
 ```
 
 - $`E_T \lt 15\text{ GeV}`$ $`\rightarrow`$ Linear Cuts (*CutBased*): For this low transverse energy range, the HLT applies sequential cuts to the descriptive calorimetry variables (see [Table 4.3](#tab-4-3)).
@@ -170,7 +170,7 @@ The final electron selection in the Precise Stage can be carried out by differen
 ```math
 d_L = \frac{L_S}{L_S + L_B}, \quad
 L_{S(B)}(\vec{x}) = \prod_{i=1}^{n} P_{S(B),i}(x_i)
-\tag{4.5}
+\qquad\text{(4.5)}
 ```
 
 If an electron candidate is approved by this analysis, all the information of the associated event is stored on permanent disk for later analysis. Otherwise, the sequence is interrupted, ensuring computational efficiency by eliminating events that are not relevant to the physics of interest.

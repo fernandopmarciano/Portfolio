@@ -14,14 +14,14 @@ Seja o conjunto de dados $`X \in \mathbb{R}^{n \times d}`$, centrado na média, 
 
 ```math
 Z = XW,
-\tag{A.1}
+\qquad\text{(A.1)}
 ```
 
 onde $`Z`$ representa a projeção dos dados em um subespaço de menor dimensionalidade $`p \leq d`$, maximizando a variância projetada:
 
 ```math
 W = \underset{W^T W = I}{\text{argmax}}\ \text{tr} \left( W^T X^T X W \right).
-\tag{A.2}
+\qquad\text{(A.2)}
 ```
 
 #### Funcionamento do Algoritmo
@@ -33,7 +33,7 @@ O PCA pode ser executado conforme os seguintes passos:
 
    ```math
    C = \frac{1}{n-1} X^T X.
-   \tag{A.3}
+   \qquad\text{(A.3)}
    ```
 
 3. Decomposição espectral: obter os autovalores e autovetores de $`C`$.
@@ -60,14 +60,14 @@ O treinamento do SOM segue os seguintes passos iterativos:
 
    ```math
    i^* = \arg\min_i \| x - w_i \|
-   \tag{B.1}
+   \qquad\text{(B.1)}
    ```
 
 4. Atualização dos pesos: atualizar os pesos do BMU e de seus vizinhos:
 
    ```math
    w_i(t+1) = w_i(t) + \eta(t)\, h_{i,i^*}(t)\, \big(x - w_i(t)\big)
-   \tag{B.2}
+   \qquad\text{(B.2)}
    ```
 
    onde $`\eta(t)`$ é a taxa de aprendizagem e $`h_{i,i^*}(t)`$ é a função vizinhança que decresce com o tempo e a distância topológica entre os nós.
@@ -86,14 +86,14 @@ Seja o conjunto de dados $`\{\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_n\} \
 
 ```math
 \underset{S}{\arg\min} \sum_{i=1}^{k} \sum_{\mathbf{x} \in S_i} \| \mathbf{x} - \boldsymbol{\mu}_i \|^2,
-\tag{C.1}
+\qquad\text{(C.1)}
 ```
 
 onde $`S = \{S_1, S_2, \dots, S_k\}`$ representa a partição dos dados e $`\boldsymbol{\mu}_i`$ é o centróide do cluster $`S_i`$, dado por:
 
 ```math
 \boldsymbol{\mu}_i = \frac{1}{|S_i|} \sum_{\mathbf{x} \in S_i} \mathbf{x}.
-\tag{C.2}
+\qquad\text{(C.2)}
 ```
 
 Este critério é conhecido como *Within-Cluster Sum of Squares* (WCSS) e mede a compactação dos clusters formados.
@@ -107,14 +107,14 @@ O algoritmo pode ser descrito pelas seguintes etapas:
 
    ```math
    S_i = \{ \mathbf{x}_j : \| \mathbf{x}_j - \boldsymbol{\mu}_i \|^2 \leq \| \mathbf{x}_j - \boldsymbol{\mu}_l \|^2, \forall l \}.
-   \tag{C.3}
+   \qquad\text{(C.3)}
    ```
 
 3. **Atualização:** recalcular os centróides com base na nova partição:
 
    ```math
    \boldsymbol{\mu}_i = \frac{1}{|S_i|} \sum_{\mathbf{x}_j \in S_i} \mathbf{x}_j.
-   \tag{C.4}
+   \qquad\text{(C.4)}
    ```
 
 4. **Repetição:** repetir as etapas 2 e 3 até convergência (quando os centróides não mudarem significativamente).
@@ -136,7 +136,7 @@ O índice de *Silhouette* $`s(i)`$ para o ponto $`i`$ é dado pela seguinte fór
 
 ```math
 s(i) = \frac{b(i) - a(i)}{\max(a(i), b(i))}
-\tag{D.1}
+\qquad\text{(D.1)}
 ```
 
 onde:

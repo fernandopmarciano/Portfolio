@@ -18,7 +18,7 @@ A detecção e identificação de elétrons é importante no estudo de diversos 
 
 ## 4.1 Primeiro Nível de Filtragem Baseado em Calorimetria (*L1Calo*)
 
-O L1Calo [[67]](../README.md#ref-67), [[68]](../README.md#ref-68), [[69]](../README.md#ref-69), implementado em nível de *hardware* programável do tipo FPGA, capacita a implementação de algoritmos complexos através de circuitos integrados. O L1Calo realiza uma seleção inicial da alta taxa de dados produzida pelos diversos subconjuntos de detectores dentro da região $`\lvert\eta\rvert \lt 2{,}5`$, que devem atender aos requisitos de tempo e processamento. Para conseguir reduzir a taxa de eventos de 40 MHz para 100 kHz, o L1Calo coleta a informação de 6 células dos calorímetros para produzir um único sinal, resultado da soma analógica das 6 células, reduzindo assim a granularidade; além disso, esse sinal é comparado com os limiares de energia pré-definidos. Após isso, o L1Calo busca qual dessas células possui assinaturas distintas de eventos com canais de interesse, excluindo tais dados. Utilizando informações diretamente dos calorímetros Eletromagnético e Hadrônico e aplicando cortes em algumas variáveis da calorimetria, como a Energia Transversa ($`E_T`$) e os Perfis dos Chuveiros de partículas, tanto longitudinais quanto laterais, o L1Calo busca por Regiões de Interesse (RoI) nesse sistema, para que então sejam selecionados para a próxima etapa. Na calorimetria do ATLAS, o L1Calo faz uso de Torres de Filtragem (TT) que se expandem lateralmente em uma região com granularidade $`(\Delta\eta\times\Delta\phi)\approx0{,}1\times0{,}1`$ ao longo de todo o calorímetro, utilizando uma janela deslizante para selecionar os pontos com maior energia em uma região de $`2\times2`$, que está contida em uma janela de $`4\times4`$, para o ECAL e o HCA, como demonstrado na [Figura 4.2](#fig-4-2).
+O L1Calo [[67]](../README.md#ref-67), [[68]](../README.md#ref-68), [[69]](../README.md#ref-69), implementado em nível de *hardware* programável do tipo FPGA, capacita a implementação de algoritmos complexos através de circuitos integrados. O L1Calo realiza uma seleção inicial da alta taxa de dados produzida pelos diversos subconjuntos de detectores dentro da região $`\lvert\eta\rvert \lt 2\text{,}5`$, que devem atender aos requisitos de tempo e processamento. Para conseguir reduzir a taxa de eventos de 40 MHz para 100 kHz, o L1Calo coleta a informação de 6 células dos calorímetros para produzir um único sinal, resultado da soma analógica das 6 células, reduzindo assim a granularidade; além disso, esse sinal é comparado com os limiares de energia pré-definidos. Após isso, o L1Calo busca qual dessas células possui assinaturas distintas de eventos com canais de interesse, excluindo tais dados. Utilizando informações diretamente dos calorímetros Eletromagnético e Hadrônico e aplicando cortes em algumas variáveis da calorimetria, como a Energia Transversa ($`E_T`$) e os Perfis dos Chuveiros de partículas, tanto longitudinais quanto laterais, o L1Calo busca por Regiões de Interesse (RoI) nesse sistema, para que então sejam selecionados para a próxima etapa. Na calorimetria do ATLAS, o L1Calo faz uso de Torres de Filtragem (TT) que se expandem lateralmente em uma região com granularidade $`(\Delta\eta\times\Delta\phi)\approx0\text{,}1\times0\text{,}1`$ ao longo de todo o calorímetro, utilizando uma janela deslizante para selecionar os pontos com maior energia em uma região de $`2\times2`$, que está contida em uma janela de $`4\times4`$, para o ECAL e o HCA, como demonstrado na [Figura 4.2](#fig-4-2).
 
 <a id="fig-4-2"></a>
 
@@ -50,14 +50,14 @@ Para cumprir as demandas de latência, o algoritmo recebe uma RoI aprovada pelo 
 
    ```math
    E_{\text{ratio}} = \frac{E^{\text{S1}}_{\text{max,1}} - E^{\text{S1}}_{\text{max,2}}}{E^{\text{S1}}_{\text{max,1}} + E^{\text{S1}}_{\text{max,2}}}
-   \tag{4.1}
+   \qquad\text{(4.1)}
    ```
 
 - Vazamento em $`\eta`$ ($`R_\eta`$): Variável que utiliza a energia depositada na EM2 em uma região de $`m\times n`$ células em $`\eta`$ e $`\phi`$ ao redor da célula mais energética.
 
    ```math
    R_{\eta} = \frac{E_{3 \times 7}}{E_{7 \times 7}}
-   \tag{4.2}
+   \qquad\text{(4.2)}
    ```
 
 - Energia Transversa Eletromagnética ($`R_{T,\text{EM}}`$): Variável definida como a soma da energia transversa depositada ao longo de cada camada do EM, em uma região de $`\eta\times\phi = 3\times 7`$ células, centrada na célula mais energética da EM2.
@@ -65,7 +65,7 @@ Para cumprir as demandas de latência, o algoritmo recebe uma RoI aprovada pelo 
 
    ```math
    E_{\text{had}} = \frac{E^{\text{had}}_{\text{T}}}{E^{\text{EM}}_{\text{T}}}
-   \tag{4.3}
+   \qquad\text{(4.3)}
    ```
 
 - Anéis de Energia (*Rings*): Anéis construídos a partir do primeiro anel que é a célula com maior energia depositada na posição $`\eta\times\phi`$ do EM2. O próximo anel é montado a partir da soma da energia das células adjacentes ao anel anterior, e esse método se repete até que a condição de quantidade de anéis por camada do detector seja satisfeita.
@@ -74,7 +74,7 @@ Após a reconstrução das grandezas físicas descritas, o HLT inicializa seu si
 
 ```math
 E_T =\sqrt{m^2 + p_T^2}
-\tag{4.4}
+\qquad\text{(4.4)}
 ```
 
 - $`E_T \lt 15\text{ GeV}`$ $`\rightarrow`$ Cortes Lineares (*CutBased*): Para essa faixa de baixa energia transversa, o HLT aplica cortes sequenciais nas variáveis descritivas de calorimetria (vide [Tabela 4.3](#tab-4-3)).
@@ -107,7 +107,7 @@ O Algoritmo *Cutbased* se baseia em cortes rígidos nas variáveis obtidas pelo 
 
 O NeuralRinger [[25]](../README.md#ref-25) é um algoritmo que emprega a soma de energia em anéis concêntricos à posição de incidência da partícula na célula mais energética, esses anéis apresentam formato retangular segmentado no plano $`\eta\times\phi`$ como mostra a [Figura 4.4](#fig-4-4).
 
-Para $`E_T \geq 15`$ GeV, o HYPO seleciona o *NeuralRinger* [[70]](../README.md#ref-70), [[66]](../README.md#ref-66), [[25]](../README.md#ref-25), uma abordagem multivariada, baseada em aprendizado de máquina, que foi implementada em 2017 para a região $`\lvert\eta\rvert \lt 2{,}5`$. O *NeuralRinger* é mais eficiente e com alta rejeição de eventos não interessantes para todas as cadeias primárias[^6] do *menu* do *trigger*.
+Para $`E_T \geq 15`$ GeV, o HYPO seleciona o *NeuralRinger* [[70]](../README.md#ref-70), [[66]](../README.md#ref-66), [[25]](../README.md#ref-25), uma abordagem multivariada, baseada em aprendizado de máquina, que foi implementada em 2017 para a região $`\lvert\eta\rvert \lt 2\text{,}5`$. O *NeuralRinger* é mais eficiente e com alta rejeição de eventos não interessantes para todas as cadeias primárias[^6] do *menu* do *trigger*.
 
 Esse algoritmo utiliza a informação do calorímetro através de anéis concêntricos de energia (Informação Anelada da Calorimetria) que, ao serem criados, reduzem drasticamente o espaço de entrada, sem perder a informação. Utilizando esse método, o HLT pode aplicar processamentos que tenham menor custo computacional e de forma mais eficiente.
 
@@ -117,7 +117,7 @@ Esse algoritmo utiliza a informação do calorímetro através de anéis concên
 
 As características fundamentais dos Chuveiros de partículas, formados da interação das partículas provenientes das colisões $`p-p`$ com o material do detector, são bem conhecidas em análises de física de partículas [[25]](../README.md#ref-25); tais características são exploradas para que haja uma compactação da informação. Chuveiros de Partículas formados por Elétrons e Fótons possuem típico formato de cones estreitos, enquanto chuveiros formados por partículas hadrônicas como Prótons e Nêutrons formam cones com uma largura lateral. Esse efeito pode ser observado nas respectivas partículas da [Figura 2.3](2-fisica-de-particulas.md#fig-2-3).
 
-Escolher o método de anéis concêntricos de deposição de energia é apropriado para esse experimento, pois mantém as informações principais desses chuveiros, como a Largura Lateral, Largura Longitudinal e podendo-se medir sua energia, através da soma dos anéis daquela camada do detector. Com isso há a compactação da informação a um patamar melhor de processamento, quando comparado com a informação disposta pelas células do detector, ainda mais com as imposições de tempo e processamento do ambiente *online* do ATLAS para a *Run 2*, reduzindo o espaço de entrada de mais de 1000 células por RoI ($`(\Delta\eta\times\Delta\phi)\approx0{,}4\times0{,}4`$) aprovada, para um espaço de entrada formado por 100 anéis. A quantidade de anéis por camada é configurada pelo algoritmo que cria os anéis e está descrito em [[70]](../README.md#ref-70).
+Escolher o método de anéis concêntricos de deposição de energia é apropriado para esse experimento, pois mantém as informações principais desses chuveiros, como a Largura Lateral, Largura Longitudinal e podendo-se medir sua energia, através da soma dos anéis daquela camada do detector. Com isso há a compactação da informação a um patamar melhor de processamento, quando comparado com a informação disposta pelas células do detector, ainda mais com as imposições de tempo e processamento do ambiente *online* do ATLAS para a *Run 2*, reduzindo o espaço de entrada de mais de 1000 células por RoI ($`(\Delta\eta\times\Delta\phi)\approx0\text{,}4\times0\text{,}4`$) aprovada, para um espaço de entrada formado por 100 anéis. A quantidade de anéis por camada é configurada pelo algoritmo que cria os anéis e está descrito em [[70]](../README.md#ref-70).
 
 <a id="fig-4-4"></a>
 
@@ -138,11 +138,11 @@ Para atender o requerimento de classificar os candidatos a elétrons com as rest
 | Fronteira | Regiões do *ensemble* |
 |---|---|
 | $`E_T`$ (GeV) | 15 · 20 · 30 · 40 · 50 · ∞ |
-| $`0 \leq \lvert\eta\rvert \lt 0{,}8`$ | Barril |
-| $`0{,}8 \leq \lvert\eta\rvert \lt 1{,}37`$ | Barril estendido |
-| $`1{,}37 \leq \lvert\eta\rvert \lt 1{,}54`$ | *Crack* |
-| $`1{,}54 \leq \lvert\eta\rvert \lt 2{,}37`$ | Tampa |
-| $`2{,}37 \leq \lvert\eta\rvert \lt 2{,}5`$ | Final da tampa |
+| $`0 \leq \lvert\eta\rvert \lt 0\text{,}8`$ | Barril |
+| $`0\text{,}8 \leq \lvert\eta\rvert \lt 1\text{,}37`$ | Barril estendido |
+| $`1\text{,}37 \leq \lvert\eta\rvert \lt 1\text{,}54`$ | *Crack* |
+| $`1\text{,}54 \leq \lvert\eta\rvert \lt 2\text{,}37`$ | Tampa |
+| $`2\text{,}37 \leq \lvert\eta\rvert \lt 2\text{,}5`$ | Final da tampa |
 
 O ATLAS opera no *offline* com 4 critérios para seleção e aquisição de dados, nomeados Pontos de Operação (OP), que são bancos de dados rotulados, onde cada OP possui critérios mais restritivos que o anterior. Esses critérios serão abordados na [seção 5.1](../README.md#sec-5-1).
 
@@ -170,7 +170,7 @@ A seleção final de elétrons na Etapa Precisa pode ser realizada por diferente
 ```math
 d_L = \frac{L_S}{L_S + L_B}, \quad
 L_{S(B)}(\vec{x}) = \prod_{i=1}^{n} P_{S(B),i}(x_i)
-\tag{4.5}
+\qquad\text{(4.5)}
 ```
 
 Se um candidato a elétron for aprovado por essa análise, toda a informação do evento associado é armazenada para análise posterior em disco permanente. Caso contrário, a sequência é interrompida, garantindo eficiência computacional ao eliminar eventos não relevantes para a física de interesse.
@@ -195,13 +195,13 @@ Um exemplo prático dessa dependência estrutural pode ser observado na variáve
 
 | Tipo | Descrição | Nome |
 |---|---|---|
-| **Vazamento hadrônico** | Razão de $`E_T`$ da 1ª camada do calorímetro hadrônico para o $`E_T`$ do *cluster* EM ($`\lvert\eta\rvert \lt 0{,}8`$ ou $`\lvert\eta\rvert \gt 1{,}37`$). | $`R_{had1}`$ |
-|  | Razão de $`E_T`$ no calorímetro hadrônico para o $`E_T`$ do *cluster* EM ($`0{,}8 \lt \lvert\eta\rvert \lt 1{,}37`$). | $`R_{had}`$ |
+| **Vazamento hadrônico** | Razão de $`E_T`$ da 1ª camada do calorímetro hadrônico para o $`E_T`$ do *cluster* EM ($`\lvert\eta\rvert \lt 0\text{,}8`$ ou $`\lvert\eta\rvert \gt 1\text{,}37`$). | $`R_{had1}`$ |
+|  | Razão de $`E_T`$ no calorímetro hadrônico para o $`E_T`$ do *cluster* EM ($`0\text{,}8 \lt \lvert\eta\rvert \lt 1\text{,}37`$). | $`R_{had}`$ |
 | **Região traseira do calorímetro EM** | Razão de energia da camada traseira para a energia total do calorímetro EM (eficaz abaixo de 100 GeV). | $`f_3`$ |
 | **Camada central do EM** | Largura lateral do chuveiro, calculada dentro de uma janela de $`3 \times 5`$ células. | $`w_{\eta}`$ |
 |  | Razão de energia em $`3 \times 3`$ células para a energia em $`3 \times 7`$ células centradas no *cluster* do elétron. | $`R_{\eta}`$ |
 |  | Razão de energia em $`3 \times 7`$ células para a energia em $`7 \times 7`$ células. | $`R_{h}`$ |
-| **Camada de tiras do EM** | Largura do chuveiro medida em uma janela $`\Delta \eta \times \Delta \phi \approx 0{,}0625 \times 0{,}2`$. | $`w_{stot}`$ |
+| **Camada de tiras do EM** | Largura do chuveiro medida em uma janela $`\Delta \eta \times \Delta \phi \approx 0\text{,}0625 \times 0\text{,}2`$. | $`w_{stot}`$ |
 |  | Razão entre as duas maiores energias depositadas no *cluster*. | $`E_{ratio}`$ |
 |  | Razão de energia na camada de tiras para a total de energia do EM. | $`f_1`$ |
 | **Condições do traço** | Número de pontos na camada interna de pixel (discriminante contra conversões de fótons). | $`n_{blayer}`$ |
@@ -224,7 +224,7 @@ Além disso, observa-se que elétrons possuem valores mais próximos à unidade 
 
 ## 4.4 Método para identificação e seleção de elétrons na Região *Forward* do ATLAS
 
-A identificação de elétrons na região *Forward* do ATLAS apresenta desafios significativos devido à ausência do detector de traços nessa região, bem como à necessidade de se basear nas informações provenientes dos calorímetros. O sistema de filtragem online do ATLAS é restrito a $`\lvert\eta\rvert \lt 2{,}5`$, o que impede a seleção online de elétrons para a região *Forward*. Dessa forma, a identificação e reconstrução de elétrons nessa região são realizadas por meio de análises offline a partir de eventos salvos pelas cadeias de filtragem que operam na região central do detector e variáveis altamente discriminantes exclusivas para o *Forward*. O ATLAS adota dois conjuntos de critérios para a identificação de elétrons *Forward*: os chamados *Forward tight* e *Forward loose*. Esses critérios utilizam diferentes combinações de variáveis extraídas dos detectores para maximizar a eficiência da seleção de elétrons e minimizar a contaminação por hádrons. Não foram encontradas na literatura qualquer referência a uma filtragem *online* de elétrons em regiões de $`\lvert\eta\rvert \gt 2{,}5`$.
+A identificação de elétrons na região *Forward* do ATLAS apresenta desafios significativos devido à ausência do detector de traços nessa região, bem como à necessidade de se basear nas informações provenientes dos calorímetros. O sistema de filtragem online do ATLAS é restrito a $`\lvert\eta\rvert \lt 2\text{,}5`$, o que impede a seleção online de elétrons para a região *Forward*. Dessa forma, a identificação e reconstrução de elétrons nessa região são realizadas por meio de análises offline a partir de eventos salvos pelas cadeias de filtragem que operam na região central do detector e variáveis altamente discriminantes exclusivas para o *Forward*. O ATLAS adota dois conjuntos de critérios para a identificação de elétrons *Forward*: os chamados *Forward tight* e *Forward loose*. Esses critérios utilizam diferentes combinações de variáveis extraídas dos detectores para maximizar a eficiência da seleção de elétrons e minimizar a contaminação por hádrons. Não foram encontradas na literatura qualquer referência a uma filtragem *online* de elétrons em regiões de $`\lvert\eta\rvert \gt 2\text{,}5`$.
 
 [^5]: Um *ensemble* de redes neurais é uma técnica em que múltiplos modelos independentes são treinados e combinados com o objetivo de melhorar sua performance.
 

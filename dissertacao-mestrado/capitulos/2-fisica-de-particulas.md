@@ -83,7 +83,7 @@ As colisões que ocorrem no interior dos detectores são uma rica fonte de infor
 
 ```math
 p^\mu = \begin{pmatrix} E/c \\ \vec{p} \end{pmatrix},
-\tag{2.1}
+\qquad\text{(2.1)}
 ```
 
 onde:

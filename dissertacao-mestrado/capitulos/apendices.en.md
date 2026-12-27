@@ -14,14 +14,14 @@ Let the data set be $`X \in \mathbb{R}^{n \times d}`$, centred on the mean; PCA 
 
 ```math
 Z = XW,
-\tag{A.1}
+\qquad\text{(A.1)}
 ```
 
 where $`Z`$ represents the projection of the data onto a subspace of lower dimensionality $`p \leq d`$, maximising the projected variance:
 
 ```math
 W = \underset{W^T W = I}{\text{argmax}}\ \text{tr} \left( W^T X^T X W \right).
-\tag{A.2}
+\qquad\text{(A.2)}
 ```
 
 #### How the Algorithm Works
@@ -33,7 +33,7 @@ PCA can be carried out in the following steps:
 
    ```math
    C = \frac{1}{n-1} X^T X.
-   \tag{A.3}
+   \qquad\text{(A.3)}
    ```
 
 3. Spectral decomposition: obtain the eigenvalues and eigenvectors of $`C`$.
@@ -60,14 +60,14 @@ The training of the SOM follows these iterative steps:
 
    ```math
    i^* = \arg\min_i \| x - w_i \|
-   \tag{B.1}
+   \qquad\text{(B.1)}
    ```
 
 4. Weight update: update the weights of the BMU and of its neighbours:
 
    ```math
    w_i(t+1) = w_i(t) + \eta(t)\, h_{i,i^*}(t)\, \big(x - w_i(t)\big)
-   \tag{B.2}
+   \qquad\text{(B.2)}
    ```
 
    where $`\eta(t)`$ is the learning rate and $`h_{i,i^*}(t)`$ is the neighbourhood function, which decreases with time and with the topological distance between the nodes.
@@ -86,14 +86,14 @@ Let the data set be $`\{\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_n\} \subse
 
 ```math
 \underset{S}{\arg\min} \sum_{i=1}^{k} \sum_{\mathbf{x} \in S_i} \| \mathbf{x} - \boldsymbol{\mu}_i \|^2,
-\tag{C.1}
+\qquad\text{(C.1)}
 ```
 
 where $`S = \{S_1, S_2, \dots, S_k\}`$ represents the partition of the data and $`\boldsymbol{\mu}_i`$ is the centroid of cluster $`S_i`$, given by:
 
 ```math
 \boldsymbol{\mu}_i = \frac{1}{|S_i|} \sum_{\mathbf{x} \in S_i} \mathbf{x}.
-\tag{C.2}
+\qquad\text{(C.2)}
 ```
 
 This criterion is known as *Within-Cluster Sum of Squares* (WCSS) and measures the compactness of the clusters formed.
@@ -107,14 +107,14 @@ The algorithm can be described by the following steps:
 
    ```math
    S_i = \{ \mathbf{x}_j : \| \mathbf{x}_j - \boldsymbol{\mu}_i \|^2 \leq \| \mathbf{x}_j - \boldsymbol{\mu}_l \|^2, \forall l \}.
-   \tag{C.3}
+   \qquad\text{(C.3)}
    ```
 
 3. **Update:** recompute the centroids based on the new partition:
 
    ```math
    \boldsymbol{\mu}_i = \frac{1}{|S_i|} \sum_{\mathbf{x}_j \in S_i} \mathbf{x}_j.
-   \tag{C.4}
+   \qquad\text{(C.4)}
    ```
 
 4. **Repetition:** repeat steps 2 and 3 until convergence (when the centroids do not change significantly).
@@ -136,7 +136,7 @@ The *Silhouette* index $`s(i)`$ for point $`i`$ is given by the following formul
 
 ```math
 s(i) = \frac{b(i) - a(i)}{\max(a(i), b(i))}
-\tag{D.1}
+\qquad\text{(D.1)}
 ```
 
 where:
