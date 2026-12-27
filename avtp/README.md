@@ -26,7 +26,7 @@ Por ser um sistema (e não um modelo), os resultados são de **desempenho e robu
 |---------|-------|------|
 | **TTFT** (time to first token) | **~32–140 ms** | Prompt caching + warm requests + definições de tool enxutas |
 | **Throughput** | **~37 tok/s** | Backend Vulkan na RX 6600 8 GB |
-| **Ganho com speculative decoding** | **+33,1%** [29,9; 36,3] em tarefas com ferramentas, **+37,6%** [34,2; 41,1] em respostas curtas | Modelo rascunho 0.5B + verificação 7B. Velocidade de ponta a ponta, 5 rodadas com e 5 sem; entre colchetes, IC 95% |
+| **Ganho com speculative decoding** | **+33,1% ± 3,2%** em tarefas com ferramentas, **+37,6% ± 3,5%** em respostas curtas | Modelo rascunho 0.5B + verificação 7B. Velocidade de ponta a ponta, 5 rodadas com e 5 sem; ± = margem do IC 95% |
 | **Suíte de testes** | **~975 testes** | Inclui 656 do *spider-test* adversarial (507 ataques) |
 | **Defesa contra prompt injection** | **33 padrões + sanitização zero-width** | Validada por 507 testes adversariais |
 | **Custo de operação** | **R$ 0 / mês** | 100% local, sem API de cloud |
@@ -77,7 +77,7 @@ Por ser um sistema (e não um modelo), os resultados são de **desempenho e robu
 ## Decisões de Engenharia que Importaram
 
 ### 1. Latência de um 7B em GPU de consumo
-TTFT de 32–140 ms num modelo local de 7B foi alcançado combinando **prompt caching** (reaproveitar o KV-cache do system prompt), **warm requests** (manter o modelo carregado) e **definições de tool enxutas** (reduzir tokens do contexto de ferramentas). O **speculative decoding** (rascunho 0.5B verificado pelo 7B) elevou a velocidade de ponta a ponta em **33,1%** [29,9; 36,3] nas tarefas com ferramentas e em **37,6%** [34,2; 41,1] nas respostas curtas (IC 95%).
+TTFT de 32–140 ms num modelo local de 7B foi alcançado combinando **prompt caching** (reaproveitar o KV-cache do system prompt), **warm requests** (manter o modelo carregado) e **definições de tool enxutas** (reduzir tokens do contexto de ferramentas). O **speculative decoding** (rascunho 0.5B verificado pelo 7B) elevou a velocidade de ponta a ponta em **33,1% ± 3,2%** nas tarefas com ferramentas e em **37,6% ± 3,5%** nas respostas curtas (IC 95%).
 
 ### 2. Segurança como requisito de primeira classe
 Um assistente que executa PowerShell e lê arquivos é uma superfície de ataque séria. A defesa contra **prompt injection** combina 33 padrões de detecção e sanitização de caracteres invisíveis (zero-width), validada por um **spider-test adversarial** com 507 ataques. Ferramentas rodam com *whitelist* e sandbox.

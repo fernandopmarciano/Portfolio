@@ -33,49 +33,50 @@ Run on the **full dataset** (6,362,620 transactions, 0.129% fraud; train 5,090,0
 test 1,272,524) on 2026-04-06. Primary metric: **PR-AUC**. The repetition on Kaggle on 2026-07-25 gave
 the same result for the tree models, with a difference of at most 0.0001 in PR-AUC.
 
-Brackets show the 95% confidence interval.
+The ± is the margin of the 95% confidence interval. When the interval is asymmetric, the larger side is used;
+values are still bounded by 0 and 100%.
 
 ### Model comparison (5-fold cross-validation)
 
-| Model | PR-AUC (mean ± std) | 95% CI |
-|-------|:-------------------:|:------:|
-| **Random Forest** | **0.9978 ± 0.0010** | [0.9965, 0.9990] |
-| XGBoost | 0.9972 ± 0.0014 | [0.9954, 0.9990] |
-| LightGBM | 0.9967 ± 0.0015 | [0.9949, 0.9985] |
-| Logistic Regression | 0.5487 ± 0.0107 | [0.5353, 0.5620] |
+| Model | PR-AUC |
+|-------|:------:|
+| **Random Forest** | **0.9978 ± 0.0013** |
+| XGBoost | 0.9972 ± 0.0018 |
+| LightGBM | 0.9967 ± 0.0018 |
+| Logistic Regression | 0.5487 ± 0.0134 |
 
 On PR-AUC, the three tree models tie within the error.
 
 ### Hold-out test (1,272,524 transactions, 1,643 frauds)
 
-**Random Forest** reaches PR-AUC **0.9987** [0.9950, 0.9997] and ROC-AUC 0.9998 [0.9978, 1.0000].
+**Random Forest** reaches PR-AUC **0.9987 ± 0.0037** and ROC-AUC 0.9998 ± 0.0020.
 At the default 0.5 threshold:
 
 | Model | Precision | Recall | F1 |
 |-------|-----------|--------|----|
-| Random Forest | 96.24% [95.23, 97.05] | **99.82%** [99.46, 99.94] | 0.9800 [0.9746, 0.9842] |
-| XGBoost | 97.91% [97.11, 98.49] | 99.76% [99.38, 99.91] | 0.9882 [0.9839, 0.9914] |
-| LightGBM | **99.09%** [98.51, 99.45] | 99.76% [99.38, 99.91] | **0.9942** [0.9910, 0.9963] |
-| Logistic Regression | 4.08% [3.89, 4.29] | 91.91% [90.49, 93.13] | 0.0782 [0.0746, 0.0820] |
+| Random Forest | 96.24% ± 1.01% | **99.82% ± 0.36%** | 0.9800 ± 0.0054 |
+| XGBoost | 97.91% ± 0.80% | 99.76% ± 0.38% | 0.9882 ± 0.0043 |
+| LightGBM | **99.09% ± 0.58%** | 99.76% ± 0.38% | **0.9942 ± 0.0032** |
+| Logistic Regression | 4.08% ± 0.21% | 91.91% ± 1.42% | 0.0782 ± 0.0038 |
 
 **Confusion matrix.** Fraud = positive. Percentages are relative to all 1,272,524 test transactions, so
 each row of the table adds up to 100%.
 
 | Model | TP | FN | FP | TN |
 |-------|----|----|----|----|
-| Random Forest | 1,640 [1,634 to 1,642] (0.1289% [0.1284, 0.1290]) | 3 [1, 9] (0.0002% [0.0001, 0.0007]) | 64 ± 16 (0.005% ± 0.001%) | 1,270,817 ± 16 (99.866% ± 0.001%) |
-| XGBoost | 1,639 [1,633 to 1,641] (0.1288% [0.1283, 0.1290]) | 4 [2, 10] (0.0003% [0.0001, 0.0008]) | 35 ± 12 (0.0028% ± 0.0009%) | 1,270,846 ± 12 (99.8681% ± 0.0009%) |
-| LightGBM | 1,639 [1,633 to 1,641] (0.1288% [0.1283, 0.1290]) | 4 [2, 10] (0.0003% [0.0001, 0.0008]) | 15 ± 8 (0.0012% ± 0.0006%) | 1,270,866 ± 8 (99.8697% ± 0.0006%) |
+| Random Forest | 1,640 ± 6 (0.1289% ± 0.0005%) | 3 ± 6 (0.0002% ± 0.0005%) | 64 ± 16 (0.005% ± 0.001%) | 1,270,817 ± 16 (99.866% ± 0.001%) |
+| XGBoost | 1,639 ± 6 (0.1288% ± 0.0005%) | 4 ± 6 (0.0003% ± 0.0005%) | 35 ± 12 (0.0028% ± 0.0009%) | 1,270,846 ± 12 (99.8681% ± 0.0009%) |
+| LightGBM | 1,639 ± 6 (0.1288% ± 0.0005%) | 4 ± 6 (0.0003% ± 0.0005%) | 15 ± 8 (0.0012% ± 0.0006%) | 1,270,866 ± 8 (99.8697% ± 0.0006%) |
 | Logistic Regression | 1,510 ± 22 (0.119% ± 0.002%) | 133 ± 22 (0.010% ± 0.002%) | 35,463 ± 364 (2.79% ± 0.03%) | 1,235,418 ± 364 (97.08% ± 0.03%) |
 
-With fewer than 10 cases the error is not symmetric, so the cell shows [low, high] instead of ±.
+With fewer than 10 cases the interval is asymmetric and never goes below zero, even where the margin exceeds the value.
 The tree models miss 3 or 4 frauds; what separates them is the number of false alarms, and
 there LightGBM is the best.
 
 ### Highlights
 
-- **Logistic Regression** makes the central point: in the 10-fold run, ROC-AUC of 0.9839 ± 0.0070 but
-  PR-AUC of only **0.5510 ± 0.0164** — at 0.13% fraud, accuracy and even ROC-AUC mislead; only PR-AUC
+- **Logistic Regression** makes the central point: in the 10-fold run, ROC-AUC of 0.9839 ± 0.0050 but
+  PR-AUC of only **0.5510 ± 0.0117** — at 0.13% fraud, accuracy and even ROC-AUC mislead; only PR-AUC
   reveals real quality.
 - **Engineered features dominate:** `amountRatioOrig`, `balanceDeltaOrig`, `errorBalanceOrig`
   (balance inconsistencies) outweigh the raw values.
@@ -85,7 +86,7 @@ there LightGBM is the best.
 
 Learning curve with a **fixed test set** (1.59M rows): only the **training** size varies
 (stratified subsampling, 3 seeds) to isolate the effect of data volume. Result: training on just
-**31 frauds**, Random Forest already reaches PR-AUC **0.9955 ± 0.0010** [0.9930, 0.9980]; from 154
+**31 frauds**, Random Forest already reaches PR-AUC **0.9955 ± 0.0025**; from 154
 frauds on it stays between 0.9971 and 0.9975, a gain that fits within the error. The signal is
 learnable from very few examples. The 8,213 frauds / 6.3M rows are **massively redundant**, with
 direct impact on retraining cost and latency in production.
@@ -98,19 +99,19 @@ In both charts, the line is the mean of 3 seeds and the band spans the lowest to
 
 ### Robustness — 10-fold cross-validation
 
-| Model | PR-AUC | 95% CI | ROC-AUC |
-|-------|:------:|:------:|:-------:|
-| Random Forest | 0.9962 ± 0.0025 | [0.9944, 0.9980] | 0.9981 ± 0.0013 |
-| XGBoost | 0.9977 ± 0.0021 | [0.9962, 0.9991] | 0.9993 ± 0.0006 |
-| LightGBM | 0.9971 ± 0.0023 | [0.9955, 0.9988] | 0.9991 ± 0.0009 |
-| Logistic Regression | 0.5510 ± 0.0164 | [0.5393, 0.5627] | 0.9839 ± 0.0070 |
+| Model | PR-AUC | ROC-AUC |
+|-------|:------:|:-------:|
+| Random Forest | 0.9962 ± 0.0018 | 0.9981 ± 0.0009 |
+| XGBoost | 0.9977 ± 0.0015 | 0.9993 ± 0.0004 |
+| LightGBM | 0.9971 ± 0.0017 | 0.9991 ± 0.0007 |
+| Logistic Regression | 0.5510 ± 0.0117 | 0.9839 ± 0.0050 |
 
 10-fold confirms 5-fold. The order of the three tree models changes from one to the other, a sign
 that the difference between them fits within the error.
 
 ![10-fold model comparison, with error bars](assets/cv10_comparison.png)
 
-*Error bar = standard deviation across the 10 folds.*
+*Error bar = 95% CI of the mean of the 10 folds.*
 
 > Rigor note: with default hyperparameters, XGBoost and LightGBM failed on some folds because of the
 > extreme imbalance. With the tuned configuration, all 40 trainings (4 models x 10 folds) finished
@@ -124,13 +125,13 @@ Beyond the random split, I reserved the **last time period** as **validation** �
 ![Temporal generalization, with 95% confidence intervals](assets/temporal_validation.png)
 
 - **Fraud is non-stationary:** ~46% of frauds are in the last time decile (train 0.08% vs
-  validation 0.33%). Even so, **the signal generalizes** — ROC-AUC 1.0000 [0.9991, 1.0000] in the
+  validation 0.33%). Even so, **the signal generalizes** — ROC-AUC 1.0000 ± 0.0009 in the
   future for the three tree models.
 - **Methodological caveat:** PR-AUC is **not** comparable across periods with different base rates
   (it grows with the fraud rate); I used **ROC-AUC** and **normalized PR-AUC** for a fair comparison.
 - **What changes is the rate, not how fraud works:** measured one by one in the past and in the future,
   none of the 11 features loses power beyond the error. The strongest one alone, `balanceDeltaOrig`, has
-  ROC-AUC 0.962 [0.961, 0.963] in the past and 0.969 [0.968, 0.970] in the future. *(This corrects an
+  ROC-AUC 0.962 ± 0.001 in the past and 0.969 ± 0.001 in the future. *(This corrects an
   earlier reading on this page, which saw `errorBalanceOrig` losing power.)*
 
 ### Cost analysis — which threshold to use?
@@ -138,8 +139,8 @@ Beyond the random split, I reserved the **last time period** as **validation** �
 The best threshold is not the one with the highest PR-AUC, but the one with the **lowest expected
 cost**: each **false negative** costs the **real value** of the fraud that slipped through (its
 `amount`); each **false positive** costs an analyst's review. With a review cost of R$30, the
-optimal point catches 772 of the 775 test frauds with no false alarm: **recall 99.61%** [98.87, 99.87]
-and **precision 100%** [99.50, 100]. The minimum cost is R$ 0.95 million [0.00, 2.19], and any
+optimal point catches 772 of the 775 test frauds with no false alarm: **recall 99.61% ± 0.74%**
+and **precision 100% ± 0.50%**. The minimum cost is R$ 0.95 ± 1.24 million, and any
 threshold between 0.01 and 0.82 costs almost the same: the choice is only critical at the curve's ends (low
 threshold = drowning in false positives; high = expensive fraud slips through).
 
@@ -191,7 +192,7 @@ Stratified train/test split (80/20 -> 5.09M / 1.27M, preserves 0.13% fraud)
 Best model: Random Forest
   |
   v
-Evaluation on the hold-out TEST (1.27M)   ->   PR-AUC 0.9987 [0.9950, 0.9997]
+Evaluation on the hold-out TEST (1.27M)   ->   PR-AUC 0.9987 ± 0.0037
 ```
 
 ---
@@ -210,20 +211,19 @@ Evaluation on the hold-out TEST (1.27M)   ->   PR-AUC 0.9987 [0.9950, 0.9997]
 ### Quadrant Analysis (model agreement)
 
 Agreement/disagreement across the 4 models via out-of-fold predictions (5-fold).
-**Result:** the 4 models agree on **96.8%** [96.7, 96.9] of the 6,362,620 transactions. The **3.2%**
-[3.1, 3.3] disagreement zone has more fraud than the base rate — that's where human review pays off.
+**Result:** the 4 models agree on **96.8% ± 0.1%** of the 6,362,620 transactions. The **3.2% ± 0.1%** disagreement zone has more fraud than the base rate — that's where human review pays off.
 
 ### Queue Emulation (latency and throughput)
 
 Measures inference latency (p50/p95/p99) and per-batch throughput for each model.
 **Result — speed vs accuracy:** the three tree models tie on PR-AUC, but RandomForest is the
-**slowest**: 19k (± less than 3k) transactions per second in batches of 512, against **179 ± 15k** for XGBoost and
-**156 ± 14k** for LightGBM (8 to 10 times faster). For **high-volume** production, a GBDT is the
+**slowest**: 19k (± less than 8k) transactions per second in batches of 512, against **179 ± 37k** for XGBoost and
+**156 ± 34k** for LightGBM (8 to 10 times faster). For **high-volume** production, a GBDT is the
 natural choice.
 
 ![Transactions per second for each model, with error bars](assets/queue_throughput_bar.png)
 
-*Error bar = standard deviation across 3 repeated measurements.*
+*Error bar = 95% CI of the mean of 3 repetitions.*
 
 ### PR-AUC Splits Analysis
 

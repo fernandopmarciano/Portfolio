@@ -17,7 +17,7 @@
 
 | Projeto | O que faz | Resultado |
 |---------|-----------|-----------|
-| [AVTP — Assistente Totalmente Privado](avtp/) | Assistente de IA 100% local (LLM, RAG, voz, 30+ tools criadas) rodando no proprio hardware | TTFT ~32-140ms, ~37 tok/s em uma RX 6600, speculative decoding +33,1% [29,9; 36,3] em tarefas com ferramentas (IC 95%), ~975 testes (e2e e de segurança), custo R$ 0/mes |
+| [AVTP — Assistente Totalmente Privado](avtp/) | Assistente de IA 100% local (LLM, RAG, voz, 30+ tools criadas) rodando no proprio hardware | TTFT ~32-140ms, ~37 tok/s em uma RX 6600, speculative decoding +33,1% ± 3,2% em tarefas com ferramentas (IC 95%), ~975 testes (e2e e de segurança), custo R$ 0/mes |
 | [FM IA Solutions](fm-ia-solutions/) | Plataforma de IA com chatbot, TTS e painel administrativo | produtos, 924+ prompts estruturados para profissionais de diversas areas de atuacao, LGPD compliant |
 | [Hermes Telegram Bot](hermes-telegram-bot/) | Assistente pessoal no Telegram com controle financeiro, agenda e automações | 12 skills, 8 cron jobs, 124 testes E2E, operando 24/7 | Validado |
 
@@ -28,13 +28,13 @@
 | Projeto | Area | Resultado Principal |
 |---------|------|---------------------|
 | [Dissertacao de mestrado, em colaboracao com o ATLAS/CERN](dissertacao-mestrado/) | Aprendizado Semi-Supervisionado / Fisica de Particulas | 189.360 candidatos a eletron de colisoes reais do LHC; reducao de 84 → 9 → 2 dimensoes com PCA e mapa de Kohonen de 2.178 neuronios, e K-Means, com 10 folds. 2 grupos em todos os folds e um novo ponto de operacao, o medium+, com alta variacao entre os folds |
-| [Market Forecast](market-forecast/) | Series Temporais / Finanças | Acerta a direcao do IBOVESPA em 59,5% [57,6; 61,6] dos dias, +7,6 pp [4,9; 10,5] sobre chutar sempre alta; com filtro de operacoes, Sharpe 2,45 [1,84; 3,11] (backtest 2017-2024, IC 95%) |
-| [Logo Forgery Detection](logo-forgery-detection/) | Visao Computacional | Reconhece a marca de um logo: AUC-ROC 0,957 [0,937; 0,973] em fotos que o treino nao viu, e a busca por similaridade acerta 94,4% [93,0; 95,7] das consultas (IC 95%). Ainda aceita a maioria das copias adulteradas |
-| [NLP Sentiment](nlp-sentiment/) | Processamento de Linguagem Natural | FinBERT ajustado acerta 93,8% ± 0,1% [92,0; 95,4] das sentencas financeiras, +10,7 pp [7,9; 13,6] sobre o SVM com TF-IDF (83,1% [80,1; 85,7]); responder sempre neutro acerta 62,1% [58,4; 65,6] (IC 95%) |
-| [Fraud Detection](fraud-detection/) | Classificação Binaria / Financas | PR-AUC 0,9987 [0,9950; 0,9997] em 1,27M de transacoes de teste; recall de 99,82% [99,46; 99,94] com 64 ± 16 alertas falsos (IC 95%) |
+| [Market Forecast](market-forecast/) | Series Temporais / Finanças | Acerta a direcao do IBOVESPA em 59,5% ± 2,1% dos dias, +7,6 ± 2,9 pp sobre chutar sempre alta; com filtro de operacoes, Sharpe 2,45 ± 0,66 (backtest 2017-2024, IC 95%) |
+| [Logo Forgery Detection](logo-forgery-detection/) | Visao Computacional | Reconhece a marca de um logo: AUC-ROC 0,957 ± 0,020 em fotos que o treino nao viu, e a busca por similaridade acerta 94,4% ± 1,4% das consultas (IC 95%). Ainda aceita a maioria das copias adulteradas |
+| [NLP Sentiment](nlp-sentiment/) | Processamento de Linguagem Natural | FinBERT ajustado acerta 93,8% ± 1,8% das sentencas financeiras, +10,7 ± 2,9 pp sobre o SVM com TF-IDF (83,1% ± 3,0%); responder sempre neutro acerta 62,1% ± 3,7% (IC 95%) |
+| [Fraud Detection](fraud-detection/) | Classificação Binaria / Financas | PR-AUC 0,9987 ± 0,0037 em 1,27M de transacoes de teste; recall de 99,82% ± 0,36% com 64 ± 16 alertas falsos (IC 95%) |
 | [Rocket Landing RL](rocket-landing-rl/) | Aprendizado por Reforco Profundo (PPO multitarefa) | Redes de 20 mil parametros, treinadas do zero em CPU: PPO-MT23-s1, com 99,72% ± 0,03% de sucesso na media de 12 desafios (± IC 95%, 10.000 voos por desafio), e PPO-MT26b-sel, com 91,42% ± 0,32% em tres desafios com perturbacao. [Jogue contra a IA no navegador](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/) |
-| [Pokemon TCG Agent](pokemon-tcg-agent/) | Agentes / Metodologia de Medicao | Pokemon TCG AI Battle Challenge (Strategy), encerrado em 13/09/2026: 37 pp de vitoria atribuidos ao agente pertenciam as cartas; lista sozinha vence 89,2% [88,0; 90,2] |
-| [Iris Classifier](iris-classifier/) | Classificacao Multiclasse | 7 algoritmos comparados: LDA e SVM com 97,5% [94,6; 100] no 10-fold; o LDA acerta 30 de 30 flores no teste, 100% [88,6; 100] (IC 95%) |
+| [Pokemon TCG Agent](pokemon-tcg-agent/) | Agentes / Metodologia de Medicao | Pokemon TCG AI Battle Challenge (Strategy), encerrado em 13/09/2026: 37 pp de vitoria atribuidos ao agente pertenciam as cartas; lista sozinha vence 89,2% ± 1,2% |
+| [Iris Classifier](iris-classifier/) | Classificacao Multiclasse | 7 algoritmos comparados: LDA e SVM com 97,5% ± 2,9% no 10-fold; o LDA acerta 30 de 30 flores no teste, 100% ± 11,4% (IC 95%) |
 
 ---
 

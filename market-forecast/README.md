@@ -19,22 +19,22 @@ Pipeline completo: coleta de dados de multiplas fontes, engenharia de 20 atribut
 
 ## Resultados (IBOVESPA, 2017-2024)
 
-O modelo principal (CatBoost + Optuna) acerta a direcao do dia em **59,5%** [57,6; 61,6] dos pregoes, contra 51,9% [49,7; 54,0] de quem chuta sempre "alta". Com um segundo modelo filtrando as operacoes, o Sharpe do backtest vai a **2,453 ± 0,112** [1,84; 3,11].
+O modelo principal (CatBoost + Optuna) acerta a direcao do dia em **59,5% ± 2,1%** dos pregoes, contra 51,9% ± 2,2% de quem chuta sempre "alta". Com um segundo modelo filtrando as operacoes, o Sharpe do backtest vai a **2,453 ± 0,657** (DP 0,112).
 
-Cada previsao e feita um dia a frente, com o modelo treinado so no passado. Entre colchetes, o intervalo de confianca de 95% por *block bootstrap*, que respeita a dependencia entre dias vizinhos.
+Cada previsao e feita um dia a frente, com o modelo treinado so no passado. O ± e a margem do intervalo de confianca de 95% por *block bootstrap*, que respeita a dependencia entre dias vizinhos. Quando o intervalo e assimetrico, vale o lado maior. Isso pesa nos retornos, que se acumulam: a margem passa do valor, mas nos modelos de arvore e com qualquer limiar o intervalo inteiro do retorno fica acima de zero.
 
 ### Comparacao de Modelos
 
 | Modelo | Dias | Acuracia | Ganho sobre o chute | Sharpe | Retorno |
 |--------|------|----------|---------------------|--------|---------|
-| **CatBoost + Optuna** | 1.927 | 59,5% [57,6; 61,6] | +7,6 pp [4,9; 10,5] | **1,817** [1,185; 2,499] | +897% [326; 2.314] |
-| LightGBM + Optuna | 1.927 | 59,8% [57,7; 62,0] | +7,8 pp [5,1; 10,8] | 1,701 [1,039; 2,409] | +788% [262; 2.154] |
-| Stacking dos tres | 1.677 | 59,8% [57,6; 62,3] | +8,5 pp [5,4; 11,8] | 1,666 [0,960; 2,460] | +583% [188; 1.649] |
-| XGBoost + Optuna | 1.927 | 59,4% [57,4; 61,5] | +7,5 pp [4,8; 10,4] | 1,490 [0,856; 2,276] | +633% [217; 1.651] |
-| XGBoost Base | 1.927 | 57,0% [54,8; 59,3] | +5,0 pp [2,2; 8,1] | 1,263 [0,588; 1,914] | +376% [91; 1.160] |
-| XGBoost + Macro (VIX e DXY) | 1.925 | 57,5% [55,4; 59,6] | +5,6 pp [2,9; 8,5] | 1,221 [0,554; 1,934] | +364% [88; 1.141] |
-| LSTM Classificador | 432 | 51,9% [46,8; 56,7] | +1,4 pp [-2,1; 5,6] | -0,681 [-2,425; 0,847] | -16% [-42; 19] |
-| *Comprar todo dia* | 1.927 | 51,9% [49,7; 54,0] | 0 | -0,614 [-1,219; 0,047] | -74% [-93; -10] |
+| **CatBoost + Optuna** | 1.927 | 59,5% ± 2,1% | +7,6 ± 2,9 pp | **1,817 ± 0,682** | +897% ± 1.417% |
+| LightGBM + Optuna | 1.927 | 59,8% ± 2,2% | +7,8 ± 3,0 pp | 1,701 ± 0,708 | +788% ± 1.366% |
+| Stacking dos tres | 1.677 | 59,8% ± 2,5% | +8,5 ± 3,3 pp | 1,666 ± 0,794 | +583% ± 1.066% |
+| XGBoost + Optuna | 1.927 | 59,4% ± 2,1% | +7,5 ± 2,9 pp | 1,490 ± 0,786 | +633% ± 1.018% |
+| XGBoost Base | 1.927 | 57,0% ± 2,3% | +5,0 ± 3,1 pp | 1,263 ± 0,675 | +376% ± 784% |
+| XGBoost + Macro (VIX e DXY) | 1.925 | 57,5% ± 2,1% | +5,6 ± 2,9 pp | 1,221 ± 0,713 | +364% ± 777% |
+| LSTM Classificador | 432 | 51,9% ± 5,1% | +1,4 ± 4,2 pp | -0,681 ± 1,744 | -16% ± 35% |
+| *Comprar todo dia* | 1.927 | 51,9% ± 2,2% | 0 | -0,614 ± 0,661 | -74% ± 64% |
 
 pp = pontos percentuais. O chute e "sempre alta", a classe mais comum.
 
@@ -55,15 +55,15 @@ O modelo reconhece 71,0% ± 3,3% das altas, mas so 47,1% ± 4,0% das quedas. E a
 
 ### Versao Atual: Filtro de Operacoes (meta-labeling)
 
-O CatBoost passou a dar mais peso, no treino, aos dias de retorno grande, e um segundo modelo decide quais sinais dele viram operacao. Media ± desvio de 5 sementes; entre colchetes, o IC 95% dos dias.
+O CatBoost passou a dar mais peso, no treino, aos dias de retorno grande, e um segundo modelo decide quais sinais dele viram operacao. Media de 5 sementes. O ± e a margem do IC 95% dos dias; DP e o desvio-padrao entre as sementes. Nas duas linhas sem DP, o ± e a margem do IC 95% entre as sementes.
 
 | | Sem o filtro | Com o filtro |
 |---|---|---|
-| Sharpe | 2,110 ± 0,076 [1,48; 2,77] | **2,453 ± 0,112** [1,84; 3,11] |
-| Precisao do sinal | 60,0% ± 0,3% [57,2; 62,8] | **62,7% ± 0,3%** [59,5; 66,1] |
-| Dias com operacao | 57,8% ± 0,4% | 44,3% ± 1,1% |
-| Retorno | +1.179% ± 87% [437; 3.290] | +1.345% ± 221% [557; 3.445] |
-| Deflated Sharpe (passa acima de 0,95) | 0,970 ± 0,020 | **0,998 ± 0,002** |
+| Sharpe | 2,110 ± 0,660 (DP 0,076) | **2,453 ± 0,657** (DP 0,112) |
+| Precisao do sinal | 60,0% ± 2,8% (DP 0,3%) | **62,7% ± 3,4%** (DP 0,3%) |
+| Dias com operacao | 57,8% ± 0,5% | 44,3% ± 1,4% |
+| Retorno | +1.179% ± 2.111% (DP 87%) | +1.345% ± 2.100% (DP 221%) |
+| Deflated Sharpe (passa acima de 0,95) | 0,970 ± 0,025 | **0,998 ± 0,002** |
 
 O filtro soma 0,343 ao Sharpe (p=0,009, comparacao pareada entre sementes). O *Deflated Sharpe* desconta o efeito de ter testado 143 configuracoes: com o filtro o modelo passa nas 5 sementes; sem ele, em 4 das 5.
 
@@ -73,11 +73,11 @@ So opera quando a probabilidade de alta passa do limiar. Dia sem operacao rende 
 
 | Limiar | Operacoes | Precisao do sinal | Retorno | Sharpe | Max Drawdown |
 |--------|-----------|-------------------|---------|--------|--------------|
-| >= 50% | 1.185 (61,5% [58,6; 64,5]) | 59,2% [56,6; 61,9] | +633% [217; 1.651] | 1,49 [0,86; 2,28] | -23,4% [-35,5; -11,8] |
-| >= 55% | 879 (45,6% [42,7; 48,5]) | 62,7% [59,6; 65,9] | +1.228% [513; 2.984] | 2,22 [1,58; 2,98] | -18,6% [-25,4; -8,0] |
-| >= 60% | 612 (31,8% [29,3; 34,3]) | 63,6% [59,9; 67,6] | +924% [393; 2.309] | 2,38 [1,78; 3,00] | -17,2% [-21,1; -5,6] |
-| >= 65% | 305 (15,8% [13,8; 18,0]) | 62,6% [57,3; 67,7] | +310% [126; 754] | 1,78 [1,28; 2,27] | -8,3% [-12,7; -4,1] |
-| >= 70% | 79 (4,1% [3,0; 5,3]) | 68,4% [58,3; 78,0] | +46% [17; 86] | 1,12 [0,51; 1,64] | -3,4% [-8,5; -2,5] |
+| >= 50% | 1.185 (61,5% ± 3,0%) | 59,2% ± 2,7% | +633% ± 1.018% | 1,49 ± 0,79 | -23,4% ± 12,1% |
+| >= 55% | 879 (45,6% ± 2,9%) | 62,7% ± 3,2% | +1.228% ± 1.756% | 2,22 ± 0,76 | -18,6% ± 10,6% |
+| >= 60% | 612 (31,8% ± 2,5%) | 63,6% ± 4,0% | +924% ± 1.385% | 2,38 ± 0,62 | -17,2% ± 11,6% |
+| >= 65% | 305 (15,8% ± 2,2%) | 62,6% ± 5,3% | +310% ± 444% | 1,78 ± 0,50 | -8,3% ± 4,4% |
+| >= 70% | 79 (4,1% ± 1,2%) | 68,4% ± 10,1% | +46% ± 40% | 1,12 ± 0,61 | -3,4% ± 5,1% |
 
 O melhor Sharpe aparece em 60%, mas os intervalos se sobrepoem e os limiares foram comparados no mesmo periodo: e um indicio, nao uma regra.
 
@@ -102,10 +102,10 @@ O melhor Sharpe aparece em 60%, mas os intervalos se sobrepoem e os limiares for
 
 | Indice | Dias | Acuracia | Classe mais comum | Ganho sobre ela | Retorno | Max Drawdown |
 |--------|------|----------|-------------------|-----------------|---------|--------------|
-| **IBOVESPA** | 1.925 | **57,5%** [55,4; 59,6] | alta: 51,9% [49,7; 54,0] | **+5,6 pp** [2,9; 8,5] | +364% [88; 1.141] | -22,0% [-38,3; -13,4] |
-| DOW JONES | 1.956 | 53,6% [51,4; 55,8] | alta: 54,0% [51,8; 56,2] | -0,4 pp [-3,2; 2,4] | -23,9%* | -29,9%* |
-| BSE SENSEX | 1.904 | 52,5% [50,3; 54,8] | baixa: 53,0% [50,7; 55,2] | -0,5 pp [-3,2; 2,3] | -67,7%* | -67,9%* |
-| NASDAQ | 1.956 | 53,4% [51,2; 55,6] | alta: 54,7% [52,5; 56,9] | -1,2 pp [-3,9; 1,5] | -64,0%* | -66,4%* |
+| **IBOVESPA** | 1.925 | **57,5% ± 2,1%** | alta: 51,9% ± 2,2% | **+5,6 ± 2,9 pp** | +364% ± 777% | -22,0% ± 16,3% |
+| DOW JONES | 1.956 | 53,6% ± 2,2% | alta: 54,0% ± 2,2% | -0,4 ± 2,8 pp | -23,9%* | -29,9%* |
+| BSE SENSEX | 1.904 | 52,5% ± 2,3% | baixa: 53,0% ± 2,3% | -0,5 ± 2,8 pp | -67,7%* | -67,9%* |
+| NASDAQ | 1.956 | 53,4% ± 2,2% | alta: 54,7% ± 2,2% | -1,2 ± 2,7 pp | -64,0%* | -66,4%* |
 
 \* Erro ainda nao estimado: as previsoes diarias destes tres indices nao foram salvas.
 
@@ -180,7 +180,7 @@ Diferente de uma divisao fixa treino/teste, a Walk-Forward Validation simula o u
 
 - Meta-learner (LogisticRegression) sobre probabilidades calibradas
 - Combina XGBoost Optuna + LightGBM + CatBoost
-- Treinado tambem em walk-forward: 59,8% [57,6; 62,3] de acuracia e Sharpe 1,666 [0,960; 2,460]. Nao supera os modelos que combina
+- Treinado tambem em walk-forward: 59,8% ± 2,5% de acuracia e Sharpe 1,666 ± 0,794. Nao supera os modelos que combina
 
 ### Validacao Estatistica
 
