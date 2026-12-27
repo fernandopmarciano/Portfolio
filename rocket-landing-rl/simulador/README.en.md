@@ -43,7 +43,7 @@ Both modes let you pick the difficulty and the challenge. The view stays still a
 
 **Who wins the duel:** whoever completes the challenge. If both do, whoever arrives first; under 0.1 s apart is a tie.
 
-**The duel helps you in two ways.** On landing, the AI follows the original project's stricter limits: 5 m/s vertically, 8 m/s in total, 10° and 15°/s. And the engine: yours is stronger than the AI's. On a full tank, the AI's pushes 1.5 times the weight, and yours, 3 times. The AI was trained with the original engine and flies with it. For a person, that engine took too long to get out of a fall: 6.7 s to stop a full rocket falling at 35 m/s, against 1.8 s now.
+**The duel helps you in two ways.** On landing, the AI follows the original project's stricter limits: 5 m/s vertically, 8 m/s in total, 10° and 15°/s. And the engine: yours is stronger than the AI's. On a full tank, the AI's pushes 1.5 times the weight, and yours, 3 times. The AI was trained with the original engine and flies with it. For a person, that engine took too long to get out of a fall: 6.7 s to stop a full rocket falling at 35 m/s, against 1.8 s now. These are computed from the game's physics, with no random draw, so they have no error margin.
 
 **How to brake:** there is no brake. Point the rocket against its motion and accelerate.
 
@@ -93,7 +93,7 @@ pip install pytest
 python -m pytest testes
 ```
 
-To measure the AI yourself, `python testes/medir_ia.py motor 1000` flies a thousand times and shows the result with its error estimate. The first name is the challenge's in `desafios.py`.
+To measure the AI yourself, `python testes/medir_ia.py motor 1000` flies a thousand times and shows the result with its error estimate. The first name is the challenge's in `desafios.py`. With `--original`, the starts and the end of the flight are the original project's, as in the article.
 
 ## In the browser
 

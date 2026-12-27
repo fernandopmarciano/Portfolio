@@ -1,0 +1,374 @@
+{
+ "motor": "rapido",
+ "regras": "atuais",
+ "voos": 10000,
+ "semente": 2000000,
+ "resultados": {
+  "piloto_s0 x controle_rapido": {
+   "classico": {
+    "n": 10000,
+    "sucesso": 0.07,
+    "ic95": [
+     0.03,
+     0.14
+    ],
+    "derrotas": 9932,
+    "empates": 61
+   },
+   "chegada": {
+    "n": 10000,
+    "sucesso": 47.38,
+    "ic95": [
+     46.4,
+     48.36
+    ],
+    "derrotas": 4593,
+    "empates": 669
+   },
+   "rasante": {
+    "n": 10000,
+    "sucesso": 17.98,
+    "ic95": [
+     17.24,
+     18.74
+    ],
+    "derrotas": 7964,
+    "empates": 238
+   },
+   "tempestade": {
+    "n": 10000,
+    "sucesso": 46.06,
+    "ic95": [
+     45.08,
+     47.04
+    ],
+    "derrotas": 4713,
+    "empates": 681
+   },
+   "cambalhota": {
+    "n": 10000,
+    "sucesso": 7.3,
+    "ic95": [
+     6.81,
+     7.83
+    ],
+    "derrotas": 9196,
+    "empates": 74
+   },
+   "deriva": {
+    "n": 10000,
+    "sucesso": 46.66,
+    "ic95": [
+     45.68,
+     47.64
+    ],
+    "derrotas": 4717,
+    "empates": 617
+   },
+   "tanque": {
+    "n": 10000,
+    "sucesso": 15.24,
+    "ic95": [
+     14.55,
+     15.96
+    ],
+    "derrotas": 8120,
+    "empates": 356
+   },
+   "alvo": {
+    "n": 10000,
+    "sucesso": 55.84,
+    "ic95": [
+     54.86,
+     56.81
+    ],
+    "derrotas": 3462,
+    "empates": 954
+   },
+   "missao3": {
+    "n": 10000,
+    "sucesso": 69.44,
+    "ic95": [
+     68.53,
+     70.34
+    ],
+    "derrotas": 2863,
+    "empates": 193
+   },
+   "maratona": {
+    "n": 10000,
+    "sucesso": 64.79,
+    "ic95": [
+     63.85,
+     65.72
+    ],
+    "derrotas": 3377,
+    "empates": 144
+   },
+   "impossivel": {
+    "n": 10000,
+    "sucesso": 67.03,
+    "ic95": [
+     66.1,
+     67.94
+    ],
+    "derrotas": 3138,
+    "empates": 159
+   },
+   "caos": {
+    "n": 10000,
+    "sucesso": 32.72,
+    "ic95": [
+     31.81,
+     33.65
+    ],
+    "derrotas": 6389,
+    "empates": 339
+   }
+  },
+  "piloto_s1 x controle_rapido": {
+   "classico": {
+    "n": 10000,
+    "sucesso": 0.02,
+    "ic95": [
+     0.01,
+     0.07
+    ],
+    "derrotas": 9994,
+    "empates": 4
+   },
+   "chegada": {
+    "n": 10000,
+    "sucesso": 20.71,
+    "ic95": [
+     19.93,
+     21.52
+    ],
+    "derrotas": 7384,
+    "empates": 545
+   },
+   "rasante": {
+    "n": 10000,
+    "sucesso": 45.29,
+    "ic95": [
+     44.32,
+     46.27
+    ],
+    "derrotas": 5085,
+    "empates": 386
+   },
+   "tempestade": {
+    "n": 10000,
+    "sucesso": 19.58,
+    "ic95": [
+     18.81,
+     20.37
+    ],
+    "derrotas": 7494,
+    "empates": 548
+   },
+   "cambalhota": {
+    "n": 10000,
+    "sucesso": 7.63,
+    "ic95": [
+     7.13,
+     8.17
+    ],
+    "derrotas": 9191,
+    "empates": 46
+   },
+   "deriva": {
+    "n": 10000,
+    "sucesso": 23.05,
+    "ic95": [
+     22.23,
+     23.89
+    ],
+    "derrotas": 7237,
+    "empates": 458
+   },
+   "tanque": {
+    "n": 10000,
+    "sucesso": 13.17,
+    "ic95": [
+     12.52,
+     13.85
+    ],
+    "derrotas": 8326,
+    "empates": 357
+   },
+   "alvo": {
+    "n": 10000,
+    "sucesso": 56.2,
+    "ic95": [
+     55.23,
+     57.17
+    ],
+    "derrotas": 3169,
+    "empates": 1211
+   },
+   "missao3": {
+    "n": 10000,
+    "sucesso": 41.28,
+    "ic95": [
+     40.32,
+     42.25
+    ],
+    "derrotas": 5608,
+    "empates": 264
+   },
+   "maratona": {
+    "n": 10000,
+    "sucesso": 28.67,
+    "ic95": [
+     27.79,
+     29.56
+    ],
+    "derrotas": 7017,
+    "empates": 116
+   },
+   "impossivel": {
+    "n": 10000,
+    "sucesso": 37.99,
+    "ic95": [
+     37.04,
+     38.95
+    ],
+    "derrotas": 6025,
+    "empates": 176
+   },
+   "caos": {
+    "n": 10000,
+    "sucesso": 38.23,
+    "ic95": [
+     37.28,
+     39.19
+    ],
+    "derrotas": 5919,
+    "empates": 258
+   }
+  },
+  "piloto_s2 x controle_rapido": {
+   "classico": {
+    "n": 10000,
+    "sucesso": 0.01,
+    "ic95": [
+     0.0,
+     0.06
+    ],
+    "derrotas": 9997,
+    "empates": 2
+   },
+   "chegada": {
+    "n": 10000,
+    "sucesso": 24.22,
+    "ic95": [
+     23.39,
+     25.07
+    ],
+    "derrotas": 7046,
+    "empates": 532
+   },
+   "rasante": {
+    "n": 10000,
+    "sucesso": 14.45,
+    "ic95": [
+     13.77,
+     15.15
+    ],
+    "derrotas": 8377,
+    "empates": 178
+   },
+   "tempestade": {
+    "n": 10000,
+    "sucesso": 23.49,
+    "ic95": [
+     22.67,
+     24.33
+    ],
+    "derrotas": 7165,
+    "empates": 486
+   },
+   "cambalhota": {
+    "n": 10000,
+    "sucesso": 6.56,
+    "ic95": [
+     6.09,
+     7.06
+    ],
+    "derrotas": 9300,
+    "empates": 44
+   },
+   "deriva": {
+    "n": 10000,
+    "sucesso": 25.55,
+    "ic95": [
+     24.7,
+     26.41
+    ],
+    "derrotas": 7001,
+    "empates": 444
+   },
+   "tanque": {
+    "n": 10000,
+    "sucesso": 22.19,
+    "ic95": [
+     21.39,
+     23.02
+    ],
+    "derrotas": 7448,
+    "empates": 333
+   },
+   "alvo": {
+    "n": 10000,
+    "sucesso": 8.19,
+    "ic95": [
+     7.67,
+     8.74
+    ],
+    "derrotas": 8538,
+    "empates": 643
+   },
+   "missao3": {
+    "n": 10000,
+    "sucesso": 56.64,
+    "ic95": [
+     55.67,
+     57.61
+    ],
+    "derrotas": 4104,
+    "empates": 232
+   },
+   "maratona": {
+    "n": 10000,
+    "sucesso": 45.3,
+    "ic95": [
+     44.33,
+     46.28
+    ],
+    "derrotas": 5328,
+    "empates": 142
+   },
+   "impossivel": {
+    "n": 10000,
+    "sucesso": 52.43,
+    "ic95": [
+     51.45,
+     53.41
+    ],
+    "derrotas": 4556,
+    "empates": 201
+   },
+   "caos": {
+    "n": 10000,
+    "sucesso": 32.4,
+    "ic95": [
+     31.49,
+     33.32
+    ],
+    "derrotas": 6457,
+    "empates": 303
+   }
+  }
+ }
+}

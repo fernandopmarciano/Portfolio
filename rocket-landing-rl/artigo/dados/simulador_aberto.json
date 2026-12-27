@@ -1,5 +1,5 @@
 {
-  "motor": "simulador aberto: python testes/medir_ia.py motor 10000",
+  "motor": "simulador aberto: python testes/medir_ia.py motor 10000 --original",
   "voos": 10000,
   "semente": 3000000,
   "resultados": {

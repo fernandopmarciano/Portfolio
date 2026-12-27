@@ -43,7 +43,7 @@ Nos dois modos você escolhe a dificuldade e o desafio. A tela fica parada e mos
 
 **Quem vence o duelo:** quem completa o desafio. Se os dois completam, quem chega antes; menos de 0,1 s de diferença é empate.
 
-**O duelo ajuda você em duas coisas.** No pouso, a IA segue os limites do projeto original, mais duros: 5 m/s na vertical, 8 m/s no total, 10° e 15°/s. E o motor: o seu é mais forte que o da IA. Com o tanque cheio, o dela empurra 1,5 vez o peso, e o seu, 3 vezes. A IA foi treinada com o motor original e voa com ele. Para uma pessoa, ele demorava demais a sair de uma queda: 6,7 s para parar um foguete cheio que cai a 35 m/s, contra 1,8 s agora.
+**O duelo ajuda você em duas coisas.** No pouso, a IA segue os limites do projeto original, mais duros: 5 m/s na vertical, 8 m/s no total, 10° e 15°/s. E o motor: o seu é mais forte que o da IA. Com o tanque cheio, o dela empurra 1,5 vez o peso, e o seu, 3 vezes. A IA foi treinada com o motor original e voa com ele. Para uma pessoa, ele demorava demais a sair de uma queda: 6,7 s para parar um foguete cheio que cai a 35 m/s, contra 1,8 s agora. São contas da física do jogo, sem sorteio, e por isso não têm margem de erro.
 
 **Como frear:** não há freio. Vire o foguete para o lado contrário ao do movimento e acelere.
 
@@ -93,7 +93,7 @@ pip install pytest
 python -m pytest testes
 ```
 
-Para medir a IA você mesmo, `python testes/medir_ia.py motor 1000` voa mil vezes e mostra o resultado com a estimativa de erro. O primeiro nome é o do desafio em `desafios.py`.
+Para medir a IA você mesmo, `python testes/medir_ia.py motor 1000` voa mil vezes e mostra o resultado com a estimativa de erro. O primeiro nome é o do desafio em `desafios.py`. Com `--original`, as largadas e o fim do voo são os do projeto original, como no artigo.
 
 ## No navegador
 

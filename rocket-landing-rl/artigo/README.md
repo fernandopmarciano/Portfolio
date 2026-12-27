@@ -8,15 +8,15 @@
 
 ## Resumo
 
-**Contexto.** O pouso propulsivo de foguetes costuma ser resolvido por otimização, com um modelo do veículo. **Objetivo.** Medir até onde vai uma rede neural pequena, treinada do zero e sem placa de vídeo, num simulador de jogo com física simplificada, e compará-la com um controle clássico ajustado para as mesmas tarefas. **Método.** Uma rede de 20.490 parâmetros foi treinada com PPO em 23 cenários ao mesmo tempo, três vezes, com sementes diferentes. O teste tem 12 desafios de 10.000 voos cada, em sementes que não participaram do treino nem da escolha. **Resultados.** A rede escolhida conclui 99,72% [99,69; 99,75] dos voos (IC 95%), e os três treinos, 99,49% ± 0,27 [98,82; 100,00] (média ± desvio-padrão [IC 95%]). O controle clássico conclui um pouco mais: 99,93% [99,92; 99,95], uma diferença de −0,21 [−0,25; −0,18] ponto. Em três provas criadas para derrotar a rede, ela cai para 34,55% [34,01; 35,09]; uma segunda rede, dedicada a elas, chega a 91,42% [91,09; 91,73], ainda abaixo do controle ajustado, com 98,19% [98,03; 98,33]. **Conclusão.** A rede aprende sozinha um comportamento quase tão confiável quanto o do controle feito à mão, e mais rápido que duas das três versões dele. Mas não o supera em voos concluídos, e perde a confiabilidade quando a tarefa pede uma folga que o treino não cobrou.
+**Contexto.** O pouso propulsivo de foguetes costuma ser resolvido por otimização, com um modelo do veículo. **Objetivo.** Medir até onde vai uma rede neural pequena, treinada do zero e sem placa de vídeo, num simulador de jogo com física simplificada, e compará-la com um controle clássico ajustado para as mesmas tarefas. **Método.** Uma rede de 20.490 parâmetros foi treinada com PPO em 23 cenários ao mesmo tempo, três vezes, com sementes diferentes. O teste tem 12 desafios de 10.000 voos cada, em sementes que não participaram do treino nem da escolha. **Resultados.** A rede escolhida conclui 99,72% [99,69; 99,75] dos voos (IC 95%), e os três treinos, 99,49% ± 0,27 [98,82; 100,00] (média ± desvio-padrão [IC 95%]). O controle clássico conclui um pouco mais: 99,93% [99,92; 99,95], uma diferença de −0,21 [−0,25; −0,18] ponto. Entre três treinos e três ajustes do controle, porém, a diferença é −0,40 [−1,09; +0,28] e não se distingue de zero. Em três provas criadas para derrotar a rede, ela cai para 34,55% [34,01; 35,09]; uma segunda rede, dedicada a elas, chega a 91,42% [91,09; 91,73], ainda abaixo do controle ajustado, com 98,19% [98,03; 98,33]. **Conclusão.** A rede aprende sozinha um comportamento quase tão confiável quanto o do controle feito à mão, e mais rápido que duas das três versões dele. Mas não o supera em voos concluídos, e perde a confiabilidade quando a tarefa pede uma folga que o treino não cobrou.
 
 **Palavras-chave:** aprendizado por reforço; PPO; multitarefa; pouso de foguete; controle clássico; avaliação estatística.
 
 ## 1. Introdução
 
-Pousar um foguete com o próprio motor é um problema de controle com pouco combustível, motor limitado e uma única chance [[1]](#ref-1). A solução de referência é a orientação por otimização convexa, que calcula a trajetória a partir de um modelo do veículo [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4). O aprendizado por reforço profundo segue outro caminho: a política é aprendida por tentativa em simulação, e já foi aplicada ao pouso planetário com seis graus de liberdade [[5]](#ref-5).
+Pousar um foguete com o próprio motor é um problema de controle com pouco combustível, motor limitado e uma única chance [[1]](#ref-1). A solução de referência é a orientação por otimização convexa, que calcula a trajetória a partir de um modelo do veículo [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4). O aprendizado por reforço [[30]](#ref-30) profundo segue outro caminho: a política é aprendida por tentativa em simulação, e já foi aplicada ao pouso planetário com seis graus de liberdade [[5]](#ref-5).
 
-Este trabalho trata de uma versão de jogo desse problema. A física é inspirada no primeiro estágio do Falcon 9, mas simplificada, e os números do veículo são valores do jogo, não estimativas do foguete real. O interesse está em três perguntas:
+Este trabalho trata de uma versão de jogo desse problema. A física é inspirada no primeiro estágio do Falcon 9 [[31]](#ref-31), mas simplificada, e os números do veículo são valores do jogo, não estimativas do foguete real. O interesse está em três perguntas:
 
 1. Uma única rede pequena, treinada em cerca de uma hora num computador comum, resolve tarefas diferentes, como pousar, caçar alvos e cumprir missões?
 2. Ela faz melhor que um controle clássico ajustado com cuidado para as mesmas tarefas?
@@ -40,9 +40,9 @@ Este trabalho trata de uma versão de jogo desse problema. A física é inspirad
 
 ### 3.1 Simulador
 
-O estado é integrado com Runge-Kutta de quarta ordem a cada 0,02 s. As equações originais têm seis graus de liberdade, e o jogo usa três: posição horizontal, altura e uma rotação. O foguete tem 42,6 m, 2 t de massa seca e até 18 t de combustível. O motor regula de 40% a 100% da força, ou fica apagado, e gasta massa. Há arrasto e sustentação, com densidade do ar que cai exponencialmente com a altura, vento médio com perfil logarítmico e rajadas por um processo de Ornstein-Uhlenbeck [[13]](#ref-13). Todas as constantes estão no código [S: [fisica.py](../simulador/foguete/fisica.py)].
+O estado é integrado com Runge-Kutta de quarta ordem [[32]](#ref-32) a cada 0,02 s. As equações originais têm seis graus de liberdade, e o jogo usa três: posição horizontal, altura e uma rotação. O foguete tem 42,6 m, 2 t de massa seca e até 18 t de combustível. O motor regula de 40% a 100% da força, ou fica apagado, e gasta massa. Há arrasto e sustentação, com densidade do ar que cai exponencialmente com a altura a partir do valor padrão ao nível do mar [[33]](#ref-33), vento médio com perfil logarítmico [[34]](#ref-34) e rajadas por um processo de Ornstein-Uhlenbeck [[13]](#ref-13). Todas as constantes estão no código [S: [fisica.py](../simulador/foguete/fisica.py)].
 
-Para o treino, o mesmo jogo foi compilado com Numba [[14]](#ref-14) e roda 1.024 foguetes em paralelo. No ambiente original, com interface Gymnasium [[15]](#ref-15), a rede escolhida concluiu 99,6% [98,8; 99,9] de 720 voos [[D9]](#dados), resultado compatível com o da Tabela 2.
+Para o treino, o mesmo jogo foi compilado com Numba [[14]](#ref-14) e roda 1.024 foguetes em paralelo. Num núcleo só, faz 1,31 ± 0,10 mil [1,24; 1,38] vezes mais passos por segundo que o ambiente original (média ± desvio de 10 repetições [IC 95%]) [[D23]](#dados). No ambiente original, com interface Gymnasium [[15]](#ref-15), a rede escolhida concluiu 99,6% [98,8; 99,9] de 720 voos [[D9]](#dados), resultado compatível com o da Tabela 2.
 
 ### 3.2 Tarefas e critério de sucesso
 
@@ -72,11 +72,11 @@ Um **pouso** vale quando pernas ou motor tocam a barca a menos de 5 m/s na verti
 
 ### 3.3 Rede, observação e ação
 
-A política é uma rede de duas camadas ocultas de 128 neurônios com ativação tanh: 20 → 128 → 128 → 10, com 20.490 parâmetros. O crítico tem o mesmo tamanho (19.329 parâmetros) e só existe no treino. As 20 entradas são distâncias ao objetivo em duas escalas, velocidades em duas escalas, seno e cosseno da inclinação, rotação, relação entre peso e empuxo, motor atual, tipo de objetivo e posição do objetivo seguinte. As distâncias passam por arco-seno hiperbólico, que distingue bem os valores pequenos sem cortar os grandes. As 10 saídas escolhem um de cinco níveis de motor e um de cinco de rotação. A rede decide 10 vezes por segundo e, no teste, usa sempre a ação mais provável [S: [pilotos.py](../simulador/foguete/pilotos.py)].
+A política é uma rede de duas camadas ocultas de 128 neurônios com ativação tanh: 20 → 128 → 128 → 10, com 20.490 parâmetros. O crítico tem o mesmo tamanho (19.329 parâmetros) e só existe no treino. As 20 entradas são distâncias ao objetivo em duas escalas, velocidades em duas escalas, seno e cosseno da inclinação, rotação, relação entre peso e empuxo, motor atual, tipo de objetivo, posição do objetivo seguinte e um relógio de tempo sem descer. O relógio só funciona no começo do treino (seção 3.5). Na seleção, no teste e no jogo ele vale sempre zero, e a rede voa com 19 entradas úteis. As distâncias passam por arco-seno hiperbólico, que distingue bem os valores pequenos sem cortar os grandes. As 10 saídas escolhem um de cinco níveis de motor e um de cinco de rotação. A rede decide 10 vezes por segundo e, no teste, usa sempre a ação mais provável [S: [pilotos.py](../simulador/foguete/pilotos.py)].
 
 ### 3.4 Recompensa
 
-A recompensa combina um termo de potencial, custos pequenos por decisão e um valor no fim do voo. O termo de potencial segue Ng, Harada e Russell, que provaram que essa forma não muda a política ótima [[16]](#ref-16):
+A recompensa combina um termo de potencial, custos pequenos por decisão e um valor no fim do voo. O termo de potencial segue Ng, Harada e Russell, que provaram que essa forma não muda a política ótima [[16]](#ref-16). Nas missões a prova não se aplica por inteiro, como explico no fim desta seção:
 
 ```math
 r_t = \gamma\,\Phi(s_{t+1}) - \Phi(s_t) - 0{,}006 - 0{,}012\,|\omega| - 0{,}006\,n_t - 0{,}02\,c_t + R_{\mathrm{fim}}
@@ -91,12 +91,14 @@ em que $`\omega`$ é a rotação (rad/s), $`n_t`$ conta quantos dos dois comando
 com $`d`$ a distância ao objetivo (m), $`v`$ a velocidade em relação ao convés (m/s), $`h`$ a altura sobre ele (m) e $`\psi`$ a inclinação (rad). O termo entre colchetes só existe no pouso. No fim do voo, $`R_{\mathrm{fim}}`$ é:
 
 - pouso ou missão: $`10 + 5q`$, em que $`q`$ vai de 0 a 1 e mede a suavidade, a centralização e o prumo;
-- alvo: $`5`$;
+- alvo: $`5`$, também para cada alvo intermediário de uma missão, sem encerrar o voo;
 - batida: $`-(10 + 4\min(|\Delta x|/100,\,1) + 3\min(v/30,\,1))`$, para que errar por pouco custe menos;
 - saída do campo de voo ou tanque vazio: $`-17`$;
 - 3 s sem descer, regra que só vale no começo do treino: $`-14`$.
 
-O fim do tempo não é punido: é tratado como interrupção, com o valor estimado pelo crítico.
+O fim do tempo não é punido: é tratado como interrupção, com o valor estimado pelo crítico [[35]](#ref-35).
+
+**Onde a prova não vale.** Quando a rede acerta um alvo intermediário, o potencial dele é encerrado em zero, e o do objetivo seguinte começa a contar já do seu próprio valor. A fórmula acima perde, nesse passo, o termo $`\gamma\,\Phi(s_{t+1})`$. Como $`\Phi`$ é negativo, isso equivale a um prêmio extra por alvo, maior quanto mais longe estiver o próximo objetivo. Portanto, nas missões não há garantia de que a política ótima seja a mesma da recompensa sem o potencial. Não medi o efeito disso.
 
 ### 3.5 Treino
 
@@ -111,19 +113,21 @@ O algoritmo é o PPO [[17]](#ref-17) com estimativa generalizada de vantagem [[1
 | Minilote | 4.096 | Entropia | 0,01 → 0,0005 |
 | Taxa de aprendizado | 5·10⁻⁴, queda linear | Norma máxima do gradiente | 0,5 |
 
-O desconto de 0,998 dá um horizonte de 500 decisões, ou 50 s. O treino mistura 23 cenários. A cada cinco coletas, o peso de cada um passa a ser $`0{,}25 + 4p(1-p)`$, com $`p`$ a taxa de sucesso recente: recebe mais voos o que está sendo aprendido, e nada é abandonado. Durante os primeiros 30% do treino, ficar 3 s sem descer encerra o pouso, o que impede a rede de aprender só a pairar. Cada treino levou de 50 a 56 minutos num processador Ryzen 5 5600G, sem placa de vídeo [[D4]](#dados).
+O desconto de 0,998 dá um horizonte de $`1/(1-\gamma)`$ = 500 decisões [[30]](#ref-30), ou 50 s. O treino mistura 23 cenários. A cada cinco coletas, o peso de cada um passa a ser $`0{,}25 + 4p(1-p)`$, com $`p`$ a taxa de sucesso recente: recebe mais voos o que está sendo aprendido, e nada é abandonado. Durante os primeiros 30% do treino, ficar 3 s sem descer encerra o pouso, o que impede a rede de aprender só a pairar. Num processador Ryzen 5 5600G, sem placa de vídeo, os três treinos da rede 1 levaram 51,6 ± 3,4 minutos [43,1; 60,1], e os seis com 26 cenários, 29,2 ± 2,0 minutos [27,1; 31,3] [[D4]](#dados). Não investiguei por que os últimos foram mais rápidos.
 
 ### 3.6 Avaliação
 
 **Separação das sementes.** Há três faixas disjuntas: treino (menores que 1.000.000), seleção (de 1.000.000 a 1.999.999) e teste (a partir de 2.000.000). A rede do jogo é a de maior nota de seleção entre três treinos: 99,29% [99,14; 99,42], contra 99,07% [98,90; 99,22] e 99,23% [99,07; 99,36] das outras [[D3]](#dados). As três quase empatam nessa nota.
 
-**Adversário.** O controle clássico calcula a velocidade com que ainda dá para frear, $`v=\sqrt{2ad}`$, transforma o erro de velocidade em empuxo e gira o foguete com um controlador proporcional-derivativo. Lê as mesmas 20 variáveis, escolhe entre as mesmas 25 ações e decide com a mesma frequência. Seus 38 ganhos foram ajustados com CMA-ES [[23]](#ref-23) em voos de treino. Há três versões: a *precisa* só conta voos perdidos, a *rápida* conta também o tempo, e a *calma* é o ponto de partida do ajuste. Uma quarta foi ajustada para as três provas difíceis.
+**Adversário.** O controle clássico calcula a velocidade com que ainda dá para frear, $`v=\sqrt{2ad}`$, transforma o erro de velocidade em empuxo e gira o foguete com um controlador proporcional-derivativo [[36]](#ref-36). Lê as mesmas 20 variáveis, escolhe entre as mesmas 25 ações e decide com a mesma frequência. Seus 38 ganhos foram ajustados com CMA-ES [[23]](#ref-23) em voos de treino. Há três versões: a *precisa* só conta voos perdidos, a *rápida* conta também o tempo, e a *calma* é o ponto de partida do ajuste. Uma quarta foi ajustada para as três provas difíceis.
 
-**Modelos anteriores.** Seis modelos de julho de 2026, treinados com algoritmo genético ou PPO, um para cada estilo de voo. Em cada desafio vale o melhor deles, escolhido no próprio teste, o que os favorece.
+**Modelos anteriores.** Seis modelos de julho de 2026, treinados com algoritmo genético ou PPO, um para cada estilo de voo. Em cada desafio vale o melhor deles, escolhido no próprio teste, o que os favorece [[37]](#ref-37).
 
 **Estatística.** Proporções de voos trazem o intervalo de 95% de Wilson [[24]](#ref-24), que cobre melhor que o usual quando a proporção está perto de 100% [[25]](#ref-25). Diferenças entre pilotos usam o método de Newcombe a partir dos dois intervalos [[26]](#ref-26). As médias entre treinos trazem desvio-padrão e intervalo t [[27]](#ref-27), e a diferença entre dois métodos de treino, o de Welch [[28]](#ref-28). Se os três treinos empatam em 100%, vale o intervalo de Wilson dos voos somados.
 
-**Regras de adoção.** Cada mudança na IA do jogo foi julgada por um critério escrito antes da medida.
+**Tempos.** O tempo médio conta só os voos concluídos e é a média simples dos desafios. O intervalo de 95% vem do desvio-padrão dos voos em cada desafio. Entre treinos, valem o desvio-padrão e o intervalo t.
+
+**Regras de adoção.** Cada mudança na IA do jogo foi julgada por um critério escrito antes da medida. O julgamento usou as sementes de teste. Portanto, o teste não escolheu nenhuma rede, mas decidiu se um método entrava no jogo (seção 6).
 
 ## 4. Resultados
 
@@ -151,7 +155,7 @@ O desconto de 0,998 dá um horizonte de 500 decisões, ou 50 s. O treino mistura
 
 **Figura 1.** Rede menos controle em voos concluídos, com IC 95%: a rede 1 contra a versão precisa nos 12 desafios, e a rede 2 contra a versão ajustada nas três provas difíceis. À esquerda do zero, o controle vence. A escala muda entre os painéis. Dados: [[D1]](#dados), [[D5]](#dados), [[D10]](#dados), [[D11]](#dados).
 
-A rede 1 conclui 99,72% [99,69; 99,75] dos voos na média. Em sete desafios, a diferença para o controle cabe no erro. Nos outros cinco o controle conclui mais, e a maior distância está no Caos: −1,10 [−1,38; −0,83] ponto.
+A rede 1 conclui 99,72% [99,69; 99,75] dos voos na média [[D1]](#dados). Em sete desafios, a diferença para o controle cabe no erro. Nos outros cinco o controle conclui mais, e a maior distância está no Caos: −1,10 [−1,38; −0,83] ponto.
 
 **O método repete, com uma ressalva.** A média dos três treinos é 99,49% ± 0,27 [98,82; 100,00] [[D2]](#dados). A variação se concentra na maratona, em que um dos treinos concluiu 96,54% [96,16; 96,88].
 
@@ -165,13 +169,13 @@ A rede 1 conclui 99,72% [99,69; 99,75] dos voos na média. Em sete desafios, a d
 
 ### 4.2 Velocidade e duelos
 
-**Tabela 3.** A rede 1 contra as três versões do controle, na média dos 12 desafios. A rede leva 24,4 s por voo. No duelo, com a mesma largada, vence quem conclui e, se os dois concluem, quem chega antes; menos de 0,1 s é empate. Dados: [[D1]](#dados), [[D5]](#dados), [[D6]](#dados).
+**Tabela 3.** A rede 1 contra as três versões do controle, na média dos 12 desafios. A rede leva 24,41 s [24,38; 24,43] por voo. Tempos com IC 95%. No duelo, com a mesma largada, vence quem conclui e, se os dois concluem, quem chega antes; menos de 0,1 s é empate. Dados: [[D1]](#dados), [[D5]](#dados), [[D6]](#dados).
 
 | Controle | Concluídos | Tempo médio | Rede 1 − controle | Rede 1 vence | Rede 1 perde | Empates |
 |---|---|---|---|---|---|---|
-| Preciso | 99,93% [99,92; 99,95] | 27,4 s | −0,21 [−0,25; −0,18] | 81,98% [81,76; 82,19] | 15,23% [15,03; 15,43] | 2,79% [2,70; 2,89] |
-| Rápido | 99,78% [99,75; 99,80] | 23,6 s | −0,06 [−0,10; −0,02] | 27,65% [27,40; 27,91] | 68,71% [68,44; 68,97] | 3,64% [3,54; 3,75] |
-| Calmo | 99,79% [99,76; 99,82] | 30,6 s | −0,07 [−0,11; −0,03] | 95,51% [95,39; 95,63] | 3,86% [3,75; 3,97] | 0,63% [0,59; 0,68] |
+| Preciso | 99,93% [99,92; 99,95] | 27,35 s [27,32; 27,38] | −0,21 [−0,25; −0,18] | 81,98% [81,76; 82,19] | 15,23% [15,03; 15,43] | 2,79% [2,70; 2,89] |
+| Rápido | 99,78% [99,75; 99,80] | 23,56 s [23,54; 23,58] | −0,06 [−0,10; −0,02] | 27,65% [27,40; 27,91] | 68,71% [68,44; 68,97] | 3,64% [3,54; 3,75] |
+| Calmo | 99,79% [99,76; 99,82] | 30,56 s [30,54; 30,59] | −0,07 [−0,11; −0,03] | 95,51% [95,39; 95,63] | 3,86% [3,75; 3,97] | 0,63% [0,59; 0,68] |
 
 A rede é mais rápida que as versões precisa e calma e vence as duas na maioria dos duelos. A versão rápida é melhor nos dois critérios: conclui mais e chega antes.
 
@@ -194,33 +198,76 @@ As três provas repetem largadas conhecidas com uma novidade em cada. A dificuld
 
 A rede 1, que não treinou nessas condições, conclui 34,55% [34,01; 35,09]. A explicação mais provável é a falta de folga. No pior momento da descida do Pouso clássico, ela usa 0,76 ± 0,04 da freada possível, e o controle ajustado, 0,24 ± 0,11 (média ± desvio entre pousos) [[D15]](#dados). Quem freia no limite não tem como compensar um motor que apaga por meio segundo.
 
-O Motor falhando é a prova mais difícil para a rede 2: 84,06% [83,33; 84,76]. Pelo menos um dos pilotos testados venceu cada largada do mar e do alvo. No motor, 42 das 10.000 largadas não foram vencidas por nenhum [[D13]](#dados).
+O Motor falhando é a prova mais difícil para a rede 2: 84,06% [83,33; 84,76]. Pelo menos um dos pilotos testados venceu cada largada do mar e do alvo. Com o motor falhando, 0,42% [0,31; 0,57] das largadas não foram vencidas por nenhum, 42 em 10.000 [[D13]](#dados).
 
 Nos duelos somados das três provas, a rede 2 vence o controle ajustado em 72,11% [71,60; 72,61] das vezes, embora conclua menos voos, porque chega antes no mar e no motor [[D12]](#dados).
 
 ### 4.4 Uma rede para tudo: três tentativas recusadas
 
-Antes de usar duas redes, tentei três vezes treinar uma só para as 15 provas. A regra pedia, entre outros critérios, que a perda nos 12 desafios não passasse de 1 ponto, com o IC 95% inteiro acima desse limite. Nas duas últimas tentativas, pedia também um tempo médio por voo abaixo de 30,6 s, o do controle calmo.
+Antes de usar duas redes, tentei três vezes treinar uma só para as 15 provas. A regra pedia, entre outros critérios, que a perda nos 12 desafios não passasse de 1 ponto, com o IC 95% inteiro acima desse limite. Nas duas últimas tentativas, pedia também um tempo médio por voo abaixo de 30,6 s, o do controle calmo. Nesse critério valia a média, e não o intervalo.
 
 **Tabela 5.** Três treinos por tentativa, média ± desvio [IC 95%]. A diferença é para os três treinos da rede 1. A última coluna traz os critérios que bastaram para recusar. Dados: [[D16]](#dados), [[D2]](#dados).
 
 | Tentativa | Os 12 desafios | Diferença (pontos) | Tempo por voo | As 3 provas difíceis | Por que foi recusada |
 |---|---|---|---|---|---|
-| 26 cenários, γ = 0,998 | 98,74% ± 0,21 [98,22; 99,25] | −0,75 [−1,38; −0,12] | 33,0 ± 3,1 s | 87,76% ± 1,55 [83,90; 91,62] | pode perder mais de 1 ponto |
-| 26 cenários, γ = 0,9995 | 97,79% ± 2,00 [92,82; 100,00] | −1,70 [−6,72; +3,32] | 32,9 ± 2,6 s | 88,12% ± 1,15 [85,25; 90,98] | pode perder mais de 1 ponto; passa de 30,6 s |
-| O mesmo, sorteando a ação | 99,29% ± 0,33 [98,48; 100,00] | −0,20 [−0,98; +0,58] | 30,8 ± 1,9 s | 88,91% ± 0,83 [86,86; 90,96] | passa de 30,6 s |
+| 26 cenários, γ = 0,998 | 98,74% ± 0,21 [98,22; 99,25] | −0,75 [−1,38; −0,12] | 33,0 ± 3,1 s [25,4; 40,7] | 87,76% ± 1,55 [83,90; 91,62] | pode perder mais de 1 ponto |
+| 26 cenários, γ = 0,9995 | 97,79% ± 2,00 [92,82; 100,00] | −1,70 [−6,72; +3,32] | 32,9 ± 2,6 s [26,4; 39,3] | 88,12% ± 1,15 [85,25; 90,98] | pode perder mais de 1 ponto; passa de 30,6 s |
+| O mesmo, sorteando a ação | 99,29% ± 0,33 [98,48; 100,00] | −0,20 [−0,98; +0,58] | 30,8 ± 1,9 s [26,2; 35,4] | 88,91% ± 0,83 [86,86; 90,96] | passa de 30,6 s |
 
-As três ganham muito nas provas difíceis e nenhuma passou na regra. A saída foi usar duas redes, cada uma onde é boa. A segunda foi escolhida entre 138 redes guardadas ao longo de seis treinos, em duas rodadas de voos de seleção [[D17]](#dados). No teste, ela supera a rede 1 nas três provas (Tabela 4). Fora delas não serve: nos 12 desafios concluiria 93,82% [93,68; 93,96] [[D14]](#dados). Quem escolhe a rede é o jogo, pelo nome da prova, porque nenhuma das 20 variáveis informa isso.
+As três ganham muito nas provas difíceis e nenhuma passou na regra. No tempo, a recusa vem da média: com só três treinos, os intervalos são largos e incluem os 30,6 s. A saída foi usar duas redes, cada uma onde é boa. A segunda foi escolhida entre 138 redes guardadas ao longo de seis treinos, em duas rodadas de voos de seleção [[D17]](#dados). No teste, ela supera a rede 1 nas três provas (Tabela 4). Fora delas não serve: nos 12 desafios concluiria 93,82% [93,68; 93,96] [[D14]](#dados). Quem escolhe a rede é o jogo, pelo nome da prova, porque nenhuma das 20 variáveis informa isso.
 
 ### 4.5 Conferência no simulador aberto
 
-O simulador publicado foi escrito de novo, sem Numba, só com os três graus de liberdade usados. Em 258 voos de referência, espalhados pelas 15 provas, cada voo termina do mesmo jeito e no mesmo passo que no projeto original [S: [test_simulador.py](../simulador/testes/test_simulador.py)]. Em 10.000 voos novos do Motor falhando, com sementes que nenhuma etapa anterior usou, a rede 2 conclui 83,94% [83,21; 84,65] [[D18]](#dados), compatível com os 84,06% [83,33; 84,76] da Tabela 4.
+O simulador publicado foi escrito de novo, sem Numba, só com os três graus de liberdade usados. Em 258 voos de referência, espalhados pelas 15 provas, cada voo termina do mesmo jeito e no mesmo passo que no projeto original [S: [test_simulador.py](../simulador/testes/test_simulador.py)]. Em 10.000 voos novos do Motor falhando, com sementes que nenhuma etapa anterior usou, a rede 2 conclui 83,94% [83,21; 84,65] [[D18]](#dados), compatível com os 84,06% [83,33; 84,76] da Tabela 4. Para repetir: `python testes/medir_ia.py motor 10000 --original`.
+
+**O jogo publicado não é igual ao teste deste artigo.** Depois dessas medidas, ele mudou para ficar melhor de jogar. A opção `--original` desfaz as mudanças:
+
+- a largada é sorteada numa área maior do mapa;
+- os desafios de alvo só terminam depois do pouso;
+- Caos, Missão 3 alvos e Maratona 10 alvos saíram do menu, e a Missão impossível se chama 5 alvos + pousar.
+
+As redes são as mesmas, sem treino novo, mas os números mudam. Em 2.000 voos por desafio com as regras do jogo, a rede 1 conclui 96,5% [95,6; 97,2] no Tanque no fim, e a rede 2, 80,0% [78,2; 81,7] no Motor falhando [[D19]](#dados). Os valores deste artigo valem só para as condições da Tabela 1. O jogo também roda no [navegador](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/), sem instalar nada.
+
+### 4.6 Quanto varia de um modelo para outro
+
+As tabelas 2 a 4 medem pilotos prontos: o erro delas é o de voo para voo. Um treino novo daria outra rede, e um ajuste novo, outro controle. Aqui cada método foi repetido três vezes do zero, com sementes diferentes, e todos voaram as mesmas 10.000 largadas de teste por prova. O número é a média ± desvio-padrão entre os modelos, com o IC 95% da média pela t de Student [[27]](#ref-27), e a diferença entre métodos usa Welch [[28]](#ref-28).
+
+**Tabela 6.** Média dos 12 desafios, três modelos por método. A última coluna é a rede 1 menos o controle, em pontos. Dados: [[D2]](#dados), [[D20]](#dados).
+
+| Método | Voos concluídos | Tempo por voo | Rede 1 − controle |
+|---|---|---|---|
+| Rede 1, três treinos | 99,49% ± 0,27 [98,82; 100,00] | 24,1 ± 0,3 s [23,3; 25,0] | – |
+| Controle preciso, três ajustes | 99,89% ± 0,04 [99,79; 100,00] | 29,4 ± 0,5 s [28,1; 30,7] | −0,40 [−1,09; +0,28] |
+| Controle rápido, três ajustes | 99,73% ± 0,05 [99,60; 99,86] | 23,99 ± 0,01 s [23,96; 24,01] | −0,24 [−0,93; +0,45] |
+
+**A vantagem do controle não se confirma entre métodos.** Entre os dois pilotos da Tabela 2, o controle preciso conclui mais, com folga sobre o erro. Entre os métodos, a diferença é de −0,40 [−1,09; +0,28] ponto, e o intervalo inclui o zero: com três modelos de cada lado, não dá para dizer qual método conclui mais. Nestas amostras, a rede variou mais de um treino para outro que o controle de um ajuste para outro. O controle calmo não entra na tabela porque é o ponto de partida, sem ajuste nem sorteio.
+
+**Tabela 7.** As três provas difíceis, três modelos por método. Na rede 2, vale a rede de maior nota de seleção em cada treino, e não a melhor de todas. A última coluna é a diferença da média para o controle ajustado, em pontos. Dados: [[D10]](#dados), [[D20]](#dados), [[D22]](#dados).
+
+| Método | Mar agitado | Alvo em movimento | Motor falhando | Média | Menos o controle |
+|---|---|---|---|---|---|
+| Rede 2, γ = 0,9995 | 99,41% ± 0,91 [97,15; 100,00] | 84,12% ± 3,83 [74,62; 93,63] | 87,11% ± 4,67 [75,51; 98,71] | 90,21% ± 0,52 [88,93; 91,50] | −7,72 [−9,08; −6,36] |
+| Rede 2, γ = 0,998 | 99,96% ± 0,07 [99,79; 100,00] | 80,23% ± 5,60 [66,31; 94,15] | 89,73% ± 6,12 [74,54; 100,00] | 89,97% ± 0,99 [87,51; 92,43] | −7,96 [−10,46; −5,46] |
+| Rede 1 | 43,70% ± 6,79 [26,84; 60,56] | 42,39% ± 13,10 [9,85; 74,92] | 9,86% ± 4,48 [0,00; 20,98] | 31,98% ± 2,65 [25,41; 38,56] | −65,95 [−72,54; −59,36] |
+| Controle ajustado | 99,95% ± 0,05 [99,83; 100,00] | 94,51% ± 0,59 [93,06; 95,97] | 99,34% ± 0,06 [99,19; 99,48] | 97,93% ± 0,18 [97,48; 98,39] | – |
+
+**Aqui a vantagem do controle se confirma.** Ela é maior que a variação entre modelos nos dois descontos. Já a rede 2 do jogo conclui 91,42% [91,09; 91,73], acima da média dos treinos: parte desse número provavelmente vem de ela ter sido a escolhida entre 138 [[37]](#ref-37). De um treino novo, o que se espera é o valor da Tabela 7.
+
+**Tabela 8.** Duelos nos 12 desafios, com cada um dos três treinos da rede 1 contra as versões do controle que estão no jogo. Dados: [[D21]](#dados).
+
+| Controle | A rede vence | A rede perde | Empates |
+|---|---|---|---|
+| Preciso | 81,33% ± 5,43 [67,84; 94,82] | 16,12% ± 5,06 [3,55; 28,68] | 2,55% ± 0,45 [1,42; 3,68] |
+| Rápido | 30,94% ± 7,21 [13,02; 48,86] | 65,62% ± 7,51 [46,95; 84,29] | 3,44% ± 0,43 [2,38; 4,51] |
+| Calmo | 93,57% ± 2,05 [88,48; 98,65] | 5,61% ± 1,84 [1,03; 10,18] | 0,83% ± 0,21 [0,31; 1,34] |
+
+**O que não tem variação entre modelos.** Cada modelo de julho foi treinado uma vez só, e a terceira tentativa da Tabela 5 reaproveita os treinos da segunda. Para julho, só existe o erro de voo para voo.
 
 ## 5. Discussão
 
 **Pergunta 1: uma rede pequena resolve tarefas diferentes?** Sim, dentro deste simulador. Uma rede de 20 mil parâmetros conclui pousos, alvos e missões, e três treinos do zero chegam a resultados parecidos.
 
-**Pergunta 2: ela é melhor que o controle clássico?** Não, em voos concluídos. A diferença é pequena, −0,21 [−0,25; −0,18] ponto, mas maior que o erro. O que a rede oferece é outra coisa: ninguém escreveu como voar. O controle exigiu uma lei para pousar e outra para caçar alvos, corrigidas à mão. A rede exigiu uma recompensa e um conjunto de cenários, que também são trabalho humano. Não medi o esforço dos dois lados, então não afirmo qual custa menos.
+**Pergunta 2: ela é melhor que o controle clássico?** Não, em voos concluídos. Entre os dois pilotos do jogo, a diferença é pequena, −0,21 [−0,25; −0,18] ponto, mas maior que o erro de voo para voo. Entre os métodos, contando a variação de um modelo para outro, ela é −0,40 [−1,09; +0,28] e cabe no erro (Tabela 6). O que a rede oferece é outra coisa: ninguém escreveu como voar. O controle exigiu uma lei para pousar e outra para caçar alvos, corrigidas à mão. A rede exigiu uma recompensa e um conjunto de cenários, que também são trabalho humano. Não medi o esforço dos dois lados, então não afirmo qual custa menos.
 
 **Pergunta 3: o que acontece quando a tarefa muda?** A rede 1 perde quase toda a confiabilidade no Motor falhando, de 100,00% [99,96; 100,00] no pouso equivalente para 10,93% [10,33; 11,56]. A leitura que faço é que ela aprendeu a voar no limite: a recompensa paga por chegar cedo, e nada no treino cobrava folga. O mesmo ocorre com as versões precisa e rápida do controle, ajustadas nos mesmos cenários (Tabela 4). O problema parece ser do objetivo, e não da rede.
 
@@ -230,36 +277,41 @@ O simulador publicado foi escrito de novo, sem Numba, só com os três graus de 
 
 **Validade interna**
 
-- **Só três treinos por método.** O intervalo entre treinos é largo, e diferenças pequenas entre métodos não podem ser vistas [[12]](#ref-12).
-- **A rede 2 é a melhor de 138.** O número dela foi medido em voos separados da escolha, mas descreve aquela rede, e não o que um treino novo daria.
+- **Só três modelos por método.** Vale para os treinos e para os ajustes do controle (seção 4.6). O intervalo entre treinos é largo, e diferenças pequenas entre métodos não podem ser vistas [[12]](#ref-12).
+- **A rede 2 é a melhor de 138.** O número dela foi medido em voos separados da escolha, mas descreve aquela rede, e não o que um treino novo daria [[37]](#ref-37). A seção 4.6 mede essa variação.
 - **O teste foi consultado mais de uma vez.** As mesmas sementes de teste julgaram as tentativas da Tabela 5 e a rede 2. Nenhuma rede foi escolhida por elas, mas as decisões sobre o passo seguinte viram esses resultados.
-- **Regras sem registro externo.** Os critérios foram escritos antes de cada medida, no repositório privado, e não num registro público.
+- **Regras sem registro externo.** Os critérios foram escritos antes de cada medida, no repositório privado, e não num registro público [[40]](#ref-40).
 - **Hiperparâmetros.** Vêm de testes curtos com um treino cada. Não houve busca sistemática nem estudo de ablação completo.
 
 **Validade estatística**
 
-- **Largadas pareadas tratadas como independentes.** Rede e controle voam as mesmas largadas, e o intervalo da diferença não usa isso. Com resultados que tendem a falhar juntos, ele fica mais largo que o necessário.
-- **Sem correção para comparações múltiplas.** São 15 desafios. As conclusões se apoiam nas médias, e não em um desafio isolado perto do limite.
-- **Médias de desafios diferentes.** O intervalo da média trata os voos como uma amostra só, o que é conservador quando as taxas diferem entre desafios.
+- **Largadas pareadas tratadas como independentes.** Rede e controle voam as mesmas largadas, e o intervalo da diferença não usa isso, como faria um método para proporções pareadas [[38]](#ref-38). Com resultados que tendem a falhar juntos, ele fica mais largo que o necessário.
+- **Sem correção para comparações múltiplas.** São 15 desafios, sem um ajuste como o de Holm [[39]](#ref-39). As conclusões se apoiam nas médias, e não em um desafio isolado perto do limite.
+- **Médias de desafios diferentes.** O intervalo da média trata os voos como uma amostra só, o que é conservador quando as taxas diferem entre desafios [[41]](#ref-41).
 
 **Validade externa**
 
 - **É um jogo.** A física é simplificada, o voo é no plano e a leitura do estado é perfeita. Nada aqui permite concluir sobre um foguete real.
+- **Não afirmo robustez a erro de leitura.** Fiz um teste com erro nos sensores, e ele foi um dos critérios da regra nas duas últimas tentativas da Tabela 5. A terceira também falhou nele. Os resultados ficaram fora deste artigo, que trata do jogo, onde a leitura é perfeita.
 - **O adversário não é o estado da arte.** Não comparei com orientação por otimização convexa [[2]](#ref-2), [[3]](#ref-3), [[4]](#ref-4).
 - **Não houve teste com pessoas.** Os níveis de dificuldade do simulador aberto (Fácil a Extremo) foram atribuídos por mim, e não medidos com jogadores.
 - **O treino não é público.** As redes, o simulador e os dados são; o código de treino, não. A seção 3 descreve o que é preciso para refazê-lo, mas uma repetição exata depende do autor.
 
 ## 7. Conclusão
 
-Uma rede de 20 mil parâmetros, treinada em menos de uma hora sem placa de vídeo, conclui 99,72% [99,69; 99,75] dos voos em 12 desafios de um jogo de foguete. Um controle clássico bem ajustado conclui 99,93% [99,92; 99,95]. A rede não o supera em confiabilidade, mas vence a versão precisa em 81,98% [81,76; 82,19] dos duelos, por chegar antes. Quando a tarefa passa a exigir folga, ela falha, e a correção custou uma segunda rede.
+Uma rede de 20 mil parâmetros, treinada em menos de uma hora sem placa de vídeo, conclui 99,72% [99,69; 99,75] dos voos em 12 desafios de um jogo de foguete. Um controle clássico bem ajustado conclui 99,93% [99,92; 99,95]. Contando a variação entre três modelos de cada método, a diferença é −0,40 [−1,09; +0,28] ponto, e não dá para dizer qual método conclui mais. A rede do jogo não o supera em confiabilidade, mas vence a versão precisa em 81,98% [81,76; 82,19] dos duelos, por chegar antes. Quando a tarefa passa a exigir folga, ela falha, e a correção custou uma segunda rede.
 
-**Trabalhos futuros**, em ordem de utilidade: informar à rede em que prova ela está, para voltar a ter uma só; repetir a escolha da rede 2 em treinos novos, para medir o método e não o melhor caso; comparar com orientação por otimização; e medir a dificuldade com jogadores.
+**Trabalhos futuros**, em ordem de utilidade: informar à rede em que prova ela está, para voltar a ter uma só; repetir cada método mais vezes, porque três modelos deixam os intervalos largos; comparar com orientação por otimização; e medir a dificuldade com jogadores.
 
 ## Disponibilidade de dados e código
 
-- **Dados:** todos os arquivos citados com D estão em [dados/](dados/). O programa [conferir.py](conferir.py) refaz as contas e confere cada percentual desta página.
-- **Simulador e redes:** [código aberto](../simulador/), licença MIT.
+- **Dados:** todos os arquivos citados com D estão em [dados/](dados/). O programa [conferir.py](conferir.py) refaz as contas e confere cada medida com intervalo desta página, da página do projeto e da do simulador. Também reprova percentual sem erro.
+- **Simulador e redes:** [código aberto](../simulador/), licença MIT, também [no navegador](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/).
 - **Código de treino:** repositório privado, disponível sob pedido ao autor.
+
+## Como citar
+
+MARCIANO, F. *Uma rede neural pequena pousa foguetes num jogo: aprendizado por reforço multitarefa contra um controle clássico*. Relatório técnico, 2026. <https://github.com/fernandopmarciano/Portfolio/tree/main/rocket-landing-rl/artigo>
 
 ## Declarações
 
@@ -273,13 +325,13 @@ Uma rede de 20 mil parâmetros, treinada em menos de uma hora sem placa de víde
 | D1 | A primeira rede nos 12 desafios, 10.000 voos cada | [piloto_desafios.json](dados/piloto_desafios.json) |
 | D2 | Os três treinos nos mesmos 12 desafios | [sementes_desafios.json](dados/sementes_desafios.json) |
 | D3 | Os três treinos na prova de seleção | [sementes_selecao.json](dados/sementes_selecao.json) |
-| D4 | Curva de aprendizado e minutos de cada treino | [curva_s0.csv](dados/curva_s0.csv), [curva_s1.csv](dados/curva_s1.csv), [curva_s2.csv](dados/curva_s2.csv) |
+| D4 | Curva de aprendizado e minutos de cada treino | [curva_s0.csv](dados/curva_s0.csv), [curva_s1.csv](dados/curva_s1.csv), [curva_s2.csv](dados/curva_s2.csv), [tempos_treino.csv](dados/tempos_treino.csv) |
 | D5 | As três versões do controle clássico nos 12 desafios | [controle_desafios.json](dados/controle_desafios.json), [controle_rapido_desafios.json](dados/controle_rapido_desafios.json), [controle_calmo_desafios.json](dados/controle_calmo_desafios.json) |
 | D6 | Duelos da primeira rede contra o controle, nas mesmas largadas | [duelo_controle.json](dados/duelo_controle.json) |
 | D7 | Os seis modelos anteriores nos 12 desafios, 2.000 voos cada | [julho_ga_mission1_gen100.json](dados/julho_ga_mission1_gen100.json), [julho_ppo_mission3_best.json](dados/julho_ppo_mission3_best.json), [julho_ppo_target_best.json](dados/julho_ppo_target_best.json), [julho_realistic_best.json](dados/julho_realistic_best.json), [julho_realistic_general.json](dados/julho_realistic_general.json), [julho_target_best.json](dados/julho_target_best.json) |
 | D8 | A IA e os modelos anteriores sem gasto de combustível | [tanque_parado_piloto_desafios.json](dados/tanque_parado_piloto_desafios.json), [tanque_parado_julho_ga_mission1_gen100.json](dados/tanque_parado_julho_ga_mission1_gen100.json), [tanque_parado_julho_ppo_mission3_best.json](dados/tanque_parado_julho_ppo_mission3_best.json), [tanque_parado_julho_ppo_target_best.json](dados/tanque_parado_julho_ppo_target_best.json), [tanque_parado_julho_realistic_best.json](dados/tanque_parado_julho_realistic_best.json), [tanque_parado_julho_realistic_general.json](dados/tanque_parado_julho_realistic_general.json), [tanque_parado_julho_target_best.json](dados/tanque_parado_julho_target_best.json) |
 | D9 | A primeira rede no ambiente original do jogo | [jogo_desafios.json](dados/jogo_desafios.json) |
-| D10 | As duas redes nas três provas difíceis | [novos_piloto_provas.json](dados/novos_piloto_provas.json), [novos_piloto.json](dados/novos_piloto.json) |
+| D10 | As duas redes nas três provas difíceis, e os três treinos da rede 1 nelas | [novos_piloto_provas.json](dados/novos_piloto_provas.json), [novos_piloto.json](dados/novos_piloto.json), [novos_sementes.json](dados/novos_sementes.json) |
 | D11 | As quatro versões do controle nas três provas difíceis | [novos_controle.json](dados/novos_controle.json), [novos_controle_rapido.json](dados/novos_controle_rapido.json), [novos_controle_calmo.json](dados/novos_controle_calmo.json), [novos_controle_novos.json](dados/novos_controle_novos.json) |
 | D12 | Duelos da segunda rede nas três provas difíceis | [novos_duelo_provas.json](dados/novos_duelo_provas.json) |
 | D13 | Largadas que ninguém venceu | [novos_sem_solucao.json](dados/novos_sem_solucao.json) |
@@ -287,9 +339,14 @@ Uma rede de 20 mil parâmetros, treinada em menos de uma hora sem placa de víde
 | D15 | Quanto da freada possível cada piloto usa | [novos_freada.csv](dados/novos_freada.csv) |
 | D16 | As três tentativas de rede única, três treinos cada | [regra_5_7_nova_12.json](dados/regra_5_7_nova_12.json), [regra_5_7_nova_provas.json](dados/regra_5_7_nova_provas.json), [regra_5_8_nova_12.json](dados/regra_5_8_nova_12.json), [regra_5_8_nova_provas.json](dados/regra_5_8_nova_provas.json), [regra_5_9_nova_12.json](dados/regra_5_9_nova_12.json), [regra_5_9_nova_provas.json](dados/regra_5_9_nova_provas.json) |
 | D17 | A escolha da segunda rede entre 138 | [regra_5_10_rodada_1.csv](dados/regra_5_10_rodada_1.csv), [regra_5_10_rodada_2.json](dados/regra_5_10_rodada_2.json) |
-| D18 | A segunda rede no simulador aberto, 10.000 voos novos no Motor falhando | [simulador_aberto.json](dados/simulador_aberto.json) |
+| D18 | A segunda rede no simulador aberto, com as largadas originais, 10.000 voos novos no Motor falhando | [simulador_aberto.json](dados/simulador_aberto.json) |
+| D19 | As duas redes no jogo publicado, com as largadas do jogo, 2.000 voos por desafio | [simulador_jogo.json](dados/simulador_jogo.json) |
+| D20 | Três ajustes independentes do controle: preciso e rápido nos 12 desafios, e o das provas difíceis nelas | [controle_ajustes.json](dados/controle_ajustes.json), [controle_rapido_ajustes.json](dados/controle_rapido_ajustes.json), [novos_controle_ajustes.json](dados/novos_controle_ajustes.json) |
+| D21 | Duelos dos três treinos da rede 1 contra cada controle | [duelo_treinos_preciso.json](dados/duelo_treinos_preciso.json), [duelo_treinos_rapido.json](dados/duelo_treinos_rapido.json), [duelo_treinos_calmo.json](dados/duelo_treinos_calmo.json) |
+| D22 | A rede de maior nota de seleção em cada um dos seis treinos, nas três provas difíceis | [novos_provas_treinos_0998.json](dados/novos_provas_treinos_0998.json), [novos_provas_treinos_09995.json](dados/novos_provas_treinos_09995.json) |
+| D23 | Passos por segundo do ambiente original e do compilado, 10 repetições | [velocidade.json](dados/velocidade.json) |
 
-Nos arquivos, `n` são os voos, `sucesso` é o percentual concluído, `ic95` é o intervalo de Wilson e `falhas` conta os motivos de falha. A pasta [dados/](dados/) traz a cópia dos arquivos do projeto, sem alteração.
+Nos arquivos, `n` são os voos, `sucesso` é o percentual concluído, `ic95` é o intervalo de Wilson e `falhas` conta os motivos de falha. A pasta [dados/](dados/) traz a cópia dos arquivos do projeto, sem alteração. D18 e D19 vêm do simulador aberto.
 
 ## Referências
 
@@ -351,3 +408,26 @@ Nos arquivos, `n` são os voos, `sucesso` é o percentual concluído, `ic95` é 
 
 <a id="ref-29"></a>[29] YU, T. et al. Gradient Surgery for Multi-Task Learning. arXiv:2001.06782, 2020. <https://arxiv.org/abs/2001.06782>
 
+<a id="ref-30"></a>[30] SUTTON, R. S.; BARTO, A. G. *Reinforcement Learning: An Introduction*. 2. ed. Cambridge: MIT Press, 2018. <https://mitpressbookstore.mit.edu/book/9780262039246>
+
+<a id="ref-31"></a>[31] SPACEX. *Falcon User's Guide*. 2025. <https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf>
+
+<a id="ref-32"></a>[32] HAIRER, E.; NØRSETT, S. P.; WANNER, G. *Solving Ordinary Differential Equations I: Nonstiff Problems*. 2. ed. Berlin: Springer, 1993. <https://doi.org/10.1007/978-3-540-78862-1>
+
+<a id="ref-33"></a>[33] NOAA; NASA; USAF. *U.S. Standard Atmosphere, 1976*. NASA-TM-X-74335, 1976. <https://ntrs.nasa.gov/citations/19770009539>
+
+<a id="ref-34"></a>[34] STULL, R. B. (ed.). *An Introduction to Boundary Layer Meteorology*. Dordrecht: Springer, 1988. <https://doi.org/10.1007/978-94-009-3027-8>
+
+<a id="ref-35"></a>[35] PARDO, F. et al. Time Limits in Reinforcement Learning. In: *Proceedings of the 35th International Conference on Machine Learning (ICML)*, PMLR, v. 80, p. 4045–4054, 2018. <https://proceedings.mlr.press/v80/pardo18a.html>
+
+<a id="ref-36"></a>[36] ÅSTRÖM, K. J.; MURRAY, R. M. *Feedback Systems: An Introduction for Scientists and Engineers*. Princeton: Princeton University Press, 2008. <https://www.degruyterbrill.com/document/doi/10.1515/9781400828739/html>
+
+<a id="ref-37"></a>[37] CAWLEY, G. C.; TALBOT, N. L. C. On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation. *Journal of Machine Learning Research*, v. 11, p. 2079–2107, 2010. <https://www.jmlr.org/papers/v11/cawley10a.html>
+
+<a id="ref-38"></a>[38] McNEMAR, Q. Note on the sampling error of the difference between correlated proportions or percentages. *Psychometrika*, v. 12, n. 2, p. 153–157, 1947. <https://doi.org/10.1007/BF02295996>
+
+<a id="ref-39"></a>[39] HOLM, S. A Simple Sequentially Rejective Multiple Test Procedure. *Scandinavian Journal of Statistics*, v. 6, n. 2, p. 65–70, 1979. <https://www.jstor.org/stable/4615733>
+
+<a id="ref-40"></a>[40] NOSEK, B. A. et al. The preregistration revolution. *Proceedings of the National Academy of Sciences*, v. 115, n. 11, p. 2600–2606, 2018. <https://doi.org/10.1073/pnas.1708274114>
+
+<a id="ref-41"></a>[41] HOEFFDING, W. On the Distribution of the Number of Successes in Independent Trials. *The Annals of Mathematical Statistics*, v. 27, n. 3, p. 713–721, 1956. <https://doi.org/10.1214/aoms/1177728178>
