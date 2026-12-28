@@ -341,6 +341,7 @@ Voos de exemplo, que não representam médias. Os Vídeos 1 a 3 estão a 2x.
 - **Número de modelos.** Com três modelos por método, os intervalos são largos, e diferenças pequenas não são detectáveis [[12]](#ref-12).
 - **Viés de seleção.** O resultado do PPO-MT26b-sel descreve essa rede, e não o desempenho esperado de um novo treino [[37]](#ref-37) (Tabela 8).
 - **Reutilização do teste.** As mesmas sementes de teste avaliaram as configurações da Tabela 6 e o PPO-MT26b-sel. Nenhuma rede foi selecionada por elas, mas as decisões de projeto consideraram esses resultados.
+- **Desafio retirado.** Um desafio retirado do jogo foi medido e não entra nas médias; os dados estão [disponíveis](dados/). Ele fazia parte das médias quando os critérios da seção 4.4 foram definidos e aplicados; sem ele, as decisões são as mesmas.
 - **Ausência de pré-registro público.** Os critérios foram registrados antes de cada medida em repositório privado [[40]](#ref-40).
 - **Hiperparâmetros.** Definidos em testes curtos, com um treino cada, sem busca sistemática nem estudo de ablação completo.
 

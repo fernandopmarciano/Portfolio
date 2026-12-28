@@ -341,6 +341,7 @@ Example flights, which do not represent averages. Videos 1 to 3 play at 2x. On-s
 - **Number of models.** With three models per method, the intervals are wide and small differences cannot be detected [[12]](#ref-12).
 - **Selection bias.** The result of PPO-MT26b-sel describes that network, not the expected performance of a new training [[37]](#ref-37) (Table 8).
 - **Test reuse.** The same test seeds evaluated the configurations of Table 6 and PPO-MT26b-sel. No network was selected with them, but design decisions took those results into account.
+- **Removed challenge.** One challenge removed from the game was measured and is not included in the averages; the data are [available](dados/). It was part of the averages when the criteria of section 4.4 were defined and applied; without it, the decisions are the same.
 - **No public preregistration.** The criteria were recorded before each measurement in a private repository [[40]](#ref-40).
 - **Hyperparameters.** Set in short tests, with one training each, without a systematic search or a full ablation study.
 
