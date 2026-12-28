@@ -34,7 +34,6 @@ PADRAO = {
     "missao3": ("Missão 3 alvos", "3-target mission"),
     "maratona": ("Maratona 10 alvos", "10-target marathon"),
     "impossivel": ("Missão impossível", "Mission impossible"),
-    "caos": ("Caos", "Chaos"),
 }
 PERTURBACAO = {
     "ondas": ("Mar agitado", "Rough sea"),
@@ -85,7 +84,7 @@ METODO = {
         "selecao": ("Seleção", "maior nota: PPO-MT23-s1\nsementes de 1.000.000\na 1.999.999"),
         "ajuste": ("Três ajustes", "controle clássico,\n38 ganhos, CMA-ES"),
         "ccp": ("CC-P", "melhores ganhos de pouso\ne de interceptação"),
-        "teste": ("Teste", "12 desafios\n10.000 voos por desafio\nsementes ≥ 2.000.000\nmesmas condições iniciais"),
+        "teste": ("Teste", "11 desafios\n10.000 voos por desafio\nsementes ≥ 2.000.000\nmesmas condições iniciais"),
         "medida": ("Medidas", "taxa de sucesso,\ntempo de voo e duelo\nestimativa ± IC 95%"),
     },
     "en": {
@@ -104,7 +103,7 @@ METODO = {
         "selecao": ("Selection", "highest score: PPO-MT23-s1\nseeds from 1,000,000\nto 1,999,999"),
         "ajuste": ("Three tunings", "classical control,\n38 gains, CMA-ES"),
         "ccp": ("CC-P", "best landing and\ninterception gains"),
-        "teste": ("Test", "12 challenges\n10,000 flights per challenge\nseeds ≥ 2,000,000\nsame initial conditions"),
+        "teste": ("Test", "11 challenges\n10,000 flights per challenge\nseeds ≥ 2,000,000\nsame initial conditions"),
         "medida": ("Measurements", "success rate,\nflight time and duel\nestimate ± 95% CI"),
     },
 }  # fmt: skip

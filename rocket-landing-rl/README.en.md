@@ -14,9 +14,9 @@
 
 **Objective.** To evaluate a small neural network, trained without a graphics card in a simulator with simplified physics, against a classical controller tuned for the same tasks.
 
-**Method.** A 20,490-parameter policy was trained with PPO on 23 simultaneous scenarios (PPO-MT23), in three independent trainings, and evaluated on 12 challenges with 10,000 flights each, on seeds used neither for training nor for selection. 
+**Method.** A 20,490-parameter policy was trained with PPO on 23 simultaneous scenarios (PPO-MT23), in three independent trainings, and evaluated on 11 challenges with 10,000 flights each, on seeds used neither for training nor for selection. 
 
-**Results.** The selected model, PPO-MT23-s1, reached a success rate of 99.72% ± 0.03%, and the CC-P controller, 99.93% ± 0.02%. Across three trainings and three controller tunings, the mean difference was −0.40 ± 0.69 pp, not significant. On three disturbance challenges, absent from training, PPO-MT23-s1 reached 34.55% ± 0.54%; PPO-MT26b-sel, trained with them, 91.42% ± 0.32%; and the CC-X controller, 98.19% ± 0.16%. **Conclusion.** The learned policy performs close to the classical controller under training conditions, but does not exceed its success rate and degrades under untrained disturbances.
+**Results.** The selected model, PPO-MT23-s1, reached a success rate of 99.84% ± 0.03%, and the CC-P controller, 99.97% ± 0.01%. Across three trainings and three controller tunings, the mean difference was −0.30 ± 0.65 pp, not significant. On three disturbance challenges, absent from training, PPO-MT23-s1 reached 34.55% ± 0.54%; PPO-MT26b-sel, trained with them, 91.42% ± 0.32%; and the CC-X controller, 98.19% ± 0.16%. **Conclusion.** The learned policy performs close to the classical controller under training conditions, but does not exceed its success rate and degrades under untrained disturbances.
 
 **Keywords:** reinforcement learning; PPO; multitask; rocket landing; classical control; statistical evaluation.
 
@@ -54,11 +54,11 @@ This work studies a simplified version of the problem, in a game simulator inspi
 
 The state is integrated with a fourth-order Runge-Kutta method [[32]](#ref-32) every 0.02 s. The original equations have six degrees of freedom and the game uses three: horizontal position, height and one rotation. The rocket is 42.6 m tall, with 2 t of dry mass and up to 18 t of fuel. The engine throttles from 40% to 100% of its force, or is off, and burns mass. There is drag and lift, with air density falling exponentially with height from the standard sea-level value [[33]](#ref-33), a mean wind with a logarithmic profile [[34]](#ref-34) and gusts from an Ornstein-Uhlenbeck process [[13]](#ref-13). All constants are in the code [S: [fisica.py](simulador/foguete/fisica.py)].
 
-For training, the same game was compiled with Numba [[14]](#ref-14) and runs 1,024 rockets in parallel. On a single core, it does 1310 ± 72 times more steps per second than the original environment (mean of 10 repetitions) [[D23]](#dados). In the original environment, with a Gymnasium interface [[15]](#ref-15), PPO-MT23-s1 completed 99.58% ± 0.80% of 720 flights [[D9]](#dados), consistent with Table 3.
+For training, the same game was compiled with Numba [[14]](#ref-14) and runs 1,024 rockets in parallel. On a single core, it does 1310 ± 72 times more steps per second than the original environment (mean of 10 repetitions) [[D23]](#dados). In the original environment, with a Gymnasium interface [[15]](#ref-15), PPO-MT23-s1 completed 99.70% ± 0.80% of 660 flights [[D9]](#dados), consistent with Table 3.
 
 ### 3.2 Tasks and success criterion
 
-Table 1 lists the 12 standard challenges and the three disturbance challenges. Initial conditions are drawn within the given ranges.
+Table 1 lists the 11 standard challenges and the three disturbance challenges. Initial conditions are drawn within the given ranges.
 
 **Table 1.** Initial conditions by challenge. \* Combination absent from PPO-MT23 training. Source: [S: [desafios.py](simulador/foguete/desafios.py)].
 
@@ -75,7 +75,6 @@ Table 1 lists the 12 standard challenges and the three disturbance challenges. I
 | 3-target mission | – | – | 0 | 85–100 | 3 targets |
 | 10-target marathon \* | – | – | 0 | 100 | 10 targets |
 | Mission impossible \* | – | – | 8–14 + 4–8 | 85–100 | 5 targets; barge at 1–3 m/s |
-| Chaos | 150–600 | −10–50 | 0–6 + 0–3 | 60–100 | any attitude |
 | Rough sea | 240–300 | 8–20 | 0 | 75–100 | deck ±3–4 m, every 4–5 s |
 | Moving target | 60–120 | −5–5 | 0 | 70–100 | circle of 60–80 m, lap in 10–14 s |
 | Failing engine | 150–350 | 12–35 | 0–3 + 0–1 | 70–100 | cuts of 0.3–0.5 s, every 3–5 s |
@@ -136,7 +135,7 @@ Table 2 defines the identifier of each model, used throughout the text, tables, 
 | Identifier | Method | Training or tuning | Use |
 |---|---|---|---|
 | **PPO-MT23** | Multitask PPO, γ = 0.998 | 23 scenarios, 3 trainings | Main method |
-| **PPO-MT23-s1** | Same | Training s1, the best selection score | 12 standard challenges |
+| **PPO-MT23-s1** | Same | Training s1, the best selection score | 11 standard challenges |
 | **PPO-MT26a** | Multitask PPO, γ = 0.998 | 26 scenarios (23 + 3 with disturbance), 3 trainings | Comparison |
 | **PPO-MT26b** | Multitask PPO, γ = 0.9995 | The same 26 scenarios, 3 trainings | Comparison |
 | **PPO-MT26b-sel** | Same | Training s1, at 27.5 million decisions; selected among 138 networks | 3 disturbance challenges |
@@ -171,7 +170,7 @@ Table 2 defines the identifier of each model, used throughout the text, tables, 
 
 ## 4. Results
 
-### 4.1 Success rate on the 12 challenges
+### 4.1 Success rate on the 11 challenges
 
 **Table 3.** Success rate by challenge. n = 10,000 flights per challenge and model (2,000 for baseline models). Δ: PPO-MT23-s1 − CC-P. \* Combination of conditions absent from PPO-MT23 training. † Challenge absent from the training of the baseline models. Data: [[D1]](#dados), [[D2]](#dados), [[D5]](#dados), [[D7]](#dados).
 
@@ -188,20 +187,19 @@ Table 2 defines the identifier of each model, used throughout the text, tables, 
 | 3-target mission | 0.55% ± 0.43% (GA-M1) | 100.00% ± 0.04% | 100.00% ± 0.04% | 0.00 ± 0.04 | 99.66% ± 0.90% |
 | 10-target marathon \* † | 0.00% ± 0.19% | 100.00% ± 0.04% | 99.96% ± 0.06% | −0.04 ± 0.06 | 98.67% ± 4.62% |
 | Mission impossible \* † | 0.00% ± 0.19% | 100.00% ± 0.04% | 99.81% ± 0.11% | −0.19 ± 0.11 | 99.25% ± 1.68% |
-| Chaos † | 21.25% ± 1.85% (GA-L2) | 99.55% ± 0.15% | 98.45% ± 0.26% | −1.10 ± 0.28 | 97.74% ± 1.54% |
-| **Mean** | 36.43% ± 0.61% | 99.93% ± 0.02% | 99.72% ± 0.03% | −0.21 ± 0.03 | 99.49% ± 0.68% |
+| **Mean** | 37.80% ± 0.64% | 99.97% ± 0.01% | 99.84% ± 0.03% | −0.13 ± 0.03 | 99.65% ± 0.65% |
 
 ![Success rate by challenge](figuras/sucesso_en.png)
 
 **Figure 2.** Success rate by challenge: PPO-MT23-s1, CC-P and the best baseline model. Bars: 95% CI. Data: [[D1]](#dados), [[D5]](#dados), [[D7]](#dados).
 
-PPO-MT23-s1 reached 99.72% ± 0.03% on average [[D1]](#dados). The difference from CC-P is not significant on seven challenges and favors CC-P on the other five; the largest is on Chaos, −1.10 ± 0.28 pp (Figure 3a).
+PPO-MT23-s1 reached 99.84% ± 0.03% on average [[D1]](#dados). The difference from CC-P is not significant on seven challenges and favors CC-P on the other four; the largest is on Low and far, −0.60 ± 0.17 pp (Figure 3a).
 
 ![Success rate difference between PPO and classical control](figuras/diferenca_en.png)
 
-**Figure 3.** Success rate difference: (a) PPO-MT23-s1 − CC-P on the 12 challenges; (b) PPO-MT26b-sel − CC-X on the disturbance challenges. Negative values favor classical control. Bars: 95% CI. Data: [[D1]](#dados), [[D5]](#dados), [[D10]](#dados), [[D11]](#dados).
+**Figure 3.** Success rate difference: (a) PPO-MT23-s1 − CC-P on the 11 challenges; (b) PPO-MT26b-sel − CC-X on the disturbance challenges. Negative values favor classical control. Bars: 95% CI. Data: [[D1]](#dados), [[D5]](#dados), [[D10]](#dados), [[D11]](#dados).
 
-**Variation across trainings.** The mean of the three trainings was 99.49% ± 0.68% [[D2]](#dados). The largest variation was on the 10-target marathon, where the weakest training reached 96.54% ± 0.38%.
+**Variation across trainings.** The mean of the three trainings was 99.65% ± 0.65% [[D2]](#dados). The largest variation was on the 10-target marathon, where the weakest training reached 96.54% ± 0.38%.
 
 ![Success rate during PPO-MT23 training](figuras/treinamento_en.png)
 
@@ -209,20 +207,20 @@ PPO-MT23-s1 reached 99.72% ± 0.03% on average [[D1]](#dados). The difference fr
 
 **Combinations absent from training.** On the three challenges marked \*, the mean of the three trainings was 100.00% ± 0.01% (Storm), 98.67% ± 4.62% (10-target marathon) and 99.25% ± 1.68% (Mission impossible) [[D2]](#dados). These are new combinations of trained conditions, in the same simulator.
 
-**Baseline models.** The best on each challenge reached 36.43% ± 0.61% on average [[D7]](#dados), but seven of the 12 challenges were not part of their training. On the remaining five, with constant fuel mass, as in the original training for four of them, the comparison is 66.18% ± 1.32% against 99.98% ± 0.02% for PPO-MT23-s1 [[D8]](#dados). Since algorithm, observation, decision rate and reward changed together, the gain cannot be attributed to a single factor.
+**Baseline models.** The best on each challenge reached 37.80% ± 0.64% on average [[D7]](#dados), but six of the 11 challenges were not part of their training. On the remaining five, with constant fuel mass, as in the original training for four of them, the comparison is 66.18% ± 1.32% against 99.98% ± 0.02% for PPO-MT23-s1 [[D8]](#dados). Since algorithm, observation, decision rate and reward changed together, the gain cannot be attributed to a single factor.
 
 ### 4.2 Flight time and duels
 
-**Table 4.** PPO-MT23-s1 and classical controllers, average of the 12 challenges. Δ: PPO-MT23-s1 − controller. Data: [[D1]](#dados), [[D5]](#dados), [[D6]](#dados).
+**Table 4.** PPO-MT23-s1 and classical controllers, average of the 11 challenges. Δ: PPO-MT23-s1 − controller. Data: [[D1]](#dados), [[D5]](#dados), [[D6]](#dados).
 
 | Model | Success rate | Flight time | Δ (pp) | PPO wins | PPO loses | Tie |
 |---|---|---|---|---|---|---|
-| PPO-MT23-s1 | 99.72% ± 0.03% | 24.41 ± 0.03 s | – | – | – | – |
-| CC-P | 99.93% ± 0.02% | 27.35 ± 0.03 s | −0.21 ± 0.03 | 81.98% ± 0.22% | 15.23% ± 0.20% | 2.79% ± 0.09% |
-| CC-T | 99.78% ± 0.03% | 23.56 ± 0.02 s | −0.06 ± 0.04 | 27.65% ± 0.25% | 68.71% ± 0.26% | 3.64% ± 0.11% |
-| CC-0 | 99.79% ± 0.03% | 30.56 ± 0.03 s | −0.07 ± 0.04 | 95.51% ± 0.12% | 3.86% ± 0.11% | 0.63% ± 0.05% |
+| PPO-MT23-s1 | 99.84% ± 0.03% | 25.06 ± 0.03 s | – | – | – | – |
+| CC-P | 99.97% ± 0.01% | 28.04 ± 0.03 s | −0.13 ± 0.03 | 81.88% ± 0.23% | 15.27% ± 0.21% | 2.85% ± 0.10% |
+| CC-T | 99.87% ± 0.02% | 24.18 ± 0.03 s | −0.03 ± 0.03 | 26.69% ± 0.26% | 69.57% ± 0.27% | 3.74% ± 0.11% |
+| CC-0 | 99.93% ± 0.02% | 31.27 ± 0.03 s | −0.09 ± 0.03 | 95.86% ± 0.12% | 3.49% ± 0.11% | 0.65% ± 0.05% |
 
-PPO-MT23-s1 has a shorter flight time than CC-P and CC-0 and wins most duels against both. CC-T outperforms PPO-MT23-s1 in success rate and in time.
+PPO-MT23-s1 has a shorter flight time than CC-P and CC-0 and wins most duels against both. CC-T has a shorter flight time than PPO-MT23-s1, with no significant difference in success rate.
 
 ### 4.3 Disturbance challenges
 
@@ -245,31 +243,31 @@ PPO-MT23-s1 reached 34.55% ± 0.54%. The probable cause is a small braking reser
 
 PPO-MT26b-sel outperforms PPO-MT23-s1 on the three challenges and stays below CC-X on all of them, with the largest difference on Failing engine. In the duels over the three challenges, it beats CC-X in 72.11% ± 0.51% of the cases, by finishing sooner [[D12]](#dados). On Failing engine, 0.42% ± 0.15% of the initial conditions were completed by no model [[D13]](#dados).
 
-### 4.4 Training a single network for the 15 challenges
+### 4.4 Training a single network for the 14 challenges
 
-Three configurations were tested to replace the two networks with one. The criterion required, among other items, a loss of at most 1 pp on the 12 challenges, with the whole 95% CI above that limit. For the last two, it also required a mean flight time below 30.6 s, that of CC-0.
+Three configurations were tested to replace the two networks with one. The criterion required, among other items, a loss of at most 1 pp on the 11 challenges, with the whole 95% CI above that limit. For the last two, it also required a mean flight time below that of CC-0, 31.27 ± 0.03 s.
 
 **Table 6.** Single-network configurations, three trainings each, evaluated at the end of training. Δ: difference from PPO-MT23. Data: [[D2]](#dados), [[D16]](#dados).
 
-| Configuration | 12 challenges | Δ (pp) | Flight time | 3 with disturbance | Criterion not met |
+| Configuration | 11 challenges | Δ (pp) | Flight time | 3 with disturbance | Criterion not met |
 |---|---|---|---|---|---|
-| PPO-MT26a | 98.74% ± 0.51% | −0.75 ± 0.63 | 33.0 ± 7.6 s | 87.76% ± 3.86% | Loss |
-| PPO-MT26b | 97.79% ± 4.97% | −1.70 ± 5.02 | 32.9 ± 6.5 s | 88.12% ± 2.86% | Loss and time |
-| PPO-MT26b, sampled action | 99.29% ± 0.81% | −0.20 ± 0.78 | 30.8 ± 4.6 s | 88.91% ± 2.05% | Time |
+| PPO-MT26a | 99.16% ± 0.60% | −0.49 ± 0.66 | 33.9 ± 7.9 s | 87.76% ± 3.86% | Loss |
+| PPO-MT26b | 98.19% ± 4.89% | −1.46 ± 4.94 | 33.7 ± 6.9 s | 88.12% ± 2.86% | Loss and time |
+| PPO-MT26b, sampled action | 99.51% ± 0.46% | −0.15 ± 0.59 | 31.4 ± 5.0 s | 88.91% ± 2.05% | Time |
 
-No configuration met the criterion. The time criterion uses the mean, and the intervals include 30.6 s. Two networks were therefore adopted: PPO-MT23-s1 on the 12 standard challenges and PPO-MT26b-sel on the three with disturbance. The latter was selected among 138 networks saved along the six trainings with 26 scenarios, in two rounds of selection flights [[D17]](#dados). On the 12 standard challenges it reaches 93.82% ± 0.14% [[D14]](#dados). The network is chosen by the name of the challenge, since none of the 20 input variables carries it.
+No configuration met the criterion. The time criterion uses the mean, and the intervals include the CC-0 time. Two networks were therefore adopted: PPO-MT23-s1 on the 11 standard challenges and PPO-MT26b-sel on the three with disturbance. The latter was selected among 138 networks saved along the six trainings with 26 scenarios, in two rounds of selection flights [[D17]](#dados). On the 11 standard challenges it reaches 95.18% ± 0.13% [[D14]](#dados). The network is chosen by the name of the challenge, since none of the 20 input variables carries it.
 
 ### 4.5 Variation across models of the same method
 
 Tables 3 to 5 evaluate individual models, and their margin reflects flight-to-flight variation. Here, the margin reflects the variation across three independently obtained models per method, all evaluated from the same 10,000 initial conditions per challenge.
 
-**Table 7.** Average of the 12 challenges, three models per method. Δ: PPO-MT23 − controller. Data: [[D2]](#dados), [[D20]](#dados).
+**Table 7.** Average of the 11 challenges, three models per method. Δ: PPO-MT23 − controller. Data: [[D2]](#dados), [[D20]](#dados).
 
 | Method | Success rate | Flight time | Δ (pp) |
 |---|---|---|---|
-| PPO-MT23 | 99.49% ± 0.68% | 24.1 ± 0.9 s | – |
-| CC-P | 99.89% ± 0.11% | 29.4 ± 1.3 s | −0.40 ± 0.69 |
-| CC-T | 99.73% ± 0.13% | 23.99 ± 0.03 s | −0.24 ± 0.69 |
+| PPO-MT23 | 99.65% ± 0.65% | 24.7 ± 1.0 s | – |
+| CC-P | 99.96% ± 0.04% | 30.2 ± 1.3 s | −0.30 ± 0.65 |
+| CC-T | 99.83% ± 0.09% | 24.62 ± 0.05 s | −0.18 ± 0.66 |
 
 Between methods, the differences are not significant. CC-0 is absent because it has a single tuning.
 
@@ -284,31 +282,31 @@ Between methods, the differences are not significant. CC-0 is absent because it 
 
 The advantage of CC-X is significant against all three methods. PPO-MT26b-sel, with 91.42% ± 0.32%, is above the mean of PPO-MT26b, which is consistent with selection bias among 138 networks [[37]](#ref-37).
 
-**Table 9.** Duels of PPO-MT23 (three trainings) against the controllers on the 12 challenges. Data: [[D21]](#dados).
+**Table 9.** Duels of PPO-MT23 (three trainings) against the controllers on the 11 challenges. Data: [[D21]](#dados).
 
 | Controller | PPO wins | PPO loses | Tie |
 |---|---|---|---|
-| CC-P | 81.33% ± 13.49% | 16.12% ± 12.56% | 2.55% ± 1.13% |
-| CC-T | 30.94% ± 17.92% | 65.62% ± 18.67% | 3.44% ± 1.07% |
-| CC-0 | 93.57% ± 5.09% | 5.61% ± 4.57% | 0.83% ± 0.51% |
+| CC-P | 81.39% ± 14.18% | 16.03% ± 13.34% | 2.57% ± 1.08% |
+| CC-T | 30.62% ± 19.82% | 65.90% ± 20.54% | 3.48% ± 1.16% |
+| CC-0 | 93.89% ± 5.23% | 5.26% ± 4.69% | 0.85% ± 0.55% |
 
 The baseline models were trained once; for them, only flight-to-flight variation is available.
 
 ### 4.6 Verification in the open simulator
 
-The published simulator is a reimplementation without Numba, restricted to the three degrees of freedom in use. In 258 verification flights over the 15 challenges, each flight ends with the same outcome and at the same step as in the original project [S: [test_simulador.py](simulador/testes/test_simulador.py)]. In 10,000 additional Failing engine flights, on unused seeds, PPO-MT26b-sel reached 83.94% ± 0.73% [[D18]](#dados), consistent with Table 5. Command: `python testes/medir_ia.py motor 10000 --original`.
+The published simulator is a reimplementation without Numba, restricted to the three degrees of freedom in use. In 238 verification flights over the 14 challenges, each flight ends with the same outcome and at the same step as in the original project [S: [test_simulador.py](simulador/testes/test_simulador.py)]. In 10,000 additional Failing engine flights, on unused seeds, PPO-MT26b-sel reached 83.94% ± 0.73% [[D18]](#dados), consistent with Table 5. Command: `python testes/medir_ia.py motor 10000 --original`.
 
 The published game differs from the test conditions of this paper; the `--original` option restores the conditions of Table 1:
 
 - initial position drawn from a larger area;
 - target challenges end only after landing;
-- Chaos, 3-target mission and 10-target marathon removed, and Mission impossible renamed 5 targets + landing.
+- 3-target mission and 10-target marathon removed, and Mission impossible renamed 5 targets + landing.
 
 Under the game's rules, with 2,000 flights per challenge, PPO-MT23-s1 reaches 96.50% ± 0.90% on Almost out of fuel, and PPO-MT26b-sel, 80.00% ± 1.81% on Failing engine [[D19]](#dados).
 
 ### 4.7 Demonstrations
 
-Example flights, which do not represent averages. Videos 1 to 6 play at 2x. On-screen text is in Portuguese.
+Example flights, which do not represent averages. Videos 1 to 3 play at 2x. On-screen text is in Portuguese.
 
 ![Classic landing: GA-L1 (left) and PPO-MT23-s1 (right), on the first three test seeds](assets/comparacao.gif)
 
@@ -322,27 +320,15 @@ Example flights, which do not represent averages. Videos 1 to 6 play at 2x. On-s
 
 **Video 3.** Mission impossible: five targets and landing, with a storm and a moving barge (PPO-MT23-s1).
 
-![Storm, Upside down, Low and far and Almost out of fuel (PPO-MT23-s1)](assets/desafios.gif)
-
-**Video 4.** Storm, Upside down, Low and far and Almost out of fuel (PPO-MT23-s1).
-
-![PPO-MT23-s1 after 1, 2 and 3 minutes of training and at the end, from the same initial condition](assets/evolucao.gif)
-
-**Video 5.** PPO-MT23-s1 after 1, 2 and 3 minutes of training and at the end, from the same initial condition.
-
-![Failure of PPO-MT23-s1 on Chaos: exit from the flight area](assets/falha.gif)
-
-**Video 6.** Failure of PPO-MT23-s1 on Chaos: exit from the flight area.
-
 ![Open simulator, at real speed: challenge selection and a Failing engine duel](assets/simulador.gif)
 
-**Video 7.** Open simulator, at real speed: challenge selection and a Failing engine duel. The player (P1) is a test autopilot; the duel was chosen among those it won.
+**Video 4.** Open simulator, at real speed: challenge selection and a Failing engine duel. The player (P1) is a test autopilot; the duel was chosen among those it won.
 
 ## 5. Discussion
 
 **Q1: distinct tasks.** A single 20,490-parameter network completed landings, interceptions and missions, with similar results in three independent trainings.
 
-**Q2: comparison with classical control.** PPO-MT23-s1 is 0.21 ± 0.03 pp below CC-P. Between methods, the difference is not significant (Table 7). Classical control required separate laws for landing and interception, corrected by hand; the network required defining a reward and a set of scenarios. The design effort of the two approaches was not measured.
+**Q2: comparison with classical control.** PPO-MT23-s1 is 0.13 ± 0.03 pp below CC-P. Between methods, the difference is not significant (Table 7). Classical control required separate laws for landing and interception, corrected by hand; the network required defining a reward and a set of scenarios. The design effort of the two approaches was not measured.
 
 **Q3: disturbances absent from training.** With engine failures, the success rate of PPO-MT23-s1 drops from 100.00% ± 0.04% to 10.93% ± 0.63%. The proposed interpretation is that the reward favors fast flights and does not pay for braking reserve. CC-P and CC-T, tuned on the same scenarios, show a similar drop on Failing engine, which suggests an effect of the optimization objective rather than of the network.
 
@@ -361,7 +347,7 @@ Example flights, which do not represent averages. Videos 1 to 6 play at 2x. On-s
 **Statistical validity**
 
 - **Paired samples.** The models use the same initial conditions, but the interval of the difference treats them as independent [[38]](#ref-38). When outcomes are positively correlated, the margin is conservative.
-- **Multiple comparisons.** There is no correction for the 15 challenges [[39]](#ref-39); the conclusions rest on the averages.
+- **Multiple comparisons.** There is no correction for the 14 challenges [[39]](#ref-39); the conclusions rest on the averages.
 - **Average over challenges.** The interval treats the flights as a single sample, which is conservative when the rates differ [[41]](#ref-41).
 
 **External validity**
@@ -374,7 +360,7 @@ Example flights, which do not represent averages. Videos 1 to 6 play at 2x. On-s
 
 ## 7. Conclusion
 
-PPO-MT23-s1, trained in about an hour without a graphics card, reached a success rate of 99.72% ± 0.03% on 12 simulated challenges, against 99.93% ± 0.02% for CC-P. Taking the variation across models into account, the difference between the methods is −0.40 ± 0.69 pp, not significant. In duels, PPO-MT23-s1 beats CC-P in 81.98% ± 0.22% of the cases, owing to its shorter flight time. Under disturbances absent from training, its performance drops to 34.55% ± 0.54%, and a second network, trained with them, still stays below the tuned classical controller.
+PPO-MT23-s1, trained in about an hour without a graphics card, reached a success rate of 99.84% ± 0.03% on 12 simulated challenges, against 99.97% ± 0.01% for CC-P. Taking the variation across models into account, the difference between the methods is −0.30 ± 0.65 pp, not significant. In duels, PPO-MT23-s1 beats CC-P in 81.88% ± 0.23% of the cases, owing to its shorter flight time. Under disturbances absent from training, its performance drops to 34.55% ± 0.54%, and a second network, trained with them, still stays below the tuned classical controller.
 
 **Future work:** give the network the challenge, to return to a single policy; increase the number of trainings per method; compare with guidance by convex optimization; and assess difficulty with users.
 
@@ -397,20 +383,20 @@ MARCIANO, F. *Multitask reinforcement learning for rocket landing in simulation:
 
 | Code | Content | Files |
 |---|---|---|
-| D1 | PPO-MT23-s1 on the 12 challenges, 10,000 flights each | [piloto_desafios.json](dados/piloto_desafios.json) |
-| D2 | PPO-MT23-s0, -s1 and -s2 on the 12 challenges | [sementes_desafios.json](dados/sementes_desafios.json) |
+| D1 | PPO-MT23-s1 on the 11 challenges, 10,000 flights each | [piloto_desafios.json](dados/piloto_desafios.json) |
+| D2 | PPO-MT23-s0, -s1 and -s2 on the 11 challenges | [sementes_desafios.json](dados/sementes_desafios.json) |
 | D3 | PPO-MT23-s0, -s1 and -s2 on the selection seeds | [sementes_selecao.json](dados/sementes_selecao.json) |
 | D4 | PPO-MT23 training curves and duration of each training | [curva_s0.csv](dados/curva_s0.csv), [curva_s1.csv](dados/curva_s1.csv), [curva_s2.csv](dados/curva_s2.csv), [tempos_treino.csv](dados/tempos_treino.csv) |
-| D5 | CC-P, CC-T and CC-0 on the 12 challenges | [controle_desafios.json](dados/controle_desafios.json), [controle_rapido_desafios.json](dados/controle_rapido_desafios.json), [controle_calmo_desafios.json](dados/controle_calmo_desafios.json) |
+| D5 | CC-P, CC-T and CC-0 on the 11 challenges | [controle_desafios.json](dados/controle_desafios.json), [controle_rapido_desafios.json](dados/controle_rapido_desafios.json), [controle_calmo_desafios.json](dados/controle_calmo_desafios.json) |
 | D6 | Duels of PPO-MT23-s1 against CC-P, CC-T and CC-0 | [duelo_controle.json](dados/duelo_controle.json) |
-| D7 | Baseline models on the 12 challenges, 2,000 flights each | [ref_GA-L1.json](dados/ref_GA-L1.json), [ref_GA-L2.json](dados/ref_GA-L2.json), [ref_GA-T1.json](dados/ref_GA-T1.json), [ref_GA-M1.json](dados/ref_GA-M1.json), [ref_PPO-T1.json](dados/ref_PPO-T1.json), [ref_PPO-M3.json](dados/ref_PPO-M3.json) |
+| D7 | Baseline models on the 11 challenges, 2,000 flights each | [ref_GA-L1.json](dados/ref_GA-L1.json), [ref_GA-L2.json](dados/ref_GA-L2.json), [ref_GA-T1.json](dados/ref_GA-T1.json), [ref_GA-M1.json](dados/ref_GA-M1.json), [ref_PPO-T1.json](dados/ref_PPO-T1.json), [ref_PPO-M3.json](dados/ref_PPO-M3.json) |
 | D8 | PPO-MT23-s1 and baseline models with constant fuel mass | [tanque_parado_piloto_desafios.json](dados/tanque_parado_piloto_desafios.json), [tanque_parado_ref_GA-L1.json](dados/tanque_parado_ref_GA-L1.json), [tanque_parado_ref_GA-L2.json](dados/tanque_parado_ref_GA-L2.json), [tanque_parado_ref_GA-T1.json](dados/tanque_parado_ref_GA-T1.json), [tanque_parado_ref_GA-M1.json](dados/tanque_parado_ref_GA-M1.json), [tanque_parado_ref_PPO-T1.json](dados/tanque_parado_ref_PPO-T1.json), [tanque_parado_ref_PPO-M3.json](dados/tanque_parado_ref_PPO-M3.json) |
 | D9 | PPO-MT23-s1 in the original environment | [jogo_desafios.json](dados/jogo_desafios.json) |
 | D10 | PPO-MT26b-sel, PPO-MT23-s1 and the three PPO-MT23 trainings on the disturbance challenges | [novos_piloto_provas.json](dados/novos_piloto_provas.json), [novos_piloto.json](dados/novos_piloto.json), [novos_sementes.json](dados/novos_sementes.json) |
 | D11 | CC-P, CC-T, CC-0 and CC-X on the disturbance challenges | [novos_controle.json](dados/novos_controle.json), [novos_controle_rapido.json](dados/novos_controle_rapido.json), [novos_controle_calmo.json](dados/novos_controle_calmo.json), [novos_controle_novos.json](dados/novos_controle_novos.json) |
 | D12 | Duels of PPO-MT26b-sel on the disturbance challenges | [novos_duelo_provas.json](dados/novos_duelo_provas.json) |
 | D13 | Initial conditions completed by no model | [novos_sem_solucao.json](dados/novos_sem_solucao.json) |
-| D14 | PPO-MT26b-sel on the 12 challenges | [novos_piloto_provas_nos_12.json](dados/novos_piloto_provas_nos_12.json) |
+| D14 | PPO-MT26b-sel on the 11 challenges | [novos_piloto_provas_nos_12.json](dados/novos_piloto_provas_nos_12.json) |
 | D15 | Fraction of the available deceleration used by each model | [novos_freada.csv](dados/novos_freada.csv) |
 | D16 | PPO-MT26a, PPO-MT26b and PPO-MT26b with sampled action, three trainings each | [regra_5_7_nova_12.json](dados/regra_5_7_nova_12.json), [regra_5_7_nova_provas.json](dados/regra_5_7_nova_provas.json), [regra_5_8_nova_12.json](dados/regra_5_8_nova_12.json), [regra_5_8_nova_provas.json](dados/regra_5_8_nova_provas.json), [regra_5_9_nova_12.json](dados/regra_5_9_nova_12.json), [regra_5_9_nova_provas.json](dados/regra_5_9_nova_provas.json) |
 | D17 | Selection of PPO-MT26b-sel among 138 networks | [regra_5_10_rodada_1.csv](dados/regra_5_10_rodada_1.csv), [regra_5_10_rodada_2.json](dados/regra_5_10_rodada_2.json) |

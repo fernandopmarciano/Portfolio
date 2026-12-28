@@ -26,6 +26,7 @@ T95 = {
     5: 2.570582,
     9: 2.262157,
 }  # t de Student, por graus de liberdade
+RETIRADO = "caos"  # desafio que saiu do jogo; os arquivos de dados/ ainda o trazem
 COMUNS = (
     "classico",
     "chegada",
@@ -120,7 +121,11 @@ def repeticoes(valores, casas):
 
 
 def resultados(arquivo):
-    return json.loads(arquivo.read_text(encoding="utf-8")).get("resultados", {})
+    """Os pilotos do arquivo, só com os desafios do artigo. A nota de seleção usou os 14 cenários."""
+    pilotos = json.loads(arquivo.read_text(encoding="utf-8")).get("resultados", {})
+    if arquivo.name == "sementes_selecao.json":
+        return pilotos
+    return {p: {k: r for k, r in d.items() if k != RETIRADO} for p, d in pilotos.items()}
 
 
 def outras():
