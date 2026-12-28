@@ -252,7 +252,7 @@ Três configurações foram testadas para substituir as duas redes por uma. O cr
 | Configuração | 11 desafios | Δ (p.p.) | Tempo de voo | 3 com perturbação | Critério não atendido |
 |---|---|---|---|---|---|
 | PPO-MT26a | 99,16% ± 0,60% | −0,49 ± 0,66 | 33,9 ± 7,9 s | 87,76% ± 3,86% | Perda |
-| PPO-MT26b | 98,19% ± 4,89% | −1,46 ± 4,94 | 33,7 ± 6,9 s | 88,12% ± 2,86% | Perda e tempo |
+| PPO-MT26b | 98,19% ± 4,89% | −1,46 ± 4,93 | 33,7 ± 6,9 s | 88,12% ± 2,86% | Perda e tempo |
 | PPO-MT26b, ação amostrada | 99,51% ± 0,46% | −0,15 ± 0,59 | 31,4 ± 5,0 s | 88,91% ± 2,05% | Tempo |
 
 Nenhuma configuração atendeu ao critério. O critério de tempo usa a média, e os intervalos incluem o tempo do CC-0. Adotaram-se, então, duas redes: PPO-MT23-s1 nos 11 desafios padrão e PPO-MT26b-sel nos três com perturbação. Esta foi selecionada entre 138 redes salvas ao longo dos seis treinos com 26 cenários, em duas rodadas de voos de seleção [[D17]](#dados). Nos 11 desafios padrão, ela obtém 95,18% ± 0,13% [[D14]](#dados). A rede é escolhida pelo nome do desafio, pois nenhuma das 20 variáveis de entrada o informa.

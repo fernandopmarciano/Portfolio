@@ -252,7 +252,7 @@ Three configurations were tested to replace the two networks with one. The crite
 | Configuration | 11 challenges | Δ (pp) | Flight time | 3 with disturbance | Criterion not met |
 |---|---|---|---|---|---|
 | PPO-MT26a | 99.16% ± 0.60% | −0.49 ± 0.66 | 33.9 ± 7.9 s | 87.76% ± 3.86% | Loss |
-| PPO-MT26b | 98.19% ± 4.89% | −1.46 ± 4.94 | 33.7 ± 6.9 s | 88.12% ± 2.86% | Loss and time |
+| PPO-MT26b | 98.19% ± 4.89% | −1.46 ± 4.93 | 33.7 ± 6.9 s | 88.12% ± 2.86% | Loss and time |
 | PPO-MT26b, sampled action | 99.51% ± 0.46% | −0.15 ± 0.59 | 31.4 ± 5.0 s | 88.91% ± 2.05% | Time |
 
 No configuration met the criterion. The time criterion uses the mean, and the intervals include the CC-0 time. Two networks were therefore adopted: PPO-MT23-s1 on the 11 standard challenges and PPO-MT26b-sel on the three with disturbance. The latter was selected among 138 networks saved along the six trainings with 26 scenarios, in two rounds of selection flights [[D17]](#dados). On the 11 standard challenges it reaches 95.18% ± 0.13% [[D14]](#dados). The network is chosen by the name of the challenge, since none of the 20 input variables carries it.
