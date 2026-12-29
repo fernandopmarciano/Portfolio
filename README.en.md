@@ -22,7 +22,7 @@
 
 | Project | What it does | Result |
 |---------|--------------|--------|
-| [AVTP — Fully Private Assistant](avtp/) | 100% local AI assistant (LLM, RAG, voice, 30+ custom tools) running on the user's own hardware | TTFT ~32-140 ms, ~37 tok/s on an RX 6600, speculative decoding +33.1% ± 3.2% on tool-calling tasks (95% CI), ~975 tests (E2E and security), cost of R$ 0/month |
+| [AVTP — Fully Private Assistant](avtp/README.en.md) | Assistant with a language model, search, voice and tools on the user's own computer | Qwen3-8B on an RX 6600: 34.85 ± 0.03 tokens/s in August and 6.64 ± 0.00 in December 2026, drop under investigation; fixed tool list: waiting time per turn from 6.86 ± 0.03 s to 0.49 ± 0.01 s (mean ± standard deviation between repetitions) |
 | [FM IA Solutions](fm-ia-solutions/) | AI platform with chatbot, TTS and admin panel | Digital products, 924+ structured prompts for professionals in several fields, compliant with the LGPD (Brazilian data protection law) |
 | [Hermes Telegram Bot](hermes-telegram-bot/) | Personal assistant on Telegram with expense tracking, calendar and automations | 12 skills, 8 cron jobs, 124 E2E tests, running 24/7 |
 

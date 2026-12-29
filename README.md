@@ -22,7 +22,7 @@
 
 | Projeto | O que faz | Resultado |
 |---------|-----------|-----------|
-| [AVTP — Assistente Totalmente Privado](avtp/) | Assistente de IA 100% local (LLM, RAG, voz, 30+ tools criadas) rodando no proprio hardware | TTFT ~32-140ms, ~37 tok/s em uma RX 6600, speculative decoding +33,1% ± 3,2% em tarefas com ferramentas (IC 95%), ~975 testes (e2e e de segurança), custo R$ 0/mes |
+| [AVTP — Assistente Totalmente Privado](avtp/) | Assistente com modelo de linguagem, busca, voz e ferramentas no próprio computador | Qwen3-8B em uma RX 6600: 34,85 ± 0,03 tokens/s em agosto e 6,64 ± 0,00 em dezembro de 2026, queda em investigação; lista fixa de ferramentas: espera por turno de 6,86 ± 0,03 s para 0,49 ± 0,01 s (média ± desvio-padrão entre repetições) |
 | [FM IA Solutions](fm-ia-solutions/) | Plataforma de IA com chatbot, TTS e painel administrativo | produtos, 924+ prompts estruturados para profissionais de diversas areas de atuacao, LGPD compliant |
 | [Hermes Telegram Bot](hermes-telegram-bot/) | Assistente pessoal no Telegram com controle financeiro, agenda e automações | 12 skills, 8 cron jobs, 124 testes E2E, operando 24/7 | Validado |
 
