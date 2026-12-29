@@ -8,10 +8,6 @@
    "classico": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 10.05,
     "segundos_dp": 1.78,
     "toque_m_s": 2.11,
@@ -28,10 +24,6 @@
    "chegada": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 12.26,
     "segundos_dp": 1.26,
     "toque_m_s": 2.11,
@@ -48,10 +40,6 @@
    "rasante": {
     "n": 10000,
     "sucesso": 99.84,
-    "ic95": [
-     99.74,
-     99.9
-    ],
     "segundos": 10.12,
     "segundos_dp": 1.38,
     "toque_m_s": 2.09,
@@ -72,10 +60,6 @@
    "tempestade": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 12.28,
     "segundos_dp": 1.24,
     "toque_m_s": 2.11,
@@ -92,10 +76,6 @@
    "cambalhota": {
     "n": 10000,
     "sucesso": 97.86,
-    "ic95": [
-     97.56,
-     98.13
-    ],
     "segundos": 16.12,
     "segundos_dp": 1.8,
     "toque_m_s": 2.1,
@@ -116,10 +96,6 @@
    "deriva": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 12.44,
     "segundos_dp": 1.66,
     "toque_m_s": 2.11,
@@ -136,10 +112,6 @@
    "tanque": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 9.26,
     "segundos_dp": 1.01,
     "toque_m_s": 2.63,
@@ -156,10 +128,6 @@
    "alvo": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 7.13,
     "segundos_dp": 1.98,
     "toque_m_s": 16.74,
@@ -176,10 +144,6 @@
    "missao3": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 38.17,
     "segundos_dp": 5.96,
     "toque_m_s": 2.09,
@@ -196,10 +160,6 @@
    "maratona": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 89.46,
     "segundos_dp": 9.18,
     "toque_m_s": 2.12,
@@ -216,10 +176,6 @@
    "impossivel": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 53.26,
     "segundos_dp": 7.55,
     "toque_m_s": 2.06,
@@ -236,10 +192,6 @@
    "caos": {
     "n": 10000,
     "sucesso": 98.39,
-    "ic95": [
-     98.12,
-     98.62
-    ],
     "segundos": 17.29,
     "segundos_dp": 4.64,
     "toque_m_s": 2.11,
@@ -263,10 +215,6 @@
    "classico": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 9.51,
     "segundos_dp": 1.69,
     "toque_m_s": 1.76,
@@ -283,10 +231,6 @@
    "chegada": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 11.79,
     "segundos_dp": 1.2,
     "toque_m_s": 1.74,
@@ -303,10 +247,6 @@
    "rasante": {
     "n": 10000,
     "sucesso": 99.98,
-    "ic95": [
-     99.93,
-     99.99
-    ],
     "segundos": 10.25,
     "segundos_dp": 2.01,
     "toque_m_s": 1.8,
@@ -325,10 +265,6 @@
    "tempestade": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 11.83,
     "segundos_dp": 1.22,
     "toque_m_s": 1.74,
@@ -345,10 +281,6 @@
    "cambalhota": {
     "n": 10000,
     "sucesso": 98.73,
-    "ic95": [
-     98.49,
-     98.93
-    ],
     "segundos": 15.58,
     "segundos_dp": 2.26,
     "toque_m_s": 1.75,
@@ -369,10 +301,6 @@
    "deriva": {
     "n": 10000,
     "sucesso": 99.98,
-    "ic95": [
-     99.93,
-     99.99
-    ],
     "segundos": 11.9,
     "segundos_dp": 1.42,
     "toque_m_s": 1.74,
@@ -391,10 +319,6 @@
    "tanque": {
     "n": 10000,
     "sucesso": 99.85,
-    "ic95": [
-     99.75,
-     99.91
-    ],
     "segundos": 8.72,
     "segundos_dp": 1.16,
     "toque_m_s": 2.88,
@@ -413,10 +337,6 @@
    "alvo": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 7.06,
     "segundos_dp": 1.96,
     "toque_m_s": 14.5,
@@ -433,10 +353,6 @@
    "missao3": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 38.69,
     "segundos_dp": 6.39,
     "toque_m_s": 1.79,
@@ -453,10 +369,6 @@
    "maratona": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 91.48,
     "segundos_dp": 9.58,
     "toque_m_s": 1.92,
@@ -473,10 +385,6 @@
    "impossivel": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 54.21,
     "segundos_dp": 8.04,
     "toque_m_s": 1.86,
@@ -493,10 +401,6 @@
    "caos": {
     "n": 10000,
     "sucesso": 98.81,
-    "ic95": [
-     98.58,
-     99.0
-    ],
     "segundos": 16.69,
     "segundos_dp": 4.57,
     "toque_m_s": 1.84,
@@ -520,10 +424,6 @@
    "classico": {
     "n": 10000,
     "sucesso": 99.99,
-    "ic95": [
-     99.94,
-     100.0
-    ],
     "segundos": 10.06,
     "segundos_dp": 1.72,
     "toque_m_s": 1.74,
@@ -542,10 +442,6 @@
    "chegada": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 12.38,
     "segundos_dp": 1.46,
     "toque_m_s": 1.74,
@@ -562,10 +458,6 @@
    "rasante": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 9.71,
     "segundos_dp": 1.53,
     "toque_m_s": 1.72,
@@ -582,10 +474,6 @@
    "tempestade": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 12.37,
     "segundos_dp": 1.42,
     "toque_m_s": 1.73,
@@ -602,10 +490,6 @@
    "cambalhota": {
     "n": 10000,
     "sucesso": 98.21,
-    "ic95": [
-     97.93,
-     98.45
-    ],
     "segundos": 16.0,
     "segundos_dp": 1.79,
     "toque_m_s": 1.74,
@@ -626,10 +510,6 @@
    "deriva": {
     "n": 10000,
     "sucesso": 99.99,
-    "ic95": [
-     99.94,
-     100.0
-    ],
     "segundos": 12.55,
     "segundos_dp": 1.85,
     "toque_m_s": 1.73,
@@ -648,10 +528,6 @@
    "tanque": {
     "n": 10000,
     "sucesso": 99.93,
-    "ic95": [
-     99.86,
-     99.97
-    ],
     "segundos": 9.32,
     "segundos_dp": 0.96,
     "toque_m_s": 2.76,
@@ -670,10 +546,6 @@
    "alvo": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 7.17,
     "segundos_dp": 1.99,
     "toque_m_s": 16.39,
@@ -690,10 +562,6 @@
    "missao3": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 38.02,
     "segundos_dp": 6.01,
     "toque_m_s": 1.73,
@@ -710,10 +578,6 @@
    "maratona": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 90.0,
     "segundos_dp": 9.22,
     "toque_m_s": 1.82,
@@ -730,10 +594,6 @@
    "impossivel": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 53.28,
     "segundos_dp": 7.61,
     "toque_m_s": 1.73,
@@ -750,10 +610,6 @@
    "caos": {
     "n": 10000,
     "sucesso": 98.67,
-    "ic95": [
-     98.43,
-     98.88
-    ],
     "segundos": 17.11,
     "segundos_dp": 4.57,
     "toque_m_s": 1.78,

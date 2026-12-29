@@ -3,12 +3,12 @@
     pip install matplotlib
     python figuras.py
 
-As barras e a faixa são o IC 95%, calculado pelas funções de conferir.py.
+As barras e a faixa são o desvio-padrão entre treinos ou ajustes independentes do mesmo método.
 """
 
 import csv
-import math
 import re
+from statistics import mean, stdev
 
 import matplotlib
 
@@ -49,9 +49,9 @@ TEXTO = {
         "decisoes": "Decisões de treinamento (milhões)",
         "pontos": "Diferença (pontos percentuais)",
         "referencia": "Melhor modelo de referência",
-        "treino": "Treinos s0, s1 e s2",
+        "treino": "Treinos t0 a t9",
         "media": "Média",
-        "faixa": "IC 95% da média",
+        "faixa": "Média ± desvio-padrão",
     },
     "en": {
         "sucesso": "Success rate by challenge",
@@ -61,17 +61,17 @@ TEXTO = {
         "decisoes": "Training decisions (millions)",
         "pontos": "Difference (percentage points)",
         "referencia": "Best baseline model",
-        "treino": "Trainings s0, s1 and s2",
+        "treino": "Trainings t0 to t9",
         "media": "Mean",
-        "faixa": "95% CI of the mean",
+        "faixa": "Mean ± standard deviation",
     },
 }
 
 METODO = {
     "pt": {
-        "titulo": "Método: treinamento, seleção e avaliação",
-        "a": "(a) Treinamento da política",
-        "b": "(b) Seleção e avaliação",
+        "titulo": "Método: treino, teste e validação",
+        "a": "(a) Treino da política",
+        "b": "(b) Teste e validação",
         "simulador": ("Simulador", "1.024 foguetes em paralelo\n23 cenários, com peso\n0,25 + 4p(1 − p)"),
         "rede": "Política (ator)",
         "acao": ("Ação", "5 níveis de motor ×\n5 níveis de rotação,\n10 vezes por segundo"),
@@ -80,17 +80,17 @@ METODO = {
         "comando": "comando aplicado ao foguete",
         "recompensa": "recompensa",
         "pesos": "atualização\ndos pesos",
-        "treino": ("Três treinos", "PPO-MT23-s0, -s1 e -s2\nsementes < 1.000.000"),
-        "selecao": ("Seleção", "maior nota: PPO-MT23-s1\nsementes de 1.000.000\na 1.999.999"),
+        "treino": ("Dez treinos", "PPO-MT23-t0 a -t9\nsementes < 1.000.000"),
+        "selecao": ("Teste", "maior nota: PPO-MT23-t0\nsementes de 1.000.000\na 1.999.999"),
         "ajuste": ("Três ajustes", "controle clássico,\n38 ganhos, CMA-ES"),
         "ccp": ("CC-P", "melhores ganhos de pouso\ne de interceptação"),
-        "teste": ("Teste", "11 desafios\n10.000 voos por desafio\nsementes ≥ 2.000.000\nmesmas condições iniciais"),
-        "medida": ("Medidas", "taxa de sucesso,\ntempo de voo e duelo\nestimativa ± IC 95%"),
+        "teste": ("Validação", "11 desafios\n10.000 voos por desafio\nsementes ≥ 2.000.000\nmesmas condições iniciais"),
+        "medida": ("Medidas", "taxa de sucesso,\ntempo de voo e duelo\nmédia ± desvio-padrão"),
     },
     "en": {
-        "titulo": "Method: training, selection and evaluation",
+        "titulo": "Method: training, testing and validation",
         "a": "(a) Policy training",
-        "b": "(b) Selection and evaluation",
+        "b": "(b) Testing and validation",
         "simulador": ("Simulator", "1,024 rockets in parallel\n23 scenarios, weighted by\n0.25 + 4p(1 − p)"),
         "rede": "Policy (actor)",
         "acao": ("Action", "5 throttle levels ×\n5 rotation levels,\n10 times per second"),
@@ -99,19 +99,25 @@ METODO = {
         "comando": "command applied to the rocket",
         "recompensa": "reward",
         "pesos": "weight\nupdate",
-        "treino": ("Three trainings", "PPO-MT23-s0, -s1 and -s2\nseeds < 1,000,000"),
-        "selecao": ("Selection", "highest score: PPO-MT23-s1\nseeds from 1,000,000\nto 1,999,999"),
+        "treino": ("Ten trainings", "PPO-MT23-t0 to -t9\nseeds < 1,000,000"),
+        "selecao": ("Test", "highest score: PPO-MT23-t0\nseeds from 1,000,000\nto 1,999,999"),
         "ajuste": ("Three tunings", "classical control,\n38 gains, CMA-ES"),
         "ccp": ("CC-P", "best landing and\ninterception gains"),
-        "teste": ("Test", "11 challenges\n10,000 flights per challenge\nseeds ≥ 2,000,000\nsame initial conditions"),
-        "medida": ("Measurements", "success rate,\nflight time and duel\nestimate ± 95% CI"),
+        "teste": ("Validation", "11 challenges\n10,000 flights per challenge\nseeds ≥ 2,000,000\nsame initial conditions"),
+        "medida": ("Measurements", "success rate,\nflight time and duel\nmean ± std. deviation"),
     },
 }  # fmt: skip
 
 
 def contas(arquivo):
-    piloto = next(iter(c.resultados(DADOS / arquivo).values()))
-    return {k: (round(r["sucesso"] * r["n"] / 100), r["n"]) for k, r in piloto.items()}
+    """{desafio: (voos concluídos, voos)} de um modelo só."""
+    return c.contas(next(iter(c.resultados(DADOS / arquivo).values())))
+
+
+def taxas(arquivo):
+    """{desafio: [taxa de cada treino ou ajuste do método]}."""
+    (grupo,) = c.grupos(c.resultados(DADOS / arquivo))
+    return {k: [m[k]["sucesso"] for m in grupo] for k in grupo[0]}
 
 
 def numero(texto, lingua):
@@ -138,10 +144,10 @@ def nova(altura, titulo):
     return fig
 
 
-def ponto(ax, x, y, baixo, alto, cor, marca="o"):
+def ponto(ax, x, y, erro, cor, marca="o"):
     ax.errorbar(
-        x, y, xerr=[[max(0, x - baixo)], [max(0, alto - x)]], fmt=marca, color=cor, ms=6.5,
-        mec="white", mew=0.8, lw=1.6, capsize=3.5, capthick=1.6, zorder=3, clip_on=False,
+        x, y, xerr=erro, fmt=marca, color=cor, ms=6.5, mec="white", mew=0.8, lw=1.6, capsize=3.5,
+        capthick=1.6, zorder=3, clip_on=False,
     )  # fmt: skip
 
 
@@ -149,14 +155,14 @@ def sucesso(lingua):
     t = TEXTO[lingua]
     i = lingua == "en"
     ref = {nome: contas(f"ref_{nome}.json") for nome in REFERENCIA}
-    ppo, cc = contas("piloto_desafios.json"), contas("controle_desafios.json")
+    ppo, cc = taxas("treinos_validacao.json"), taxas("controle_ajustes.json")
     fig = nova(6.6, t["sucesso"])
     ax = eixos(fig, (0.165, 0.085, 0.37, 0.79), "x")
     ax.set_xlim(0, 100)
     ax.set_ylim(len(PADRAO) - 0.5, -0.5)
     ax.set_yticks(range(len(PADRAO)), [n[i] for n in PADRAO.values()], color=TINTA)
     ax.set_xlabel(t["taxa"], color=TINTA)
-    for x, nome, cor in ((1.18, "PPO-MT23-s1", AZUL), (1.53, "CC-P", LARANJA)):
+    for x, nome, cor in ((1.18, "PPO-MT23", AZUL), (1.53, "CC-P", LARANJA)):
         ax.text(x, -0.75, nome, transform=ax.get_yaxis_transform(), color=cor, ha="center",
                 va="bottom", fontweight="bold")  # fmt: skip
     ax.text(1.93, -0.75, t["referencia"], transform=ax.get_yaxis_transform(), color=APAGADO,
@@ -164,16 +170,12 @@ def sucesso(lingua):
     for y, k in enumerate(PADRAO):
         nome = max(ref, key=lambda m: ref[m][k][0])
         zerado = ref[nome][k][0] == 0
-        for conta, cor, marca, dy in (
-            (ref[nome][k], CINZA, "D", 0.26),
-            (cc[k], LARANJA, "s", 0.0),
-            (ppo[k], AZUL, "o", -0.26),
-        ):
-            p, baixo, alto = c.wilson(*conta)
-            ponto(ax, p, y + dy, baixo, alto, cor, marca)
+        ponto(ax, c.taxa(ref[nome][k]), y + 0.26, None, CINZA, "D")
+        ponto(ax, mean(cc[k]), y, stdev(cc[k]), LARANJA, "s")
+        ponto(ax, mean(ppo[k]), y - 0.26, stdev(ppo[k]), AZUL)
         onde = dict(transform=ax.get_yaxis_transform(), va="center", ha="center", color=TINTA)
-        ax.text(1.18, y, numero(c.percentual(*ppo[k]), lingua), **onde)
-        ax.text(1.53, y, numero(c.percentual(*cc[k]), lingua), **onde)
+        ax.text(1.18, y, numero(c.media_dp(ppo[k]), lingua), **onde)
+        ax.text(1.53, y, numero(c.media_dp(cc[k]), lingua), **onde)
         antigo = numero(c.percentual(*ref[nome][k]), lingua)
         ax.text(1.93, y, antigo + ("" if zerado else f" ({nome})"), **onde)
     fig.savefig(SAIDA / f"sucesso_{lingua}.png")
@@ -182,28 +184,27 @@ def sucesso(lingua):
 
 def curva(lingua):
     t, treinos = TEXTO[lingua], []
-    for s in range(3):
-        with open(DADOS / f"curva_s{s}.csv", encoding="utf-8") as f:
+    for s in range(10):
+        with open(DADOS / f"treinos_curva_t{s}.csv", encoding="utf-8") as f:
             treinos.append(
                 [(float(r["decisoes"]) / 1e6, 100 * float(r["nota"])) for r in csv.DictReader(f)]
             )
     x = [p[0] for p in treinos[0][: min(map(len, treinos))]]
-    medidas = [c.media_dp([tr[k][1] for tr in treinos]) for k in range(len(x))]
-    raio = [c.T95[2] * dp / math.sqrt(3) for _, dp in medidas]
-    media = [m for m, _ in medidas]
+    media = [mean(tr[k][1] for tr in treinos) for k in range(len(x))]
+    desvio = [stdev(tr[k][1] for tr in treinos) for k in range(len(x))]
     fig = nova(4.6, t["curva"])
     ax = eixos(fig, (0.075, 0.125, 0.9, 0.765), "y")
     ax.fill_between(
-        x, [max(0, m - r) for m, r in zip(media, raio)],
-        [min(100, m + r) for m, r in zip(media, raio)], color=AZUL, alpha=0.15, lw=0,
+        x, [max(0, m - d) for m, d in zip(media, desvio)],
+        [min(100, m + d) for m, d in zip(media, desvio)], color=AZUL, alpha=0.15, lw=0,
         label=t["faixa"],
     )  # fmt: skip
     for k, tr in enumerate(treinos):
         ax.plot(
             *zip(*tr[: len(x)]),
             color=AZUL,
-            lw=0.9,
-            alpha=0.5,
+            lw=0.8,
+            alpha=0.35,
             label=t["treino"] if k == 0 else None,
         )
     ax.plot(x, media, color=AZUL, lw=2.2, label=t["media"])
@@ -220,13 +221,13 @@ def diferenca(lingua):
     t, i = TEXTO[lingua], lingua == "en"
     fig = nova(6.3, t["diferenca"])
     paineis = (
-        (PADRAO, "controle_desafios.json", "piloto_desafios.json", (0.165, 0.375, 0.64, 0.50),
-         "(a) PPO-MT23-s1 − CC-P", (-1.5, 0.5)),
-        (PERTURBACAO, "novos_controle_novos.json", "novos_piloto_provas.json",
-         (0.165, 0.095, 0.64, 0.17), "(b) PPO-MT26b-sel − CC-X", (-18, 6)),
+        (PADRAO, "controle_ajustes.json", "treinos_validacao.json", (0.165, 0.375, 0.64, 0.50),
+         "(a) PPO-MT23 − CC-P", (-3.25, 0.75)),
+        (PERTURBACAO, "novos_controle_ajustes.json", "novos_provas_treinos_09995.json",
+         (0.165, 0.095, 0.64, 0.17), "(b) PPO-MT26b − CC-X", (-18, 6)),
     )  # fmt: skip
     for nomes, de, para, onde, titulo, limites in paineis:
-        a, b = contas(de), contas(para)
+        a, b = taxas(de), taxas(para)
         ax = eixos(fig, onde, "x")
         ax.axvline(0, color=APAGADO, lw=1)
         ax.set_xlim(*limites)
@@ -234,12 +235,9 @@ def diferenca(lingua):
         ax.set_yticks(range(len(nomes)), [n[i] for n in nomes.values()], color=TINTA)
         ax.set_title(titulo, fontsize=10.5, color=TINTA, loc="left")
         for y, k in enumerate(nomes):
-            (pa, la, ha), (pb, lb, hb) = c.wilson(*a[k]), c.wilson(*b[k])
-            d = pb - pa
-            ponto(
-                ax, d, y, d - math.hypot(pb - lb, ha - pa), d + math.hypot(hb - pb, pa - la), AZUL
-            )
-            ax.text(1.03, y, numero(c.newcombe(a[k], b[k]), lingua), va="center", color=TINTA,
+            d = mean(b[k]) - mean(a[k])
+            ponto(ax, d, y, stdev(b[k]), AZUL)
+            ax.text(1.03, y, numero(c.texto(d, 2, "+"), lingua), va="center", color=TINTA,
                     transform=ax.get_yaxis_transform())  # fmt: skip
         ax.locator_params(axis="x", nbins=7)
         ax.xaxis.set_major_formatter(lambda v, _: numero(f"{v:.1f}", lingua))
@@ -314,7 +312,7 @@ def metodo(lingua):
     seta(ax, (5.35, 4.0), (5.35, 4.62))
     ax.text(5.42, 4.17, t["pesos"].replace("\n", " "), va="center", **(legenda | {"ha": "left"}))
 
-    # (b) dos treinos e ajustes ao teste
+    # (b) dos treinos e ajustes à validação
     caixa(ax, 0.3, 1.55, 2.1, 1.05, t["treino"], AZUL)
     caixa(ax, 2.8, 1.55, 2.1, 1.05, t["selecao"], AZUL)
     caixa(ax, 0.3, 0.25, 2.1, 1.05, t["ajuste"], LARANJA)

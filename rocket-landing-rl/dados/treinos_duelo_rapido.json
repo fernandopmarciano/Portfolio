@@ -1,0 +1,748 @@
+{
+ "motor": "rapido",
+ "regras": "atuais",
+ "voos": 10000,
+ "semente": 2000000,
+ "resultados": {
+  "PPO-MT23-t0 x rapido": {
+   "classico": {
+    "n": 10000,
+    "sucesso": 0.13,
+    "derrotas": 9884,
+    "empates": 103
+   },
+   "chegada": {
+    "n": 10000,
+    "sucesso": 40.83,
+    "derrotas": 5256,
+    "empates": 661
+   },
+   "rasante": {
+    "n": 10000,
+    "sucesso": 45.33,
+    "derrotas": 4809,
+    "empates": 658
+   },
+   "tempestade": {
+    "n": 10000,
+    "sucesso": 39.74,
+    "derrotas": 5341,
+    "empates": 685
+   },
+   "cambalhota": {
+    "n": 10000,
+    "sucesso": 8.03,
+    "derrotas": 9090,
+    "empates": 107
+   },
+   "deriva": {
+    "n": 10000,
+    "sucesso": 40.27,
+    "derrotas": 5283,
+    "empates": 690
+   },
+   "tanque": {
+    "n": 10000,
+    "sucesso": 20.19,
+    "derrotas": 7632,
+    "empates": 349
+   },
+   "alvo": {
+    "n": 10000,
+    "sucesso": 63.98,
+    "derrotas": 2480,
+    "empates": 1122
+   },
+   "missao3": {
+    "n": 10000,
+    "sucesso": 62.59,
+    "derrotas": 3493,
+    "empates": 248
+   },
+   "maratona": {
+    "n": 10000,
+    "sucesso": 56.34,
+    "derrotas": 4210,
+    "empates": 156
+   },
+   "impossivel": {
+    "n": 10000,
+    "sucesso": 60.37,
+    "derrotas": 3756,
+    "empates": 207
+   },
+   "caos": {
+    "n": 10000,
+    "sucesso": 40.97,
+    "derrotas": 5561,
+    "empates": 342
+   }
+  },
+  "PPO-MT23-t1 x rapido": {
+   "classico": {
+    "n": 10000,
+    "sucesso": 0.02,
+    "derrotas": 9997,
+    "empates": 1
+   },
+   "chegada": {
+    "n": 10000,
+    "sucesso": 37.08,
+    "derrotas": 5692,
+    "empates": 600
+   },
+   "rasante": {
+    "n": 10000,
+    "sucesso": 54.34,
+    "derrotas": 3850,
+    "empates": 716
+   },
+   "tempestade": {
+    "n": 10000,
+    "sucesso": 36.18,
+    "derrotas": 5762,
+    "empates": 620
+   },
+   "cambalhota": {
+    "n": 10000,
+    "sucesso": 7.48,
+    "derrotas": 9204,
+    "empates": 48
+   },
+   "deriva": {
+    "n": 10000,
+    "sucesso": 36.54,
+    "derrotas": 5752,
+    "empates": 594
+   },
+   "tanque": {
+    "n": 10000,
+    "sucesso": 15.7,
+    "derrotas": 8116,
+    "empates": 314
+   },
+   "alvo": {
+    "n": 10000,
+    "sucesso": 30.01,
+    "derrotas": 5925,
+    "empates": 1074
+   },
+   "missao3": {
+    "n": 10000,
+    "sucesso": 59.86,
+    "derrotas": 3782,
+    "empates": 232
+   },
+   "maratona": {
+    "n": 10000,
+    "sucesso": 46.65,
+    "derrotas": 5190,
+    "empates": 145
+   },
+   "impossivel": {
+    "n": 10000,
+    "sucesso": 56.06,
+    "derrotas": 4225,
+    "empates": 169
+   },
+   "caos": {
+    "n": 10000,
+    "sucesso": 37.24,
+    "derrotas": 5997,
+    "empates": 279
+   }
+  },
+  "PPO-MT23-t2 x rapido": {
+   "classico": {
+    "n": 10000,
+    "sucesso": 0.01,
+    "derrotas": 9997,
+    "empates": 2
+   },
+   "chegada": {
+    "n": 10000,
+    "sucesso": 24.22,
+    "derrotas": 7046,
+    "empates": 532
+   },
+   "rasante": {
+    "n": 10000,
+    "sucesso": 14.45,
+    "derrotas": 8377,
+    "empates": 178
+   },
+   "tempestade": {
+    "n": 10000,
+    "sucesso": 23.49,
+    "derrotas": 7165,
+    "empates": 486
+   },
+   "cambalhota": {
+    "n": 10000,
+    "sucesso": 6.56,
+    "derrotas": 9300,
+    "empates": 44
+   },
+   "deriva": {
+    "n": 10000,
+    "sucesso": 25.55,
+    "derrotas": 7001,
+    "empates": 444
+   },
+   "tanque": {
+    "n": 10000,
+    "sucesso": 22.19,
+    "derrotas": 7448,
+    "empates": 333
+   },
+   "alvo": {
+    "n": 10000,
+    "sucesso": 8.19,
+    "derrotas": 8538,
+    "empates": 643
+   },
+   "missao3": {
+    "n": 10000,
+    "sucesso": 56.64,
+    "derrotas": 4104,
+    "empates": 232
+   },
+   "maratona": {
+    "n": 10000,
+    "sucesso": 45.3,
+    "derrotas": 5328,
+    "empates": 142
+   },
+   "impossivel": {
+    "n": 10000,
+    "sucesso": 52.43,
+    "derrotas": 4556,
+    "empates": 201
+   },
+   "caos": {
+    "n": 10000,
+    "sucesso": 32.4,
+    "derrotas": 6457,
+    "empates": 303
+   }
+  },
+  "PPO-MT23-t3 x rapido": {
+   "classico": {
+    "n": 10000,
+    "sucesso": 0.01,
+    "derrotas": 9972,
+    "empates": 27
+   },
+   "chegada": {
+    "n": 10000,
+    "sucesso": 45.57,
+    "derrotas": 4646,
+    "empates": 797
+   },
+   "rasante": {
+    "n": 10000,
+    "sucesso": 20.49,
+    "derrotas": 7530,
+    "empates": 421
+   },
+   "tempestade": {
+    "n": 10000,
+    "sucesso": 44.28,
+    "derrotas": 4784,
+    "empates": 788
+   },
+   "cambalhota": {
+    "n": 10000,
+    "sucesso": 7.36,
+    "derrotas": 9184,
+    "empates": 80
+   },
+   "deriva": {
+    "n": 10000,
+    "sucesso": 44.03,
+    "derrotas": 4845,
+    "empates": 752
+   },
+   "tanque": {
+    "n": 10000,
+    "sucesso": 6.4,
+    "derrotas": 9054,
+    "empates": 306
+   },
+   "alvo": {
+    "n": 10000,
+    "sucesso": 44.7,
+    "derrotas": 4442,
+    "empates": 1088
+   },
+   "missao3": {
+    "n": 10000,
+    "sucesso": 65.6,
+    "derrotas": 3201,
+    "empates": 239
+   },
+   "maratona": {
+    "n": 10000,
+    "sucesso": 56.16,
+    "derrotas": 4244,
+    "empates": 140
+   },
+   "impossivel": {
+    "n": 10000,
+    "sucesso": 62.27,
+    "derrotas": 3618,
+    "empates": 155
+   },
+   "caos": {
+    "n": 10000,
+    "sucesso": 30.39,
+    "derrotas": 6636,
+    "empates": 325
+   }
+  },
+  "PPO-MT23-t4 x rapido": {
+   "classico": {
+    "n": 10000,
+    "sucesso": 0.16,
+    "derrotas": 9888,
+    "empates": 96
+   },
+   "chegada": {
+    "n": 10000,
+    "sucesso": 42.42,
+    "derrotas": 5138,
+    "empates": 620
+   },
+   "rasante": {
+    "n": 10000,
+    "sucesso": 46.18,
+    "derrotas": 4924,
+    "empates": 458
+   },
+   "tempestade": {
+    "n": 10000,
+    "sucesso": 41.63,
+    "derrotas": 5193,
+    "empates": 644
+   },
+   "cambalhota": {
+    "n": 10000,
+    "sucesso": 7.73,
+    "derrotas": 9146,
+    "empates": 81
+   },
+   "deriva": {
+    "n": 10000,
+    "sucesso": 42.15,
+    "derrotas": 5236,
+    "empates": 549
+   },
+   "tanque": {
+    "n": 10000,
+    "sucesso": 13.74,
+    "derrotas": 8224,
+    "empates": 402
+   },
+   "alvo": {
+    "n": 10000,
+    "sucesso": 39.94,
+    "derrotas": 5260,
+    "empates": 746
+   },
+   "missao3": {
+    "n": 10000,
+    "sucesso": 65.46,
+    "derrotas": 3225,
+    "empates": 229
+   },
+   "maratona": {
+    "n": 10000,
+    "sucesso": 41.02,
+    "derrotas": 5767,
+    "empates": 131
+   },
+   "impossivel": {
+    "n": 10000,
+    "sucesso": 54.28,
+    "derrotas": 4388,
+    "empates": 184
+   },
+   "caos": {
+    "n": 10000,
+    "sucesso": 36.42,
+    "derrotas": 6068,
+    "empates": 290
+   }
+  },
+  "PPO-MT23-t5 x rapido": {
+   "classico": {
+    "n": 10000,
+    "sucesso": 0.07,
+    "derrotas": 9923,
+    "empates": 70
+   },
+   "chegada": {
+    "n": 10000,
+    "sucesso": 48.78,
+    "derrotas": 4403,
+    "empates": 719
+   },
+   "rasante": {
+    "n": 10000,
+    "sucesso": 32.98,
+    "derrotas": 5937,
+    "empates": 765
+   },
+   "tempestade": {
+    "n": 10000,
+    "sucesso": 47.3,
+    "derrotas": 4531,
+    "empates": 739
+   },
+   "cambalhota": {
+    "n": 10000,
+    "sucesso": 8.04,
+    "derrotas": 9089,
+    "empates": 107
+   },
+   "deriva": {
+    "n": 10000,
+    "sucesso": 47.87,
+    "derrotas": 4555,
+    "empates": 658
+   },
+   "tanque": {
+    "n": 10000,
+    "sucesso": 18.99,
+    "derrotas": 7782,
+    "empates": 319
+   },
+   "alvo": {
+    "n": 10000,
+    "sucesso": 41.62,
+    "derrotas": 4801,
+    "empates": 1037
+   },
+   "missao3": {
+    "n": 10000,
+    "sucesso": 56.92,
+    "derrotas": 4068,
+    "empates": 240
+   },
+   "maratona": {
+    "n": 10000,
+    "sucesso": 36.13,
+    "derrotas": 6255,
+    "empates": 132
+   },
+   "impossivel": {
+    "n": 10000,
+    "sucesso": 47.36,
+    "derrotas": 5082,
+    "empates": 182
+   },
+   "caos": {
+    "n": 10000,
+    "sucesso": 34.18,
+    "derrotas": 6229,
+    "empates": 353
+   }
+  },
+  "PPO-MT23-t6 x rapido": {
+   "classico": {
+    "n": 10000,
+    "sucesso": 0.08,
+    "derrotas": 9933,
+    "empates": 59
+   },
+   "chegada": {
+    "n": 10000,
+    "sucesso": 48.31,
+    "derrotas": 4383,
+    "empates": 786
+   },
+   "rasante": {
+    "n": 10000,
+    "sucesso": 58.08,
+    "derrotas": 3356,
+    "empates": 836
+   },
+   "tempestade": {
+    "n": 10000,
+    "sucesso": 47.59,
+    "derrotas": 4510,
+    "empates": 731
+   },
+   "cambalhota": {
+    "n": 10000,
+    "sucesso": 7.79,
+    "derrotas": 9144,
+    "empates": 77
+   },
+   "deriva": {
+    "n": 10000,
+    "sucesso": 47.53,
+    "derrotas": 4545,
+    "empates": 702
+   },
+   "tanque": {
+    "n": 10000,
+    "sucesso": 20.7,
+    "derrotas": 7560,
+    "empates": 370
+   },
+   "alvo": {
+    "n": 10000,
+    "sucesso": 38.83,
+    "derrotas": 4719,
+    "empates": 1398
+   },
+   "missao3": {
+    "n": 10000,
+    "sucesso": 83.18,
+    "derrotas": 1537,
+    "empates": 145
+   },
+   "maratona": {
+    "n": 10000,
+    "sucesso": 74.81,
+    "derrotas": 2409,
+    "empates": 110
+   },
+   "impossivel": {
+    "n": 10000,
+    "sucesso": 78.78,
+    "derrotas": 1981,
+    "empates": 141
+   },
+   "caos": {
+    "n": 10000,
+    "sucesso": 42.54,
+    "derrotas": 5422,
+    "empates": 324
+   }
+  },
+  "PPO-MT23-t7 x rapido": {
+   "classico": {
+    "n": 10000,
+    "sucesso": 0.03,
+    "derrotas": 9981,
+    "empates": 16
+   },
+   "chegada": {
+    "n": 10000,
+    "sucesso": 38.56,
+    "derrotas": 5511,
+    "empates": 633
+   },
+   "rasante": {
+    "n": 10000,
+    "sucesso": 26.97,
+    "derrotas": 6843,
+    "empates": 460
+   },
+   "tempestade": {
+    "n": 10000,
+    "sucesso": 38.83,
+    "derrotas": 5511,
+    "empates": 606
+   },
+   "cambalhota": {
+    "n": 10000,
+    "sucesso": 7.05,
+    "derrotas": 9246,
+    "empates": 49
+   },
+   "deriva": {
+    "n": 10000,
+    "sucesso": 38.5,
+    "derrotas": 5548,
+    "empates": 602
+   },
+   "tanque": {
+    "n": 10000,
+    "sucesso": 16.58,
+    "derrotas": 8003,
+    "empates": 339
+   },
+   "alvo": {
+    "n": 10000,
+    "sucesso": 52.2,
+    "derrotas": 3740,
+    "empates": 1040
+   },
+   "missao3": {
+    "n": 10000,
+    "sucesso": 70.78,
+    "derrotas": 2734,
+    "empates": 188
+   },
+   "maratona": {
+    "n": 10000,
+    "sucesso": 57.86,
+    "derrotas": 4102,
+    "empates": 112
+   },
+   "impossivel": {
+    "n": 10000,
+    "sucesso": 64.15,
+    "derrotas": 3438,
+    "empates": 147
+   },
+   "caos": {
+    "n": 10000,
+    "sucesso": 32.54,
+    "derrotas": 6442,
+    "empates": 304
+   }
+  },
+  "PPO-MT23-t8 x rapido": {
+   "classico": {
+    "n": 10000,
+    "sucesso": 0.05,
+    "derrotas": 9948,
+    "empates": 47
+   },
+   "chegada": {
+    "n": 10000,
+    "sucesso": 44.43,
+    "derrotas": 4777,
+    "empates": 780
+   },
+   "rasante": {
+    "n": 10000,
+    "sucesso": 13.95,
+    "derrotas": 8419,
+    "empates": 186
+   },
+   "tempestade": {
+    "n": 10000,
+    "sucesso": 42.72,
+    "derrotas": 4944,
+    "empates": 784
+   },
+   "cambalhota": {
+    "n": 10000,
+    "sucesso": 7.26,
+    "derrotas": 9193,
+    "empates": 81
+   },
+   "deriva": {
+    "n": 10000,
+    "sucesso": 43.79,
+    "derrotas": 4884,
+    "empates": 737
+   },
+   "tanque": {
+    "n": 10000,
+    "sucesso": 13.99,
+    "derrotas": 8202,
+    "empates": 399
+   },
+   "alvo": {
+    "n": 10000,
+    "sucesso": 52.17,
+    "derrotas": 3756,
+    "empates": 1027
+   },
+   "missao3": {
+    "n": 10000,
+    "sucesso": 62.2,
+    "derrotas": 3532,
+    "empates": 248
+   },
+   "maratona": {
+    "n": 10000,
+    "sucesso": 51.13,
+    "derrotas": 4728,
+    "empates": 159
+   },
+   "impossivel": {
+    "n": 10000,
+    "sucesso": 56.87,
+    "derrotas": 4140,
+    "empates": 173
+   },
+   "caos": {
+    "n": 10000,
+    "sucesso": 32.58,
+    "derrotas": 6444,
+    "empates": 298
+   }
+  },
+  "PPO-MT23-t9 x rapido": {
+   "classico": {
+    "n": 10000,
+    "sucesso": 0.0,
+    "derrotas": 9999,
+    "empates": 1
+   },
+   "chegada": {
+    "n": 10000,
+    "sucesso": 27.57,
+    "derrotas": 6706,
+    "empates": 537
+   },
+   "rasante": {
+    "n": 10000,
+    "sucesso": 50.82,
+    "derrotas": 4139,
+    "empates": 779
+   },
+   "tempestade": {
+    "n": 10000,
+    "sucesso": 26.88,
+    "derrotas": 6729,
+    "empates": 583
+   },
+   "cambalhota": {
+    "n": 10000,
+    "sucesso": 7.65,
+    "derrotas": 9190,
+    "empates": 45
+   },
+   "deriva": {
+    "n": 10000,
+    "sucesso": 28.64,
+    "derrotas": 6646,
+    "empates": 490
+   },
+   "tanque": {
+    "n": 10000,
+    "sucesso": 12.22,
+    "derrotas": 8408,
+    "empates": 370
+   },
+   "alvo": {
+    "n": 10000,
+    "sucesso": 66.63,
+    "derrotas": 2703,
+    "empates": 634
+   },
+   "missao3": {
+    "n": 10000,
+    "sucesso": 52.2,
+    "derrotas": 4574,
+    "empates": 206
+   },
+   "maratona": {
+    "n": 10000,
+    "sucesso": 41.89,
+    "derrotas": 5658,
+    "empates": 153
+   },
+   "impossivel": {
+    "n": 10000,
+    "sucesso": 47.64,
+    "derrotas": 5052,
+    "empates": 184
+   },
+   "caos": {
+    "n": 10000,
+    "sucesso": 39.55,
+    "derrotas": 5752,
+    "empates": 293
+   }
+  }
+ }
+}

@@ -38,12 +38,6 @@ def abrir_janela(tamanho=TAMANHO):
     return pygame.display.set_mode(tamanho, pygame.RESIZABLE)
 
 
-def intervalo(valor, ic95, unidade):
-    """O valor e a margem do IC 95%: 98,75% ± 0,59% ou 13,17 ± 0,06 s."""
-    margem = numero(max(valor - ic95[0], ic95[1] - valor), 2)
-    return f"{numero(valor, 2)}{'%' if unidade == '%' else ''} ± {margem}{unidade}"
-
-
 def sortear_semente():
     return random.randrange(10**9)
 
@@ -163,7 +157,7 @@ class Escolha:
                 self._cartao(tela, area, desafio, cor, (c, k) == (self.coluna, self.linha))
                 self.caixas[c, k] = area
         escrever(tela, self.desafio.frase, 34, OURO, centro=(w // 2, h - 100), placa=True)
-        nota = "Os números são da IA: voos completos e tempo médio, com a margem de erro (IC 95%)"
+        nota = "Os números são da IA: voos completos e tempo médio, em 2.000 voos por desafio"
         escrever(tela, nota, 21, BRANCO, centro=(w // 2, h - 68))
         teclas(tela, [("W A S D", "escolhe"), ("ENTER", "voa"), ("ESC", "volta")], (w // 2, h - 30))
 
@@ -177,8 +171,8 @@ class Escolha:
         escrever(tela, desafio.titulo, tamanho, tom, centro=(area.centerx, meio))
         m = IA(desafio).medida
         linhas = (
-            ("completa", intervalo(m["sucesso"], m["ic95"], "%"), VERDE),
-            ("tempo", intervalo(m["segundos"], m["segundos_ic95"], " s"), AZUL),
+            ("completa", numero(m["sucesso"], 2) + "%", VERDE),
+            ("tempo", numero(m["segundos"], 2) + " s", AZUL),
         )
         pequeno = 22 if area.w > 260 else 17
         for k, (nome, valor, tinta) in enumerate(linhas):

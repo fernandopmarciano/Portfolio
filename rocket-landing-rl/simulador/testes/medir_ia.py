@@ -3,12 +3,11 @@
 Com --original, as largadas e o fim do voo são os do projeto original, como no artigo.
 """
 
-import math
 import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from statistics import mean, stdev
+from statistics import mean
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -31,14 +30,6 @@ def voar(chave, sementes, original=False):
     return fins
 
 
-def wilson(k, n, z=1.959964):
-    """Intervalo de confiança de 95% de uma proporção."""
-    p, d = k / n, 1 + z * z / n
-    meio = (p + z * z / (2 * n)) / d
-    folga = z / d * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
-    return 100 * p, 100 * (meio - folga), 100 * (meio + folga)
-
-
 if __name__ == "__main__":
     original = "--original" in sys.argv
     pedido = [a for a in sys.argv[1:] if a != "--original"]
@@ -50,11 +41,9 @@ if __name__ == "__main__":
         partes = executor.map(voar, [chave] * processos, blocos, [original] * processos)
         voos = [v for parte in partes for v in parte]
     for fim, k in Counter(fim for fim, _ in voos).most_common():
-        p, a, b = wilson(k, n)
-        texto = f"{p:.2f}% ± {max(p - a, b - p):.2f}%".replace(".", ",")
+        texto = f"{100 * k / n:.2f}%".replace(".", ",")
         print(f"{FIM[fim]:32} {k:6} de {n}   {texto}")
     tempos = [t for fim, t in voos if fim in SUCESSO]
-    if len(tempos) > 1:
-        media, erro = mean(tempos), 1.959964 * stdev(tempos) / math.sqrt(len(tempos))
-        texto = f"{media:.2f} ± {erro:.2f} s".replace(".", ",")
-        print(f"Tempo médio dos voos completos, com IC 95%: {texto}")
+    if tempos:
+        texto = f"{mean(tempos):.2f} s".replace(".", ",")
+        print(f"Tempo médio dos voos completos: {texto}")

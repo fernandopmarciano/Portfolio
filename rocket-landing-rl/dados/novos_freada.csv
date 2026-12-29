@@ -1,5 +1,5 @@
 piloto,voos,pousos,freada_media,freada_desvio
-piloto,1000,1000,0.757,0.036
+piloto,1000,1000,0.784,0.035
 controle,1000,1000,0.749,0.009
 controle_rapido,1000,1000,0.764,0.017
 controle_calmo,1000,1000,0.345,0.064

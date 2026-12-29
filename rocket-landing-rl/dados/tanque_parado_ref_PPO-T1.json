@@ -8,10 +8,6 @@
    "classico": {
     "n": 1000,
     "sucesso": 0.0,
-    "ic95": [
-     0.0,
-     0.38
-    ],
     "segundos": null,
     "segundos_dp": null,
     "toque_m_s": null,
@@ -23,10 +19,6 @@
    "chegada": {
     "n": 1000,
     "sucesso": 0.0,
-    "ic95": [
-     0.0,
-     0.38
-    ],
     "segundos": null,
     "segundos_dp": null,
     "toque_m_s": null,
@@ -39,10 +31,6 @@
    "rasante": {
     "n": 1000,
     "sucesso": 0.0,
-    "ic95": [
-     0.0,
-     0.38
-    ],
     "segundos": null,
     "segundos_dp": null,
     "toque_m_s": null,
@@ -56,10 +44,6 @@
    "tempestade": {
     "n": 1000,
     "sucesso": 0.0,
-    "ic95": [
-     0.0,
-     0.38
-    ],
     "segundos": null,
     "segundos_dp": null,
     "toque_m_s": null,
@@ -71,10 +55,6 @@
    "cambalhota": {
     "n": 1000,
     "sucesso": 0.0,
-    "ic95": [
-     0.0,
-     0.38
-    ],
     "segundos": null,
     "segundos_dp": null,
     "toque_m_s": null,
@@ -89,10 +69,6 @@
    "deriva": {
     "n": 1000,
     "sucesso": 0.0,
-    "ic95": [
-     0.0,
-     0.38
-    ],
     "segundos": null,
     "segundos_dp": null,
     "toque_m_s": null,
@@ -105,10 +81,6 @@
    "tanque": {
     "n": 1000,
     "sucesso": 0.0,
-    "ic95": [
-     0.0,
-     0.38
-    ],
     "segundos": null,
     "segundos_dp": null,
     "toque_m_s": null,
@@ -120,10 +92,6 @@
    "alvo": {
     "n": 1000,
     "sucesso": 40.6,
-    "ic95": [
-     37.6,
-     43.67
-    ],
     "segundos": 7.88,
     "segundos_dp": 2.38,
     "toque_m_s": 39.29,
@@ -135,10 +103,6 @@
    "missao3": {
     "n": 1000,
     "sucesso": 0.0,
-    "ic95": [
-     0.0,
-     0.38
-    ],
     "segundos": null,
     "segundos_dp": null,
     "toque_m_s": null,
@@ -149,10 +113,6 @@
    "maratona": {
     "n": 1000,
     "sucesso": 0.0,
-    "ic95": [
-     0.0,
-     0.38
-    ],
     "segundos": null,
     "segundos_dp": null,
     "toque_m_s": null,
@@ -163,10 +123,6 @@
    "impossivel": {
     "n": 1000,
     "sucesso": 0.0,
-    "ic95": [
-     0.0,
-     0.38
-    ],
     "segundos": null,
     "segundos_dp": null,
     "toque_m_s": null,
@@ -177,10 +133,6 @@
    "caos": {
     "n": 1000,
     "sucesso": 0.0,
-    "ic95": [
-     0.0,
-     0.38
-    ],
     "segundos": null,
     "segundos_dp": null,
     "toque_m_s": null,
