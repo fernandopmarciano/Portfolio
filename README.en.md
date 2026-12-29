@@ -23,7 +23,7 @@
 | Project | What it does | Result |
 |---------|--------------|--------|
 | [AVTP — Fully Private Assistant](avtp/README.en.md) | Assistant with a language model, search, voice and tools on the user's own computer | Qwen3-8B on an RX 6600: 34.85 ± 0.03 tokens/s in August and 6.64 ± 0.00 in December 2026, drop under investigation; fixed tool list: waiting time per turn from 6.86 ± 0.03 s to 0.49 ± 0.01 s (mean ± standard deviation between repetitions) |
-| [FM IA Solutions](fm-ia-solutions/) | AI platform with chatbot, TTS and admin panel | Digital products, 924+ structured prompts for professionals in several fields, compliant with the LGPD (Brazilian data protection law) |
+| [FM IA Solutions](fm-ia-solutions/README.en.md) | Web platform with a conversational assistant, voice, report organisation and a prompt catalogue | Database access rules: 7 of 7 abuses blocked and 6 of 6 uses served after the correction; limit of 50 requests per minute; 924 prompts written, and 221 in the delivered file |
 | [Hermes Telegram Bot](hermes-telegram-bot/) | Personal assistant on Telegram with expense tracking, calendar and automations | 12 skills, 8 cron jobs, 124 E2E tests, running 24/7 |
 
 ---

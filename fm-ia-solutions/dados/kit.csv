@@ -1,0 +1,222 @@
+profissao,palavras,semelhanca_escritos
+Design,110,0.2394
+Design,78,0.1947
+Design,113,0.303
+Design,90,0.2822
+Design,96,0.2692
+Design,86,0.1869
+Design,87,0.1922
+Design,112,0.1558
+Design,104,0.192
+Design,100,0.2095
+Design,71,0.1319
+Design,105,0.1994
+Design,122,0.2003
+Design,116,0.2077
+Advogados,72,0.2551
+Advogados,66,0.2591
+Advogados,58,0.3339
+Advogados,60,0.1921
+Advogados,69,0.3751
+Advogados,58,0.0915
+Advogados,54,0.1325
+Advogados,64,0.1674
+Advogados,60,0.1226
+Médicos — Geral,75,0.2735
+Médicos — Geral,73,0.3423
+Médicos — Geral,78,0.453
+Médicos — Geral,73,0.3445
+Médicos — Geral,78,0.3156
+Médicos — Geral,64,0.284
+Médicos — Geral,60,0.1967
+Médicos — Geral,65,0.1181
+Médicos — Geral,71,0.131
+Médicos — Geral,72,0.1164
+Médicos — Otorrinolaringologia,114,0.077
+Médicos — Otorrinolaringologia,71,0.1403
+Médicos — Otorrinolaringologia,84,0.1532
+Médicos — Otorrinolaringologia,59,0.2183
+Médicos — Otorrinolaringologia,59,0.1571
+Médicos — Otorrinolaringologia,70,0.2339
+Médicos — Otorrinolaringologia,69,0.2065
+Médicos — Otorrinolaringologia,64,0.224
+Médicos — Otorrinolaringologia,62,0.1679
+Dentistas,64,0.2089
+Dentistas,60,0.3722
+Dentistas,59,0.2375
+Dentistas,59,0.2502
+Dentistas,58,0.2188
+Dentistas,59,0.2093
+Dentistas,57,0.1815
+Dentistas,55,0.128
+Veterinários,59,0.3448
+Veterinários,62,0.1991
+Veterinários,48,0.2024
+Veterinários,62,0.252
+Veterinários,49,0.2853
+Veterinários,67,0.1481
+Veterinários,48,0.1401
+Veterinários,54,0.0895
+Personal/Nutricionista,71,0.2261
+Personal/Nutricionista,59,0.1526
+Personal/Nutricionista,73,0.2101
+Personal/Nutricionista,63,0.2243
+Personal/Nutricionista,64,0.2551
+Personal/Nutricionista,55,0.1256
+Personal/Nutricionista,57,0.1613
+Personal/Nutricionista,62,0.2728
+Engenheiros,53,0.1989
+Engenheiros,47,0.1958
+Engenheiros,54,0.2425
+Engenheiros,66,0.1511
+Engenheiros,56,0.2852
+Engenheiros,65,0.2331
+Engenheiros,55,0.3731
+Engenheiros,59,0.3303
+Arquitetos,68,0.2998
+Arquitetos,59,0.2644
+Arquitetos,63,0.3101
+Arquitetos,50,0.3347
+Arquitetos,64,0.2837
+Arquitetos,65,0.271
+Arquitetos,46,0.182
+Desenvolvedores/TI,68,0.1917
+Desenvolvedores/TI,53,0.2169
+Desenvolvedores/TI,53,0.197
+Desenvolvedores/TI,48,0.4884
+Desenvolvedores/TI,50,0.2163
+Desenvolvedores/TI,56,0.1196
+Desenvolvedores/TI,52,0.1837
+Gerentes de Projeto,75,0.3927
+Gerentes de Projeto,64,0.436
+Gerentes de Projeto,68,0.2723
+Gerentes de Projeto,60,0.3746
+Gerentes de Projeto,40,0.2261
+Gerentes de Projeto,47,0.2744
+Gerentes de Projeto,51,0.2101
+Fotógrafos,64,0.2336
+Fotógrafos,67,0.1624
+Fotógrafos,69,0.1203
+Fotógrafos,65,0.2124
+Fotógrafos,51,0.1599
+Fotógrafos,75,0.1673
+Fotógrafos,82,0.2142
+Marketing,61,0.217
+Marketing,69,0.2889
+Marketing,57,0.171
+Marketing,66,0.3594
+Marketing,62,0.2249
+Marketing,81,0.2391
+Marketing,56,0.1174
+Marketing,72,0.2909
+Marketing,69,0.167
+Criadores de Conteúdo,86,0.2827
+Criadores de Conteúdo,73,0.2931
+Criadores de Conteúdo,71,0.2612
+Criadores de Conteúdo,78,0.2381
+Criadores de Conteúdo,68,0.381
+Criadores de Conteúdo,68,0.2575
+Criadores de Conteúdo,77,0.1735
+Criadores de Conteúdo,75,0.1566
+E-commerce/Dropshipping,81,0.227
+E-commerce/Dropshipping,73,0.2933
+E-commerce/Dropshipping,90,0.3755
+E-commerce/Dropshipping,71,0.1706
+E-commerce/Dropshipping,69,0.189
+E-commerce/Dropshipping,70,0.3986
+E-commerce/Dropshipping,74,0.1645
+E-commerce/Dropshipping,83,0.2182
+Vendedores B2B/SDR,80,0.2272
+Vendedores B2B/SDR,69,0.2511
+Vendedores B2B/SDR,71,0.1589
+Vendedores B2B/SDR,80,0.3967
+Vendedores B2B/SDR,71,0.2406
+Vendedores B2B/SDR,58,0.1646
+Vendedores B2B/SDR,73,0.1572
+Agentes de Viagens,83,0.3543
+Agentes de Viagens,73,0.2567
+Agentes de Viagens,81,0.2441
+Agentes de Viagens,76,0.1521
+Agentes de Viagens,81,0.1721
+Agentes de Viagens,74,0.2663
+Agentes de Viagens,81,0.3681
+Agentes de Viagens,73,0.2162
+Contadores,86,0.3081
+Contadores,73,0.1525
+Contadores,69,0.2642
+Contadores,62,0.1331
+Contadores,58,0.183
+Contadores,55,0.1756
+Contadores,73,0.1587
+Contadores,54,0.1574
+Consultores Financeiros,66,0.241
+Consultores Financeiros,48,0.2056
+Consultores Financeiros,59,0.3708
+Consultores Financeiros,77,0.5074
+Consultores Financeiros,68,0.1448
+Consultores Financeiros,59,0.1741
+Consultores Financeiros,65,0.1665
+Empreendedores,58,0.1433
+Empreendedores,40,0.1533
+Empreendedores,44,0.1272
+Empreendedores,44,0.1957
+Empreendedores,38,0.1562
+Empreendedores,35,0.1613
+Empreendedores,39,0.2009
+Empreendedores,38,0.1865
+Corretores de Imóveis,41,0.2533
+Corretores de Imóveis,40,0.1551
+Corretores de Imóveis,41,0.1636
+Corretores de Imóveis,44,0.2964
+Corretores de Imóveis,42,0.1735
+Corretores de Imóveis,37,0.1635
+Corretores de Imóveis,40,0.1414
+Corretores de Imóveis,37,0.2039
+Síndicos,36,0.206
+Síndicos,41,0.2181
+Síndicos,32,0.3958
+Síndicos,40,0.1836
+Síndicos,35,0.1673
+Síndicos,32,0.1777
+Síndicos,40,0.2262
+Síndicos,33,0.1148
+Estudo Escolar,34,0.1659
+Estudo Escolar,34,0.1837
+Estudo Escolar,43,0.3354
+Estudo Escolar,44,0.2393
+Estudo Escolar,39,0.3007
+Estudo Escolar,34,0.2901
+Estudo Escolar,38,0.2905
+Estudo Escolar,46,0.1795
+Concurseiros,34,0.1302
+Concurseiros,33,0.1741
+Concurseiros,46,0.2571
+Concurseiros,43,0.3676
+Concurseiros,51,0.2924
+Concurseiros,32,0.2047
+Concurseiros,34,0.1784
+Concurseiros,35,0.129
+Professores,43,0.2241
+Professores,40,0.2746
+Professores,41,0.2229
+Professores,37,0.3249
+Professores,40,0.1521
+Professores,41,0.1228
+Professores,35,0.1241
+Professores,35,0.1007
+RH/Recrutadores,47,0.2702
+RH/Recrutadores,35,0.1552
+RH/Recrutadores,39,0.3343
+RH/Recrutadores,46,0.218
+RH/Recrutadores,42,0.2462
+RH/Recrutadores,39,0.2011
+RH/Recrutadores,43,0.1117
+RH/Recrutadores,48,0.1105
+Líderes Religiosos,47,0.2619
+Líderes Religiosos,46,0.2906
+Líderes Religiosos,45,0.2208
+Líderes Religiosos,43,0.196
+Líderes Religiosos,44,0.1587
+Líderes Religiosos,36,0.1381
+Líderes Religiosos,38,0.1918
+Líderes Religiosos,39,0.2069
