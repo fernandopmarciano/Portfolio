@@ -1,0 +1,211 @@
+fold,set,attributes,f1
+1,train,four attributes,0.9722168628
+1,test,four attributes,1
+1,validation,four attributes,1
+1,train,petal length and width,0.9629343629
+1,test,petal length and width,1
+1,validation,petal length and width,0.9333333333
+1,train,sepal length and width,0.834232192
+1,test,sepal length and width,0.8222222222
+1,validation,sepal length and width,0.7306397306
+1,train,petal length,0.962962963
+1,test,petal length,0.9153439153
+1,validation,petal length,0.9333333333
+1,train,petal width,0.9629343629
+1,test,petal width,1
+1,validation,petal width,0.9333333333
+1,train,sepal length,0.7868118267
+1,test,sepal length,0.8222222222
+1,validation,sepal length,0.5445208386
+1,train,sepal width,0.5193534849
+1,test,sepal width,0.4444444444
+1,validation,sepal width,0.6412698413
+2,train,four attributes,0.9722168628
+2,test,four attributes,1
+2,validation,four attributes,1
+2,train,petal length and width,0.9722168628
+2,test,petal length and width,0.9153439153
+2,validation,petal length and width,0.9333333333
+2,train,sepal length and width,0.8436055195
+2,test,sepal length and width,0.8222222222
+2,validation,sepal length and width,0.7306397306
+2,train,petal length,0.9536231884
+2,test,petal length,1
+2,validation,petal length,0.8997493734
+2,train,petal width,0.9722168628
+2,test,petal width,0.9153439153
+2,validation,petal width,0.9333333333
+2,train,sepal length,0.7856490541
+2,test,sepal length,0.8222222222
+2,validation,sepal length,0.5445208386
+2,train,sepal width,0.5043859649
+2,test,sepal width,0.5555555556
+2,validation,sepal width,0.6412698413
+3,train,four attributes,0.9722168628
+3,test,four attributes,1
+3,validation,four attributes,1
+3,train,petal length and width,0.9629343629
+3,test,petal length and width,1
+3,validation,petal length and width,0.9333333333
+3,train,sepal length and width,0.824818788
+3,test,sepal length and width,0.9153439153
+3,validation,sepal length and width,0.7306397306
+3,train,petal length,0.9629343629
+3,test,petal length,0.9153439153
+3,validation,petal length,0.8997493734
+3,train,petal width,0.9722168628
+3,test,petal width,0.9153439153
+3,validation,petal width,0.9333333333
+3,train,sepal length,0.7848777349
+3,test,sepal length,0.8380952381
+3,validation,sepal length,0.5445208386
+3,train,sepal width,0.5363247863
+3,test,sepal width,0.5611111111
+3,validation,sepal width,0.6191632928
+4,train,four attributes,0.9722168628
+4,test,four attributes,1
+4,validation,four attributes,1
+4,train,petal length and width,0.9629343629
+4,test,petal length and width,1
+4,validation,petal length and width,0.9333333333
+4,train,sepal length and width,0.8251464342
+4,test,sepal length and width,0.8222222222
+4,validation,sepal length and width,0.7306397306
+4,train,petal length,0.9629343629
+4,test,petal length,0.9153439153
+4,validation,petal length,0.8997493734
+4,train,petal width,0.9629343629
+4,test,petal width,1
+4,validation,petal width,0.9333333333
+4,train,sepal length,0.7772994129
+4,test,sepal length,0.9153439153
+4,validation,sepal length,0.5445208386
+4,train,sepal width,0.4969050832
+4,test,sepal width,0.6534391534
+4,validation,sepal width,0.6412698413
+5,train,four attributes,0.9722168628
+5,test,four attributes,1
+5,validation,four attributes,1
+5,train,petal length and width,0.9629343629
+5,test,petal length and width,1
+5,validation,petal length and width,0.9333333333
+5,train,sepal length and width,0.8517374517
+5,test,sepal length and width,0.6746031746
+5,validation,sepal length and width,0.7306397306
+5,train,petal length,0.9536947714
+5,test,petal length,1
+5,validation,petal length,0.9333333333
+5,train,petal width,0.9629343629
+5,test,petal width,1
+5,validation,petal width,0.9333333333
+5,train,sepal length,0.7959556425
+5,test,sepal length,0.746031746
+5,validation,sepal length,0.5445208386
+5,train,sepal width,0.531772988
+5,test,sepal width,0.5555555556
+5,validation,sepal width,0.6191632928
+6,train,four attributes,0.9722168628
+6,test,four attributes,1
+6,validation,four attributes,1
+6,train,petal length and width,0.9722168628
+6,test,petal length and width,0.9153439153
+6,validation,petal length and width,0.9333333333
+6,train,sepal length and width,0.824818788
+6,test,sepal length and width,0.746031746
+6,validation,sepal length and width,0.7660818713
+6,train,petal length,0.9629343629
+6,test,petal length,0.9153439153
+6,validation,petal length,0.8997493734
+6,train,petal width,0.9629343629
+6,test,petal width,1
+6,validation,petal width,0.9333333333
+6,train,sepal length,0.7969326469
+6,test,sepal length,0.7407407407
+6,validation,sepal length,0.5445208386
+6,train,sepal width,0.5162843005
+6,test,sepal width,0.4611111111
+6,validation,sepal width,0.6412698413
+7,train,four attributes,0.9814671815
+7,test,four attributes,0.9153439153
+7,validation,four attributes,1
+7,train,petal length and width,0.9722168628
+7,test,petal length and width,0.9153439153
+7,validation,petal length and width,0.9333333333
+7,train,sepal length and width,0.8251464342
+7,test,sepal length and width,0.746031746
+7,validation,sepal length and width,0.7660818713
+7,train,petal length,0.9629343629
+7,test,petal length,0.9153439153
+7,validation,petal length,0.8997493734
+7,train,petal width,0.9722168628
+7,test,petal width,0.9153439153
+7,validation,petal width,0.9333333333
+7,train,sepal length,0.8036608037
+7,test,sepal length,0.6761904762
+7,validation,sepal length,0.5445208386
+7,train,sepal width,0.5270315681
+7,test,sepal width,0.3981481481
+7,validation,sepal width,0.6412698413
+8,train,four attributes,0.9722168628
+8,test,four attributes,1
+8,validation,four attributes,1
+8,train,petal length and width,0.9629343629
+8,test,petal length and width,1
+8,validation,petal length and width,0.9333333333
+8,train,sepal length and width,0.8432807182
+8,test,sepal length and width,0.8333333333
+8,validation,sepal length and width,0.7306397306
+8,train,petal length,0.9536231884
+8,test,petal length,1
+8,validation,petal length,0.8997493734
+8,train,petal width,0.9629343629
+8,test,petal width,1
+8,validation,petal width,0.9333333333
+8,train,sepal length,0.8047641506
+8,test,sepal length,0.6666666667
+8,validation,sepal length,0.5445208386
+8,train,sepal width,0.5508478825
+8,test,sepal width,0.4444444444
+8,validation,sepal width,0.6191632928
+9,train,four attributes,0.9814814815
+9,test,four attributes,0.9153439153
+9,validation,four attributes,1
+9,train,petal length and width,0.972173913
+9,test,petal length and width,0.9153439153
+9,validation,petal length and width,0.9333333333
+9,train,sepal length and width,0.7973646609
+9,test,sepal length and width,0.8222222222
+9,validation,sepal length and width,0.7660818713
+9,train,petal length,0.9536231884
+9,test,petal length,1
+9,validation,petal length,0.8997493734
+9,train,petal width,0.972173913
+9,test,petal width,0.9153439153
+9,validation,petal width,0.9333333333
+9,train,sepal length,0.7688335139
+9,test,sepal length,0.6555555556
+9,validation,sepal length,0.5873015873
+9,train,sepal width,0.5169403854
+9,test,sepal width,0.4933862434
+9,validation,sepal width,0.6412698413
+10,train,four attributes,0.9814814815
+10,test,four attributes,0.9153439153
+10,validation,four attributes,1
+10,train,petal length and width,0.9629343629
+10,test,petal length and width,1
+10,validation,petal length and width,0.9333333333
+10,train,sepal length and width,0.8068221608
+10,test,sepal length and width,0.8222222222
+10,validation,sepal length and width,0.7660818713
+10,train,petal length,0.962962963
+10,test,petal length,0.9153439153
+10,validation,petal length,0.9333333333
+10,train,petal width,0.9629343629
+10,test,petal width,1
+10,validation,petal width,0.9333333333
+10,train,sepal length,0.7767219757
+10,test,sepal length,0.9153439153
+10,validation,sepal length,0.5445208386
+10,train,sepal width,0.5255392109
+10,test,sepal width,0.6534391534
+10,validation,sepal width,0.6191632928
