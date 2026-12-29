@@ -10,11 +10,11 @@
 ![Next.js](https://img.shields.io/badge/Next.js-16-000?logo=next.js&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-20+-339933?logo=node.js&logoColor=white)
 
-**Education:** M.Sc. in Electrical Engineering (Computational Intelligence and Machine Learning) [COPPE-UFRJ] | B.Sc. in Physics [UERJ]
+**Education:** 
+- M.Sc. in Electrical Engineering (Computational Intelligence and Machine Learning) [COPPE-UFRJ]
+- B.Sc. in Physics [UERJ]
 
-**Research:** collaboration with the ATLAS experiment at CERN during the master's degree — [dissertation](dissertacao-mestrado/README.en.md)
-
-> The pages of Rocket Landing RL, Fraud Detection and the dissertation are available in English. The other project pages are in Portuguese.
+**Research:** collaboration with the ATLAS experiment at CERN during the master's degree
 
 ---
 
