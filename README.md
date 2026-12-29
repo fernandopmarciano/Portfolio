@@ -39,7 +39,7 @@
 | [Fraud Detection](fraud-detection/) | Classificação Binaria / Financas | PR-AUC 0,9987 ± 0,0037 em 1,27M de transacoes de teste; recall de 99,82% ± 0,36% com 64 ± 16 alertas falsos (IC 95%) |
 | [Rocket Landing RL](rocket-landing-rl/) | Aprendizado por Reforço Profundo (PPO multitarefa) | Taxa de sucesso em 11 desafios: 99,84% ± 0,03% (rede PPO-MT23-s1, 20.490 parâmetros) e 99,97% ± 0,01% (controlador clássico CC-P); entre três treinos, diferença média de −0,30 ± 0,65 p.p., não significativa. Em três desafios com perturbação: 91,42% ± 0,32% (PPO-MT26b-sel) e 98,19% ± 0,16% (CC-X). IC 95%. [Jogo no navegador](https://fernandopmarciano.github.io/Portfolio/rocket-landing-rl/simulador/web/) |
 | [Pokemon TCG Agent](pokemon-tcg-agent/) | Agentes / Metodologia de Medicao | Pokemon TCG AI Battle Challenge (Strategy), encerrado em 13/09/2026: 37 pp de vitoria atribuidos ao agente pertenciam as cartas; lista sozinha vence 89,2% ± 1,2% |
-| [Iris Classifier](iris-classifier/) | Classificacao Multiclasse | 7 algoritmos comparados: LDA e SVM com 97,5% ± 2,9% no 10-fold; o LDA acerta 30 de 30 flores no teste, 100% ± 11,4% (IC 95%) |
+| [Iris Classifier](iris-classifier/) | Classificacao Multiclasse | 7 algoritmos comparados. LDA: F1-macro de 97,46% ± 4,09% no teste e 100,00% ± 0,00% na validação |
 
 ---
 
