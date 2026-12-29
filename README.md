@@ -10,9 +10,11 @@
 ![Next.js](https://img.shields.io/badge/Next.js-16-000?logo=next.js&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-20+-339933?logo=node.js&logoColor=white)
 
-**Formacao:** Mestre em Engenharia Eletrica (Inteligencia Computacional e Machine Learning) [COPPE-UFRJ] | Graduado em Fisica Bacharelado [UERJ]
+**Formacao:** 
+- Mestre em Engenharia Eletrica (Inteligencia Computacional e Machine Learning) [COPPE-UFRJ]
+- Graduado em Fisica Bacharelado [UERJ]
 
-**Pesquisa:** colaboração com o experimento ATLAS, no CERN, durante o mestrado — [dissertação](dissertacao-mestrado/)
+**Pesquisa:** colaboração com o experimento ATLAS, no CERN, durante o mestrado
 
 ---
 
