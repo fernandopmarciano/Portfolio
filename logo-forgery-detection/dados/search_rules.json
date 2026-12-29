@@ -1,0 +1,12 @@
+[
+{"search": "whole", "fold": 0, "limit": 0.18, "test_score": 0.920427727460986, "scales": 0, "ratios": 1, "agree": 1},
+{"search": "windows", "fold": 0, "limit": 0.08, "test_score": 0.9379537302585823, "scales": 4, "ratios": 1, "agree": 3},
+{"search": "whole", "fold": 1, "limit": 0.14, "test_score": 0.8100821857563013, "scales": 0, "ratios": 1, "agree": 1},
+{"search": "windows", "fold": 1, "limit": 0.08, "test_score": 0.8754758665237349, "scales": 4, "ratios": 2, "agree": 3},
+{"search": "whole", "fold": 2, "limit": 0.56, "test_score": 0.8693075862110053, "scales": 0, "ratios": 1, "agree": 1},
+{"search": "windows", "fold": 2, "limit": 0.08, "test_score": 0.903903326898787, "scales": 4, "ratios": 1, "agree": 3},
+{"search": "whole", "fold": 3, "limit": 0.28, "test_score": 0.8510099856415612, "scales": 0, "ratios": 1, "agree": 1},
+{"search": "windows", "fold": 3, "limit": 0.24, "test_score": 0.9341570943741027, "scales": 2, "ratios": 2, "agree": 3},
+{"search": "whole", "fold": 4, "limit": 0.32, "test_score": 0.8163992869875223, "scales": 0, "ratios": 1, "agree": 1},
+{"search": "windows", "fold": 4, "limit": 0.18, "test_score": 0.9122549019607843, "scales": 2, "ratios": 2, "agree": 2}
+]
