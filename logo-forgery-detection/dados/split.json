@@ -1,0 +1,101 @@
+{
+  "crops": 1465,
+  "photos": 1055,
+  "photos_with_copies": 50,
+  "distinct_photos": 1025,
+  "fingerprint": "630b9d438e645c2b309dd550bbd18fbcee4fb27b9c3d9813eb30f67f853529e6",
+  "photo": [
+    {
+      "train": 913,
+      "test": 222,
+      "validation": 330,
+      "validation_photos": 213,
+      "same_photo_in_two_sets": 0,
+      "sharing_photo_with_train": 0,
+      "sharing_image_with_train": 0
+    },
+    {
+      "train": 956,
+      "test": 221,
+      "validation": 288,
+      "validation_photos": 212,
+      "same_photo_in_two_sets": 0,
+      "sharing_photo_with_train": 0,
+      "sharing_image_with_train": 0
+    },
+    {
+      "train": 920,
+      "test": 233,
+      "validation": 312,
+      "validation_photos": 211,
+      "same_photo_in_two_sets": 0,
+      "sharing_photo_with_train": 0,
+      "sharing_image_with_train": 0
+    },
+    {
+      "train": 1003,
+      "test": 208,
+      "validation": 254,
+      "validation_photos": 212,
+      "same_photo_in_two_sets": 0,
+      "sharing_photo_with_train": 0,
+      "sharing_image_with_train": 0
+    },
+    {
+      "train": 977,
+      "test": 207,
+      "validation": 281,
+      "validation_photos": 207,
+      "same_photo_in_two_sets": 0,
+      "sharing_photo_with_train": 0,
+      "sharing_image_with_train": 0
+    }
+  ],
+  "crop": [
+    {
+      "train": 953,
+      "test": 219,
+      "validation": 293,
+      "validation_photos": 247,
+      "same_photo_in_two_sets": 166,
+      "sharing_photo_with_train": 101,
+      "sharing_image_with_train": 110
+    },
+    {
+      "train": 953,
+      "test": 219,
+      "validation": 293,
+      "validation_photos": 253,
+      "same_photo_in_two_sets": 161,
+      "sharing_photo_with_train": 101,
+      "sharing_image_with_train": 109
+    },
+    {
+      "train": 953,
+      "test": 219,
+      "validation": 293,
+      "validation_photos": 257,
+      "same_photo_in_two_sets": 149,
+      "sharing_photo_with_train": 86,
+      "sharing_image_with_train": 93
+    },
+    {
+      "train": 953,
+      "test": 219,
+      "validation": 293,
+      "validation_photos": 242,
+      "same_photo_in_two_sets": 160,
+      "sharing_photo_with_train": 97,
+      "sharing_image_with_train": 106
+    },
+    {
+      "train": 953,
+      "test": 219,
+      "validation": 293,
+      "validation_photos": 243,
+      "same_photo_in_two_sets": 149,
+      "sharing_photo_with_train": 99,
+      "sharing_image_with_train": 107
+    }
+  ]
+}
