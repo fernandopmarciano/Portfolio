@@ -1,0 +1,5 @@
+medida,periodo,media,desvio,n,origem
+integrada,2026-08,5.46,0.004,3,docs/diagnostics/AVALIACAO-2026-08-01.md
+dedicada,2026-08,34.85,0.032,3,docs/diagnostics/AVALIACAO-2026-08-01.md
+dedicada_com_treinos,2026-12,6.54,0.14,5,docs/11-proximos-passos.md
+dedicada_sem_treinos,2026-12,6.64,0.0,5,docs/11-proximos-passos.md
