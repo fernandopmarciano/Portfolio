@@ -8,30 +8,18 @@
    "ondas": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "sem_solucao": 0,
-    "pilotos": 5
+    "pilotos": 4
    },
    "alvo_movel": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "sem_solucao": 0,
-    "pilotos": 394
+    "pilotos": 1347
    },
    "motor": {
     "n": 10000,
     "sucesso": 99.58,
-    "ic95": [
-     99.43,
-     99.69
-    ],
     "sem_solucao": 42,
     "pilotos": 2006
    }

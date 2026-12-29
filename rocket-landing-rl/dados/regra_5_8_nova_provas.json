@@ -8,10 +8,6 @@
    "ondas": {
     "n": 10000,
     "sucesso": 99.98,
-    "ic95": [
-     99.93,
-     99.99
-    ],
     "segundos": 20.61,
     "segundos_dp": 1.58,
     "toque_m_s": 1.3,
@@ -30,10 +26,6 @@
    "alvo_movel": {
     "n": 10000,
     "sucesso": 74.09,
-    "ic95": [
-     73.22,
-     74.94
-    ],
     "segundos": 20.47,
     "segundos_dp": 14.74,
     "toque_m_s": 10.88,
@@ -57,10 +49,6 @@
    "motor": {
     "n": 10000,
     "sucesso": 86.91,
-    "ic95": [
-     86.23,
-     87.56
-    ],
     "segundos": 14.46,
     "segundos_dp": 2.21,
     "toque_m_s": 2.18,
@@ -82,10 +70,6 @@
    "ondas": {
     "n": 10000,
     "sucesso": 99.32,
-    "ic95": [
-     99.14,
-     99.46
-    ],
     "segundos": 16.74,
     "segundos_dp": 1.32,
     "toque_m_s": 1.82,
@@ -104,10 +88,6 @@
    "alvo_movel": {
     "n": 10000,
     "sucesso": 85.04,
-    "ic95": [
-     84.33,
-     85.73
-    ],
     "segundos": 23.99,
     "segundos_dp": 15.79,
     "toque_m_s": 10.82,
@@ -130,10 +110,6 @@
    "motor": {
     "n": 10000,
     "sucesso": 83.53,
-    "ic95": [
-     82.79,
-     84.24
-    ],
     "segundos": 12.54,
     "segundos_dp": 2.03,
     "toque_m_s": 2.24,
@@ -155,10 +131,6 @@
    "ondas": {
     "n": 10000,
     "sucesso": 99.61,
-    "ic95": [
-     99.47,
-     99.71
-    ],
     "segundos": 16.51,
     "segundos_dp": 1.39,
     "toque_m_s": 1.9,
@@ -177,10 +149,6 @@
    "alvo_movel": {
     "n": 10000,
     "sucesso": 78.67,
-    "ic95": [
-     77.86,
-     79.46
-    ],
     "segundos": 23.14,
     "segundos_dp": 15.29,
     "toque_m_s": 14.09,
@@ -204,10 +172,6 @@
    "motor": {
     "n": 10000,
     "sucesso": 85.9,
-    "ic95": [
-     85.2,
-     86.57
-    ],
     "segundos": 12.73,
     "segundos_dp": 2.14,
     "toque_m_s": 2.19,

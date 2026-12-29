@@ -47,7 +47,7 @@ class IA:
         principal, *outras = map(ler_rede, REDES)
         medidas, self.antes = next((r for r in outras if desafio.chave in r[0]), principal)
         self.depois = principal[1] if desafio.tipo == ALVO else self.antes
-        self.medida = medidas.get(desafio.chave)  # taxa de sucesso em 2.000 voos, e IC 95%
+        self.medida = medidas.get(desafio.chave)  # taxa de sucesso e tempo em 2.000 voos
         self.recomecar()
 
     def recomecar(self):

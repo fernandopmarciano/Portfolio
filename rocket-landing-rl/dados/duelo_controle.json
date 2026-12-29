@@ -7,367 +7,223 @@
   "piloto x controle": {
    "classico": {
     "n": 10000,
-    "sucesso": 99.17,
-    "ic95": [
-     98.97,
-     99.33
-    ],
-    "derrotas": 17,
-    "empates": 66
+    "sucesso": 98.8,
+    "derrotas": 75,
+    "empates": 45
    },
    "chegada": {
     "n": 10000,
-    "sucesso": 93.34,
-    "ic95": [
-     92.83,
-     93.81
-    ],
-    "derrotas": 440,
-    "empates": 226
+    "sucesso": 99.41,
+    "derrotas": 12,
+    "empates": 47
    },
    "rasante": {
     "n": 10000,
-    "sucesso": 72.91,
-    "ic95": [
-     72.03,
-     73.77
-    ],
-    "derrotas": 2571,
-    "empates": 138
+    "sucesso": 93.31,
+    "derrotas": 486,
+    "empates": 183
    },
    "tempestade": {
     "n": 10000,
-    "sucesso": 93.17,
-    "ic95": [
-     92.66,
-     93.65
-    ],
-    "derrotas": 450,
-    "empates": 233
+    "sucesso": 99.54,
+    "derrotas": 10,
+    "empates": 36
    },
    "cambalhota": {
     "n": 10000,
-    "sucesso": 79.44,
-    "ic95": [
-     78.64,
-     80.22
-    ],
-    "derrotas": 1810,
-    "empates": 246
+    "sucesso": 84.22,
+    "derrotas": 1423,
+    "empates": 155
    },
    "deriva": {
     "n": 10000,
-    "sucesso": 90.78,
-    "ic95": [
-     90.2,
-     91.33
-    ],
-    "derrotas": 639,
-    "empates": 283
+    "sucesso": 98.9,
+    "derrotas": 37,
+    "empates": 73
    },
    "tanque": {
     "n": 10000,
-    "sucesso": 93.36,
-    "ic95": [
-     92.86,
-     93.83
-    ],
-    "derrotas": 307,
-    "empates": 357
+    "sucesso": 96.44,
+    "derrotas": 181,
+    "empates": 175
    },
    "alvo": {
     "n": 10000,
-    "sucesso": 56.2,
-    "ic95": [
-     55.23,
-     57.17
-    ],
-    "derrotas": 3169,
-    "empates": 1211
+    "sucesso": 63.98,
+    "derrotas": 2480,
+    "empates": 1122
    },
    "missao3": {
     "n": 10000,
-    "sucesso": 81.89,
-    "ic95": [
-     81.12,
-     82.63
-    ],
-    "derrotas": 1676,
-    "empates": 135
+    "sucesso": 90.38,
+    "derrotas": 884,
+    "empates": 78
    },
    "maratona": {
     "n": 10000,
-    "sucesso": 64.86,
-    "ic95": [
-     63.92,
-     65.79
-    ],
-    "derrotas": 3385,
-    "empates": 129
+    "sucesso": 85.02,
+    "derrotas": 1420,
+    "empates": 78
    },
    "impossivel": {
     "n": 10000,
-    "sucesso": 75.61,
-    "ic95": [
-     74.76,
-     76.44
-    ],
-    "derrotas": 2330,
-    "empates": 109
+    "sucesso": 87.66,
+    "derrotas": 1146,
+    "empates": 88
    },
    "caos": {
     "n": 10000,
-    "sucesso": 83.0,
-    "ic95": [
-     82.25,
-     83.72
-    ],
-    "derrotas": 1479,
-    "empates": 221
+    "sucesso": 85.86,
+    "derrotas": 1287,
+    "empates": 127
    }
   },
   "piloto x controle_rapido": {
    "classico": {
     "n": 10000,
-    "sucesso": 0.02,
-    "ic95": [
-     0.01,
-     0.07
-    ],
-    "derrotas": 9994,
-    "empates": 4
+    "sucesso": 0.13,
+    "derrotas": 9884,
+    "empates": 103
    },
    "chegada": {
     "n": 10000,
-    "sucesso": 20.71,
-    "ic95": [
-     19.93,
-     21.52
-    ],
-    "derrotas": 7384,
-    "empates": 545
+    "sucesso": 40.83,
+    "derrotas": 5256,
+    "empates": 661
    },
    "rasante": {
     "n": 10000,
-    "sucesso": 45.29,
-    "ic95": [
-     44.32,
-     46.27
-    ],
-    "derrotas": 5085,
-    "empates": 386
+    "sucesso": 45.33,
+    "derrotas": 4809,
+    "empates": 658
    },
    "tempestade": {
     "n": 10000,
-    "sucesso": 19.58,
-    "ic95": [
-     18.81,
-     20.37
-    ],
-    "derrotas": 7494,
-    "empates": 548
+    "sucesso": 39.74,
+    "derrotas": 5341,
+    "empates": 685
    },
    "cambalhota": {
     "n": 10000,
-    "sucesso": 7.63,
-    "ic95": [
-     7.13,
-     8.17
-    ],
-    "derrotas": 9191,
-    "empates": 46
+    "sucesso": 8.03,
+    "derrotas": 9090,
+    "empates": 107
    },
    "deriva": {
     "n": 10000,
-    "sucesso": 23.05,
-    "ic95": [
-     22.23,
-     23.89
-    ],
-    "derrotas": 7237,
-    "empates": 458
+    "sucesso": 40.27,
+    "derrotas": 5283,
+    "empates": 690
    },
    "tanque": {
     "n": 10000,
-    "sucesso": 13.17,
-    "ic95": [
-     12.52,
-     13.85
-    ],
-    "derrotas": 8326,
-    "empates": 357
+    "sucesso": 20.19,
+    "derrotas": 7632,
+    "empates": 349
    },
    "alvo": {
     "n": 10000,
-    "sucesso": 56.2,
-    "ic95": [
-     55.23,
-     57.17
-    ],
-    "derrotas": 3169,
-    "empates": 1211
+    "sucesso": 63.98,
+    "derrotas": 2480,
+    "empates": 1122
    },
    "missao3": {
     "n": 10000,
-    "sucesso": 41.28,
-    "ic95": [
-     40.32,
-     42.25
-    ],
-    "derrotas": 5608,
-    "empates": 264
+    "sucesso": 62.59,
+    "derrotas": 3493,
+    "empates": 248
    },
    "maratona": {
     "n": 10000,
-    "sucesso": 28.67,
-    "ic95": [
-     27.79,
-     29.56
-    ],
-    "derrotas": 7017,
-    "empates": 116
+    "sucesso": 56.34,
+    "derrotas": 4210,
+    "empates": 156
    },
    "impossivel": {
     "n": 10000,
-    "sucesso": 37.99,
-    "ic95": [
-     37.04,
-     38.95
-    ],
-    "derrotas": 6025,
-    "empates": 176
+    "sucesso": 60.37,
+    "derrotas": 3756,
+    "empates": 207
    },
    "caos": {
     "n": 10000,
-    "sucesso": 38.23,
-    "ic95": [
-     37.28,
-     39.19
-    ],
-    "derrotas": 5919,
-    "empates": 258
+    "sucesso": 40.97,
+    "derrotas": 5561,
+    "empates": 342
    }
   },
   "piloto x controle_calmo": {
    "classico": {
     "n": 10000,
     "sucesso": 99.99,
-    "ic95": [
-     99.94,
-     100.0
-    ],
     "derrotas": 1,
     "empates": 0
    },
    "chegada": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "derrotas": 0,
     "empates": 0
    },
    "rasante": {
     "n": 10000,
-    "sucesso": 68.74,
-    "ic95": [
-     67.82,
-     69.64
-    ],
-    "derrotas": 2888,
-    "empates": 238
+    "sucesso": 91.21,
+    "derrotas": 655,
+    "empates": 224
    },
    "tempestade": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "derrotas": 0,
     "empates": 0
    },
    "cambalhota": {
     "n": 10000,
-    "sucesso": 98.29,
-    "ic95": [
-     98.02,
-     98.53
-    ],
-    "derrotas": 164,
-    "empates": 7
+    "sucesso": 98.52,
+    "derrotas": 134,
+    "empates": 14
    },
    "deriva": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "derrotas": 0,
     "empates": 0
    },
    "tanque": {
     "n": 10000,
-    "sucesso": 92.91,
-    "ic95": [
-     92.39,
-     93.4
-    ],
-    "derrotas": 414,
-    "empates": 295
+    "sucesso": 96.35,
+    "derrotas": 188,
+    "empates": 177
    },
    "alvo": {
     "n": 10000,
-    "sucesso": 97.27,
-    "ic95": [
-     96.93,
-     97.57
-    ],
-    "derrotas": 116,
-    "empates": 157
+    "sucesso": 93.72,
+    "derrotas": 472,
+    "empates": 156
    },
    "missao3": {
     "n": 10000,
-    "sucesso": 99.32,
-    "ic95": [
-     99.14,
-     99.46
-    ],
-    "derrotas": 62,
-    "empates": 6
+    "sucesso": 99.58,
+    "derrotas": 38,
+    "empates": 4
    },
    "maratona": {
     "n": 10000,
-    "sucesso": 99.29,
-    "ic95": [
-     99.11,
-     99.44
-    ],
-    "derrotas": 66,
-    "empates": 5
+    "sucesso": 98.93,
+    "derrotas": 106,
+    "empates": 1
    },
    "impossivel": {
     "n": 10000,
-    "sucesso": 98.6,
-    "ic95": [
-     98.35,
-     98.81
-    ],
-    "derrotas": 131,
-    "empates": 9
+    "sucesso": 99.23,
+    "derrotas": 72,
+    "empates": 5
    },
    "caos": {
     "n": 10000,
-    "sucesso": 91.71,
-    "ic95": [
-     91.15,
-     92.23
-    ],
-    "derrotas": 787,
-    "empates": 42
+    "sucesso": 91.32,
+    "derrotas": 819,
+    "empates": 49
    }
   }
  }

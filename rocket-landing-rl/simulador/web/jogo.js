@@ -17,7 +17,6 @@ const TECLAS = {
   Escape: "volta", KeyT: "nivela", KeyV: "velocidade", KeyR: "repete", KeyF: "cheia",
 };
 const VOAR = ["sobe", "esquerda", "direita"];
-const intervalo = (v, [a, b], unidade) => `${numero(v, 2)}${unidade === "%" ? "%" : ""} ± ${numero(Math.max(v - a, b - v), 2)}${unidade}`;
 const sortear = () => Math.floor(Math.random() * 1e9);
 const dentro = ([x, y, w, h], [px, py]) => px >= x && px < x + w && py >= y && py < y + h;
 
@@ -325,7 +324,7 @@ class Jogo {
       });
     });
     tela.escrever(this.desafio.frase, 34, OURO, w / 2, h - 104, { placa: true });
-    tela.escrever("Os números são da IA: voos completos e tempo médio, com a margem de erro (IC 95%)", 21, BRANCO, w / 2, h - 69);
+    tela.escrever("Os números são da IA: voos completos e tempo médio, em 2.000 voos por desafio", 21, BRANCO, w / 2, h - 69);
     const ajuda = this.toque ? [["✕", "volta ao menu", "volta"]] : [["W A S D", "escolhe"], ["ENTER", "voa", "confirma"], ["ESC", "volta", "volta"]];
     tela.teclas(ajuda, w / 2, h - 30, this.botoes);
   }
@@ -335,7 +334,7 @@ class Jogo {
     tela.escrever(desafio.titulo, 30, ligado ? BRANCO : misturar(CINZA, BRANCO, 0.5), x + w / 2, y + h * 0.27);
     this.medidas ??= {};
     const m = (this.medidas[desafio.chave] ??= new IA(desafio, this.dados.redes).medida);
-    [["completa", intervalo(m.sucesso, m.ic95, "%"), VERDE], ["tempo", intervalo(m.segundos, m.segundos_ic95, " s"), AZUL]].forEach(([nome, valor, tinta], k) => {
+    [["completa", `${numero(m.sucesso, 2)}%`, VERDE], ["tempo", `${numero(m.segundos, 2)} s`, AZUL]].forEach(([nome, valor, tinta], k) => {
       const meio = y + h * (0.57 + 0.22 * k);
       tela.escrever(nome, 21, CINZA, x + 12, meio, { lado: "left" });
       tela.escrever(valor, 21, tinta, x + w - 12, meio, { lado: "right" });

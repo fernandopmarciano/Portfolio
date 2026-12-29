@@ -8,10 +8,6 @@
    "ondas": {
     "n": 10000,
     "sucesso": 17.58,
-    "ic95": [
-     16.85,
-     18.34
-    ],
     "segundos": 11.03,
     "segundos_dp": 1.56,
     "toque_m_s": 2.78,
@@ -32,10 +28,6 @@
    "alvo_movel": {
     "n": 10000,
     "sucesso": 90.41,
-    "ic95": [
-     89.82,
-     90.97
-    ],
     "segundos": 21.39,
     "segundos_dp": 15.02,
     "toque_m_s": 20.48,
@@ -57,10 +49,6 @@
    "motor": {
     "n": 10000,
     "sucesso": 2.25,
-    "ic95": [
-     1.98,
-     2.56
-    ],
     "segundos": 8.49,
     "segundos_dp": 1.49,
     "toque_m_s": 3.44,

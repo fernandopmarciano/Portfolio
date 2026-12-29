@@ -8,10 +8,6 @@
    "classico": {
     "n": 10000,
     "sucesso": 97.6,
-    "ic95": [
-     97.28,
-     97.88
-    ],
     "segundos": 14.85,
     "segundos_dp": 3.38,
     "toque_m_s": 0.99,
@@ -30,10 +26,6 @@
    "chegada": {
     "n": 10000,
     "sucesso": 99.66,
-    "ic95": [
-     99.53,
-     99.76
-    ],
     "segundos": 17.79,
     "segundos_dp": 1.63,
     "toque_m_s": 0.96,
@@ -52,10 +44,6 @@
    "rasante": {
     "n": 10000,
     "sucesso": 85.34,
-    "ic95": [
-     84.63,
-     86.02
-    ],
     "segundos": 13.3,
     "segundos_dp": 4.03,
     "toque_m_s": 0.81,
@@ -76,10 +64,6 @@
    "tempestade": {
     "n": 10000,
     "sucesso": 99.74,
-    "ic95": [
-     99.62,
-     99.82
-    ],
     "segundos": 17.91,
     "segundos_dp": 1.97,
     "toque_m_s": 0.97,
@@ -98,10 +82,6 @@
    "cambalhota": {
     "n": 10000,
     "sucesso": 96.37,
-    "ic95": [
-     95.99,
-     96.72
-    ],
     "segundos": 22.4,
     "segundos_dp": 2.47,
     "toque_m_s": 1.06,
@@ -124,10 +104,6 @@
    "deriva": {
     "n": 10000,
     "sucesso": 99.73,
-    "ic95": [
-     99.61,
-     99.81
-    ],
     "segundos": 17.81,
     "segundos_dp": 1.89,
     "toque_m_s": 0.97,
@@ -146,10 +122,6 @@
    "tanque": {
     "n": 10000,
     "sucesso": 82.11,
-    "ic95": [
-     81.35,
-     82.85
-    ],
     "segundos": 22.2,
     "segundos_dp": 5.77,
     "toque_m_s": 2.01,
@@ -170,10 +142,6 @@
    "alvo": {
     "n": 10000,
     "sucesso": 100.0,
-    "ic95": [
-     99.96,
-     100.0
-    ],
     "segundos": 8.09,
     "segundos_dp": 2.4,
     "toque_m_s": 13.05,
@@ -190,10 +158,6 @@
    "missao3": {
     "n": 10000,
     "sucesso": 96.37,
-    "ic95": [
-     95.99,
-     96.72
-    ],
     "segundos": 47.27,
     "segundos_dp": 11.16,
     "toque_m_s": 1.07,
@@ -215,10 +179,6 @@
    "maratona": {
     "n": 10000,
     "sucesso": 96.39,
-    "ic95": [
-     96.01,
-     96.74
-    ],
     "segundos": 138.59,
     "segundos_dp": 27.2,
     "toque_m_s": 0.74,
@@ -241,10 +201,6 @@
    "impossivel": {
     "n": 10000,
     "sucesso": 93.67,
-    "ic95": [
-     93.18,
-     94.13
-    ],
     "segundos": 82.0,
     "segundos_dp": 33.28,
     "toque_m_s": 0.99,
@@ -269,10 +225,6 @@
    "caos": {
     "n": 10000,
     "sucesso": 78.89,
-    "ic95": [
-     78.08,
-     79.68
-    ],
     "segundos": 28.12,
     "segundos_dp": 11.87,
     "toque_m_s": 0.92,

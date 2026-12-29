@@ -7,63 +7,39 @@
   "piloto_provas x piloto": {
    "ondas": {
     "n": 10000,
-    "sucesso": 49.91,
-    "ic95": [
-     48.93,
-     50.89
-    ],
-    "derrotas": 4967,
-    "empates": 42
+    "sucesso": 61.21,
+    "derrotas": 3835,
+    "empates": 44
    },
    "alvo_movel": {
     "n": 10000,
-    "sucesso": 61.51,
-    "ic95": [
-     60.55,
-     62.46
-    ],
-    "derrotas": 2808,
-    "empates": 1041
+    "sucesso": 66.44,
+    "derrotas": 2261,
+    "empates": 1095
    },
    "motor": {
     "n": 10000,
-    "sucesso": 73.53,
-    "ic95": [
-     72.66,
-     74.39
-    ],
-    "derrotas": 1093,
-    "empates": 1554
+    "sucesso": 76.37,
+    "derrotas": 805,
+    "empates": 1558
    }
   },
   "piloto_provas x controle": {
    "ondas": {
     "n": 10000,
     "sucesso": 90.71,
-    "ic95": [
-     90.13,
-     91.26
-    ],
     "derrotas": 841,
     "empates": 88
    },
    "alvo_movel": {
     "n": 10000,
     "sucesso": 45.17,
-    "ic95": [
-     44.2,
-     46.15
-    ],
     "derrotas": 5048,
     "empates": 435
    },
    "motor": {
     "n": 10000,
     "sucesso": 78.81,
-    "ic95": [
-     78.0,
-     79.6
-    ],
     "derrotas": 551,
     "empates": 1568
    }
@@ -72,30 +48,18 @@
    "ondas": {
     "n": 10000,
     "sucesso": 81.83,
-    "ic95": [
-     81.06,
-     82.57
-    ],
     "derrotas": 1758,
     "empates": 59
    },
    "alvo_movel": {
     "n": 10000,
     "sucesso": 45.17,
-    "ic95": [
-     44.2,
-     46.15
-    ],
     "derrotas": 5048,
     "empates": 435
    },
    "motor": {
     "n": 10000,
     "sucesso": 81.88,
-    "ic95": [
-     81.11,
-     82.62
-    ],
     "derrotas": 225,
     "empates": 1587
    }
@@ -104,30 +68,18 @@
    "ondas": {
     "n": 10000,
     "sucesso": 7.46,
-    "ic95": [
-     6.96,
-     7.99
-    ],
     "derrotas": 9106,
     "empates": 148
    },
    "alvo_movel": {
     "n": 10000,
     "sucesso": 61.07,
-    "ic95": [
-     60.11,
-     62.02
-    ],
     "derrotas": 3094,
     "empates": 799
    },
    "motor": {
     "n": 10000,
     "sucesso": 63.57,
-    "ic95": [
-     62.62,
-     64.51
-    ],
     "derrotas": 2878,
     "empates": 765
    }
@@ -136,30 +88,18 @@
    "ondas": {
     "n": 10000,
     "sucesso": 94.14,
-    "ic95": [
-     93.66,
-     94.58
-    ],
     "derrotas": 575,
     "empates": 11
    },
    "alvo_movel": {
     "n": 10000,
     "sucesso": 38.54,
-    "ic95": [
-     37.59,
-     39.5
-    ],
     "derrotas": 5766,
     "empates": 380
    },
    "motor": {
     "n": 10000,
     "sucesso": 83.65,
-    "ic95": [
-     82.91,
-     84.36
-    ],
     "derrotas": 1581,
     "empates": 54
    }

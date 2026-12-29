@@ -7,160 +7,64 @@
    "classico": {
     "n": 2000,
     "sucesso": 100.0,
-    "ic95": [
-     99.81,
-     100.0
-    ],
-    "segundos": 13.17,
-    "segundos_ic95": [
-     13.1,
-     13.23
-    ]
+    "segundos": 12.86
    },
    "chegada": {
     "n": 2000,
     "sucesso": 100.0,
-    "ic95": [
-     99.81,
-     100.0
-    ],
-    "segundos": 13.52,
-    "segundos_ic95": [
-     13.46,
-     13.58
-    ]
+    "segundos": 12.97
    },
    "rasante": {
     "n": 2000,
-    "sucesso": 99.3,
-    "ic95": [
-     98.83,
-     99.58
-    ],
-    "segundos": 10.52,
-    "segundos_ic95": [
-     10.4,
-     10.64
-    ]
+    "sucesso": 100.0,
+    "segundos": 10.0
    },
    "tempestade": {
     "n": 2000,
     "sucesso": 100.0,
-    "ic95": [
-     99.81,
-     100.0
-    ],
-    "segundos": 13.61,
-    "segundos_ic95": [
-     13.55,
-     13.67
-    ]
+    "segundos": 13.04
    },
    "cambalhota": {
     "n": 2000,
-    "sucesso": 98.75,
-    "ic95": [
-     98.16,
-     99.15
-    ],
-    "segundos": 17.55,
-    "segundos_ic95": [
-     17.46,
-     17.65
-    ]
+    "sucesso": 99.7,
+    "segundos": 17.32
    },
    "deriva": {
     "n": 2000,
     "sucesso": 100.0,
-    "ic95": [
-     99.81,
-     100.0
-    ],
-    "segundos": 13.53,
-    "segundos_ic95": [
-     13.47,
-     13.59
-    ]
+    "segundos": 12.99
    },
    "tanque": {
     "n": 2000,
-    "sucesso": 96.5,
-    "ic95": [
-     95.6,
-     97.22
-    ],
-    "segundos": 9.89,
-    "segundos_ic95": [
-     9.85,
-     9.93
-    ]
+    "sucesso": 98.35,
+    "segundos": 9.54
    },
    "alvo": {
     "n": 2000,
     "sucesso": 100.0,
-    "ic95": [
-     99.81,
-     100.0
-    ],
-    "segundos": 21.61,
-    "segundos_ic95": [
-     21.47,
-     21.76
-    ]
+    "segundos": 21.12
    },
    "impossivel": {
     "n": 2000,
-    "sucesso": 99.95,
-    "ic95": [
-     99.72,
-     99.99
-    ],
-    "segundos": 53.81,
-    "segundos_ic95": [
-     53.48,
-     54.14
-    ]
+    "sucesso": 99.5,
+    "segundos": 51.72
    }
   },
   "ia_dificeis": {
    "ondas": {
     "n": 2000,
     "sucesso": 99.6,
-    "ic95": [
-     99.21,
-     99.8
-    ],
-    "segundos": 22.85,
-    "segundos_ic95": [
-     22.63,
-     23.08
-    ]
+    "segundos": 22.85
    },
    "alvo_movel": {
     "n": 2000,
-    "sucesso": 88.55,
-    "ic95": [
-     87.08,
-     89.87
-    ],
-    "segundos": 40.94,
-    "segundos_ic95": [
-     40.22,
-     41.65
-    ]
+    "sucesso": 88.85,
+    "segundos": 40.77
    },
    "motor": {
     "n": 2000,
     "sucesso": 80.0,
-    "ic95": [
-     78.19,
-     81.69
-    ],
-    "segundos": 16.74,
-    "segundos_ic95": [
-     16.62,
-     16.86
-    ]
+    "segundos": 16.74
    }
   }
  }
