@@ -24,7 +24,7 @@
 |---------|-----------|-----------|
 | [AVTP — Assistente Totalmente Privado](avtp/) | Assistente com modelo de linguagem, busca, voz e ferramentas no próprio computador | Qwen3-8B em uma RX 6600: 34,85 ± 0,03 tokens/s em agosto e 6,64 ± 0,00 em dezembro de 2026, queda em investigação; lista fixa de ferramentas: espera por turno de 6,86 ± 0,03 s para 0,49 ± 0,01 s (média ± desvio-padrão entre repetições) |
 | [FM IA Solutions](fm-ia-solutions/) | Plataforma web com assistente de conversa, voz, organização de laudos e catálogo de *prompts* | Regras de acesso do banco: 7 de 7 abusos barrados e 6 de 6 usos atendidos após a correção; limite de 50 pedidos por minuto; 924 *prompts* escritos, e 221 no arquivo entregue |
-| [Hermes Telegram Bot](hermes-telegram-bot/) | Assistente pessoal no Telegram com controle financeiro, agenda e automações | 12 skills, 8 cron jobs, 124 testes E2E, operando 24/7 | Validado |
+| [Hermes](hermes-telegram-bot/) | Assistente pessoal no Telegram com registro de gastos, agenda e relatórios | Gastos registrados sem o modelo de linguagem; 5 de 8 frases de teste com o tratamento correto; projeto encerrado |
 
 ---
 
